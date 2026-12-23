@@ -1486,14 +1486,14 @@ final holdMenuActionsProvider = Provider<List<QuickActionSpec?>>((ref) {
   final templates =
       ref.watch(transactionTemplatesProvider).valueOrNull ?? const [];
   final mode = ref.watch(appModeProvider);
-  final india = ref.watch(indiaToolsProvider);
+  final indonesia = ref.watch(indiaToolsProvider);
   return [
     for (final id in ref.watch(holdMenuSlotsProvider))
       resolveQuickAction(
         id,
         templates: templates,
         mode: mode,
-        indiaTools: india,
+        indiaTools: indonesia,
       ),
   ];
 });

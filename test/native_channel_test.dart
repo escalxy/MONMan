@@ -124,7 +124,7 @@ void main() {
 
   test('MainActivity carries no SMS code', () {
     final kotlin = read(
-      'android/app/src/main/kotlin/com/yash/xpenc/MainActivity.kt',
+      'android/app/src/main/kotlin/com/monman/app/MainActivity.kt',
     );
     // The inbox is read in SmsChannel.kt, and only there.
     expect(kotlin.contains('Telephony'), isFalse);
@@ -133,7 +133,7 @@ void main() {
 
   test('SmsChannel only reads: no sending, writing or deleting', () {
     final kotlin = read(
-      'android/app/src/main/kotlin/com/yash/xpenc/SmsChannel.kt',
+      'android/app/src/main/kotlin/com/monman/app/SmsChannel.kt',
     );
     for (final call in [
       'SmsManager',
@@ -148,12 +148,12 @@ void main() {
 
   test('Kotlin package matches its directory and the Gradle namespace', () {
     final kotlin = read(
-      'android/app/src/main/kotlin/com/yash/xpenc/MainActivity.kt',
+      'android/app/src/main/kotlin/com/monman/app/MainActivity.kt',
     );
     final gradle = read('android/app/build.gradle.kts');
 
-    expect(kotlin, contains('package com.yash.xpenc'));
-    expect(gradle, contains('namespace = "com.yash.xpenc"'));
-    expect(gradle, contains('applicationId = "com.yash.xpenc"'));
+    expect(kotlin, contains('package com.monman.app'));
+    expect(gradle, contains('namespace = "com.monman.app"'));
+    expect(gradle, contains('applicationId = "com.monman.app"'));
   });
 }

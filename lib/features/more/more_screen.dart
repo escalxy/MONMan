@@ -177,8 +177,8 @@ class MoreScreen extends ConsumerWidget {
           tr('Calculations'),
           route: '/more/calculations',
           subtitle: ref.watch(indiaToolsProvider)
-              ? tr('Loan EMI, FD & RD, SIP, PPF, GST, income tax')
-              : tr('Loan EMI, FD & RD, SIP, income tax'),
+              ? tr('Cicilan, deposito, SIP, PPh 21, PPN')
+              : tr('Cicilan, deposito, SIP'),
           module: 'calculators',
         ),
       ]),

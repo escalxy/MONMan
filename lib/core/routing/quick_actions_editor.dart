@@ -277,14 +277,14 @@ class _QuickActionsEditorState extends ConsumerState<_QuickActionsEditor> {
     final templates =
         ref.watch(transactionTemplatesProvider).valueOrNull ?? const [];
     final mode = ref.watch(appModeProvider);
-    final india = ref.watch(indiaToolsProvider);
+    final indonesia = ref.watch(indiaToolsProvider);
     final resolved = [
       for (final id in _slots)
         resolveQuickAction(
           id,
           templates: templates,
           mode: mode,
-          indiaTools: india,
+          indiaTools: indonesia,
         ),
     ];
 
@@ -300,7 +300,7 @@ class _QuickActionsEditorState extends ConsumerState<_QuickActionsEditor> {
     final byGroup = <String, List<QuickActionSpec>>{};
     for (final spec in quickActionCatalog) {
       if (spec.hiddenInBasic && mode == AppMode.basic) continue;
-      if (spec.indiaOnly && !india) continue;
+      if (spec.indiaOnly && !indonesia) continue;
       (byGroup[spec.englishGroup] ??= []).add(spec);
     }
     final sections = <(String, List<QuickActionSpec>)>[];

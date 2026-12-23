@@ -69,7 +69,7 @@ class AppInfo {
   static const releasesUrl = '$repoUrl/releases/latest';
 
   /// Android application id — the same on Play and F-Droid.
-  static const packageId = 'com.yash.xpenc';
+  static const packageId = 'com.monman.app';
 
   /// Play Store listing. The `market://` form opens the Play Store app
   /// directly; the https one is the fallback and what gets shared.

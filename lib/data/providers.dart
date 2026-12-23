@@ -13,7 +13,7 @@ import '../core/security/unlock_method.dart';
 import '../core/theme/font_options.dart';
 import '../core/theme/theme_preset.dart';
 import '../core/country_features.dart';
-import '../features/calculators/calculator_kind.dart' show indiaToolsFor;
+import '../features/calculators/calculator_kind.dart' show indonesiaToolsFor;
 import '../features/data_export/backup_password.dart';
 import '../features/data_export/backup_service.dart';
 import '../features/message_capture/capture_service.dart';
@@ -1213,13 +1213,13 @@ final homeCountryProvider = Provider<String?>((ref) {
   return ref.watch(currencyProvider).code == 'INR' ? 'IN' : null;
 });
 
-/// Whether India-only tools (India's income tax, GST, PPF) are offered —
-/// the user lives in India. Before a country was stored, ₹ stands for
-/// India (see [homeCountryProvider] and `indiaToolsFor`).
+/// Whether Indonesia-only tools (PPh 21, PPN, PPF) are offered —
+/// the user is in Indonesia. Before a country was stored, Rp stands for
+/// Indonesia (see [homeCountryProvider] and `indonesiaToolsFor`).
 final indiaToolsProvider = Provider<bool>((ref) {
   final country = ref.watch(settingsProvider).valueOrNull?.countryCode;
-  if (country != null && country.isNotEmpty) return isIndia(country);
-  return indiaToolsFor(ref.watch(currencyProvider).code);
+  if (country != null && country.isNotEmpty) return country.toUpperCase() == 'ID';
+  return indonesiaToolsFor(ref.watch(currencyProvider).code);
 });
 
 /// Whether double-tapping ➕ starts voice add: it understands this

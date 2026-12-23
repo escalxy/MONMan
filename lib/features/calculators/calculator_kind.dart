@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import '../../core/l10n/l10n.dart';
 
-/// Whether the India-only calculators — India's income tax regimes, GST and
-/// PPF, all in rupees — are offered. The app keeps no country, only the
-/// parent currency the first-run country step set, so ₹ stands for India.
-bool indiaToolsFor(String currencyCode) => currencyCode == 'INR';
+/// Whether the Indonesia-only calculators — PPh 21, PPN, and deposito
+/// berjangka — are offered. The app keeps no country, only the parent
+/// currency the first-run country step set, so Rp stands for Indonesia.
+bool indonesiaToolsFor(String currencyCode) => currencyCode == 'IDR';
 
 /// The headings the Calculations page groups its calculators under.
 enum CalculatorSection {
@@ -37,7 +37,7 @@ enum CalculatorKind {
   incomeTax(
     Icons.receipt_outlined,
     'Income Tax',
-    'India, US, UK & Germany',
+    'PPh 21 & PPN',
     CalculatorSection.tax,
   ),
   sip(
@@ -48,15 +48,15 @@ enum CalculatorKind {
   ),
   ppf(
     Icons.shield_outlined,
-    'PPF',
-    'Public Provident Fund maturity',
+    'Deposito',
+    'Deposito berjangka & tabungan',
     CalculatorSection.grow,
     indiaOnly: true,
   ),
   gst(
     Icons.percent_rounded,
-    'GST',
-    'Add or remove GST',
+    'PPN',
+    'Tambah atau kurangi PPN',
     CalculatorSection.tax,
     indiaOnly: true,
   );
@@ -80,15 +80,15 @@ enum CalculatorKind {
   /// Shown only where [indiaToolsFor] holds.
   final bool indiaOnly;
 
-  /// [subtitle], minus India where India's tools aren't offered.
-  String subtitleFor({required bool india}) =>
-      this == incomeTax && !india ? tr('US, UK & Germany') : subtitle;
+  /// [subtitle], minus Indonesia-only label where tools aren't offered.
+  String subtitleFor({required bool indonesia}) =>
+      this == incomeTax && !indonesia ? tr('Income Tax') : subtitle;
 
   String get route => '/more/calculators/$name';
 
   /// The calculators to offer, in order.
-  static List<CalculatorKind> shownFor({required bool india}) => [
+  static List<CalculatorKind> shownFor({required bool indonesia}) => [
     for (final k in values)
-      if (india || !k.indiaOnly) k,
+      if (indonesia || !k.indiaOnly) k,
   ];
 }

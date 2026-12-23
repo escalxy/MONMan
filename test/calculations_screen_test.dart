@@ -6,47 +6,47 @@ import 'package:xpenc/features/calculators/calculations_screen.dart';
 import 'package:xpenc/features/calculators/calculator_kind.dart';
 import 'package:xpenc/features/calculators/world_tax_bodies.dart';
 
-/// More → Calculations: every calculator on one page; GST, PPF and India's
-/// income tax only for someone in rupees.
+/// More → Calculations: every calculator on one page; PPN, PPF and PPh 21
+/// only for someone in Rp (Indonesian Rupiah).
 void main() {
-  test('₹ is India; anything else is not', () {
-    expect(indiaToolsFor('INR'), isTrue);
-    expect(indiaToolsFor('USD'), isFalse);
-    expect(indiaToolsFor('EUR'), isFalse);
+  test('Rp is Indonesia; anything else is not', () {
+    expect(indonesiaToolsFor('IDR'), isTrue);
+    expect(indonesiaToolsFor('USD'), isFalse);
+    expect(indonesiaToolsFor('EUR'), isFalse);
   });
 
-  test('outside ₹, India drops off the calculator list', () {
-    expect(CalculatorKind.shownFor(india: true), CalculatorKind.values);
-    expect(CalculatorKind.shownFor(india: false), [
+  test('outside Rp, Indonesia-only tools drop off the calculator list', () {
+    expect(CalculatorKind.shownFor(indonesia: true), CalculatorKind.values);
+    expect(CalculatorKind.shownFor(indonesia: false), [
       CalculatorKind.deposit,
       CalculatorKind.loan,
       CalculatorKind.incomeTax,
       CalculatorKind.sip,
     ]);
     expect(
-      CalculatorKind.incomeTax.subtitleFor(india: false),
+      CalculatorKind.incomeTax.subtitleFor(indonesia: false),
       isNot(contains('India')),
     );
   });
 
-  test('Income Tax offers India only in ₹, and opens on your country', () {
-    expect(TaxCountry.offeredFor('INR'), TaxCountry.values);
-    expect(TaxCountry.offeredFor('USD'), isNot(contains(TaxCountry.india)));
-    expect(TaxCountry.forCurrency('INR'), TaxCountry.india);
-    expect(TaxCountry.forCurrency('GBP'), TaxCountry.uk);
-    // A currency with no tax table of its own isn't ₹: not India.
-    expect(TaxCountry.forCurrency('AUD'), TaxCountry.us);
+  test('Income Tax always targets Indonesia', () {
+    // MONMan only supports Indonesia — all currencies see the same list.
+    expect(TaxCountry.offeredFor('IDR'), TaxCountry.values);
+    expect(TaxCountry.offeredFor('USD'), TaxCountry.values);
+    expect(TaxCountry.forCurrency('IDR'), TaxCountry.indonesia);
+    expect(TaxCountry.forCurrency('USD'), TaxCountry.indonesia);
+    expect(TaxCountry.forCurrency('GBP'), TaxCountry.indonesia);
   });
 
-  for (final india in [true, false]) {
-    testWidgets('the page lists ${india ? 'every' : 'the non-Indian'} '
+  for (final indonesia in [true, false]) {
+    testWidgets('the page lists ${indonesia ? 'every' : 'the non-Indonesian'} '
         'calculator, by section', (tester) async {
       tester.view.physicalSize = const Size(1080, 2400);
       tester.view.devicePixelRatio = 3.0;
       addTearDown(tester.view.reset);
       await tester.pumpWidget(
         ProviderScope(
-          overrides: [indiaToolsProvider.overrideWithValue(india)],
+          overrides: [indiaToolsProvider.overrideWithValue(indonesia)],
           child: const MaterialApp(home: CalculationsScreen()),
         ),
       );
@@ -54,17 +54,17 @@ void main() {
       for (final kind in CalculatorKind.values) {
         expect(
           find.byKey(ValueKey('calculation:${kind.name}')),
-          india || !kind.indiaOnly ? findsOneWidget : findsNothing,
+          indonesia || !kind.indiaOnly ? findsOneWidget : findsNothing,
           reason: kind.name,
         );
       }
       expect(find.text('SAVE & GROW'), findsOneWidget);
       expect(find.text('BORROW'), findsOneWidget);
       expect(find.text('TAX'), findsOneWidget);
-      // Outside ₹ the page says where the Indian ones went.
+      // Outside Rp the page shows where the Indonesia-only tools went.
       expect(
-        find.text('Calculators for India'),
-        india ? findsNothing : findsOneWidget,
+        find.text('Kalkulator Indonesia'),
+        indonesia ? findsNothing : findsOneWidget,
       );
     });
   }

@@ -27,8 +27,8 @@ class CalculatorScreen extends StatelessWidget {
   };
 }
 
-/// Rupee formatting for the India-only calculators (tax, PPF, GST), whatever
-/// currency the app is set to.
+/// Format angka menggunakan mata uang default (IDR/Rp).
+/// Digunakan oleh kalkulator pajak, deposito, dan PPN.
 String formatInr(Money m) => MoneyFormat.forCurrency(m, kDefaultCurrency);
 
 // ── FD & RD ─────────────────────────────────────────────────────────────────
@@ -255,7 +255,7 @@ class _SipCalculatorScreenState extends State<SipCalculatorScreen>
   }
 }
 
-// ── PPF ─────────────────────────────────────────────────────────────────────
+// ── Deposito Berjangka (dahulu PPF) ─────────────────────────────────────────
 
 class PpfCalculatorScreen extends StatefulWidget {
   const PpfCalculatorScreen({super.key});
@@ -266,9 +266,9 @@ class PpfCalculatorScreen extends StatefulWidget {
 
 class _PpfCalculatorScreenState extends State<PpfCalculatorScreen>
     with CalculatorFormMixin {
-  late final _deposit = field('150000');
-  late final _rate = field('7.1');
-  late final _years = field('15');
+  late final _deposit = field('1000000');
+  late final _rate = field('5');
+  late final _years = field('1');
 
   @override
   Widget build(BuildContext context) {
@@ -281,47 +281,42 @@ class _PpfCalculatorScreenState extends State<PpfCalculatorScreen>
       annualRatePct: numOf(_rate),
       years: years,
     );
-    final overLimit = deposit > kPpfYearlyLimit;
 
     return CalculatorScaffold(
-      title: 'PPF',
-      footnote:
-          tr('Estimates only. The PPF rate is set by the government every '
-          'quarter; this assumes today\'s rate for the whole period.'),
+      title: tr('Deposito Berjangka'),
+      footnote: tr(
+        'Estimasi saja. Bunga aktual tergantung produk dan bank pilihan kamu.',
+      ),
       children: [
         CalcField(
           controller: _deposit,
-          label: tr('Yearly deposit'),
-          prefix: '₹ ',
-          helper: overLimit
-              ? tr('PPF allows at most {0} a year', [formatInr(kPpfYearlyLimit)])
-              : tr('Minimum ₹500, maximum {0}', [formatInr(kPpfYearlyLimit)]),
+          label: tr('Setoran tahunan'),
+          prefix: MoneyFormat.inputPrefix,
         ),
         CalcFieldPair(
-          CalcField(controller: _rate, label: tr('Interest rate'), suffix: '%'),
+          CalcField(controller: _rate, label: tr('Bunga/tahun'), suffix: '%'),
           CalcField(
             controller: _years,
-            label: tr('Period'),
-            suffix: 'yrs',
+            label: tr('Jangka waktu'),
+            suffix: 'thn',
             decimal: false,
-            helper: tr('15, then +5 blocks'),
           ),
         ),
         const SizedBox(height: 4),
         CalcResultCard(
-          label: tr('Maturity value'),
+          label: tr('Nilai jatuh tempo'),
           value: ppf.result.maturity,
           format: formatInr,
-          sub: tr('Tax-free at maturity (EEE)'),
+          sub: tr('Bunga majemuk tahunan'),
           parts: [
-            CalcPart(tr('Total deposited'), ppf.result.invested, cs.primary),
-            CalcPart(tr('Interest earned'), ppf.result.returns, AppColors.income),
+            CalcPart(tr('Total setoran'), ppf.result.invested, cs.primary),
+            CalcPart(tr('Bunga diperoleh'), ppf.result.returns, AppColors.income),
           ],
         ),
         if (ppf.yearEndBalances.isNotEmpty) ...[
           const SizedBox(height: 20),
           Tr(
-            'Year-end balance',
+            'Saldo akhir tahun',
             style: theme.textTheme.titleSmall?.copyWith(
               fontWeight: FontWeight.w700,
             ),
@@ -330,7 +325,10 @@ class _PpfCalculatorScreenState extends State<PpfCalculatorScreen>
           CalcBreakdownCard(
             rows: [
               for (var y = 0; y < ppf.yearEndBalances.length; y++)
-                CalcRow('Year ${y + 1}', formatInr(ppf.yearEndBalances[y])),
+                CalcRow(
+                  tr('Tahun {0}', [y + 1]),
+                  formatInr(ppf.yearEndBalances[y]),
+                ),
             ],
           ),
         ],
@@ -339,7 +337,7 @@ class _PpfCalculatorScreenState extends State<PpfCalculatorScreen>
   }
 }
 
-// ── GST ─────────────────────────────────────────────────────────────────────
+// ── PPN ──────────────────────────────────────────────────────────────────────
 
 class GstCalculatorScreen extends StatefulWidget {
   const GstCalculatorScreen({super.key});
@@ -350,37 +348,40 @@ class GstCalculatorScreen extends StatefulWidget {
 
 class _GstCalculatorScreenState extends State<GstCalculatorScreen>
     with CalculatorFormMixin {
-  static const _rates = <double>[3, 5, 12, 18, 28, 40];
+  /// Rate PPN Indonesia yang umum: 11% (sebelum April 2025) dan 12%.
+  /// User bisa mengetik rate kustom di field.
+  static const _rates = <double>[11, 12];
 
   var _inclusive = false;
-  late final _amount = field('1000');
-  late final _rate = field('18');
+  late final _amount = field('1000000');
+  late final _rate = field('11');
 
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final rate = numOf(_rate);
-    final gst = GstCalculator.compute(
+    final ppn = GstCalculator.compute(
       amount: moneyOf(_amount),
       ratePct: rate,
       inclusive: _inclusive,
     );
-    final half = Money.fromPaise((gst.tax.paise / 2).round());
 
     return CalculatorScaffold(
-      title: 'GST',
+      title: 'PPN',
       children: [
         CalcModeToggle(
           value: _inclusive,
-          options: {false: tr('Add GST'), true: tr('Remove GST')},
+          options: {false: tr('Tambah PPN'), true: tr('Kurangi PPN')},
           onChanged: (v) => setState(() => _inclusive = v),
         ),
         CalcField(
           controller: _amount,
-          label: _inclusive ? tr('Price including GST') : tr('Price before GST'),
-          prefix: '₹ ',
+          label: _inclusive
+              ? tr('Harga sudah termasuk PPN')
+              : tr('Harga belum termasuk PPN'),
+          prefix: MoneyFormat.inputPrefix,
         ),
-        CalcField(controller: _rate, label: tr('GST rate'), suffix: '%'),
+        CalcField(controller: _rate, label: tr('Tarif PPN'), suffix: '%'),
         Padding(
           padding: const EdgeInsets.only(bottom: 16),
           child: Wrap(
@@ -397,20 +398,20 @@ class _GstCalculatorScreenState extends State<GstCalculatorScreen>
           ),
         ),
         CalcResultCard(
-          label: _inclusive ? tr('Price before GST') : tr('Total price'),
-          value: _inclusive ? gst.base : gst.total,
+          label: _inclusive ? tr('Harga sebelum PPN') : tr('Harga termasuk PPN'),
+          value: _inclusive ? ppn.base : ppn.total,
           format: formatInr,
           parts: [
-            CalcPart(tr('Base price'), gst.base, cs.primary),
-            CalcPart('GST', gst.tax, AppColors.expense),
+            CalcPart(tr('Harga dasar'), ppn.base, cs.primary),
+            CalcPart('PPN (${_trim(rate)}%)', ppn.tax, AppColors.expense),
           ],
         ),
         const SizedBox(height: 12),
         CalcBreakdownCard(
           rows: [
-            CalcRow('CGST (${_trim(rate / 2)}%)', formatInr(half)),
-            CalcRow('SGST (${_trim(rate / 2)}%)', formatInr(gst.tax - half)),
-            CalcRow(tr('IGST ({0}%) · inter-state', [_trim(rate)]), formatInr(gst.tax)),
+            CalcRow(tr('Harga dasar'), formatInr(ppn.base)),
+            CalcRow('PPN ${_trim(rate)}%', formatInr(ppn.tax)),
+            CalcRow(tr('Total'), formatInr(ppn.total), bold: true),
           ],
         ),
       ],

@@ -12,8 +12,8 @@ import '../../core/l10n/l10n.dart';
 
 /// More → Calculations: every calculator on one page, grouped by what it's
 /// for — saving and growing money, borrowing, tax. Each tile opens its own
-/// calculator. India-only ones (GST, PPF, India's income tax) are left out
-/// unless the app is in rupees — see `indiaToolsFor` — and the page says
+/// calculator. Indonesia-only ones (PPN, PPF, PPh 21) are left out
+/// unless the app is in Rp — see `indonesiaToolsFor` — and the page says
 /// so, so nobody wonders where they went.
 class CalculationsScreen extends ConsumerWidget {
   const CalculationsScreen({super.key});
@@ -22,8 +22,8 @@ class CalculationsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
-    final india = ref.watch(indiaToolsProvider);
-    final shown = CalculatorKind.shownFor(india: india);
+    final indonesia = ref.watch(indiaToolsProvider);
+    final shown = CalculatorKind.shownFor(indonesia: indonesia);
 
     return Scaffold(
       appBar: AppTopBar(title: const Tr('Calculations')),
@@ -45,17 +45,16 @@ class CalculationsScreen extends ConsumerWidget {
               _Section(section, [
                 for (final k in shown)
                   if (k.section == section) k,
-              ], india: india),
-          if (!india)
+              ], indonesia: indonesia),
+          if (!indonesia)
             AppCard(
               margin: const EdgeInsets.only(top: 4),
               clipBehavior: Clip.antiAlias,
               child: AppListTile(
                 leading: const AppIcon(Icons.public_rounded),
-                title: const Tr('Calculators for India'),
+                title: const Tr('Kalkulator Indonesia'),
                 subtitle: Tr(
-                  'GST, PPF and India’s income tax show when your currency '
-                  'is ₹.',
+                  'PPh 21, PPN dan PPF tampil ketika mata uang kamu adalah Rp.',
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: cs.onSurfaceVariant,
                   ),
@@ -73,11 +72,11 @@ class CalculationsScreen extends ConsumerWidget {
 /// One heading and its calculators, two to a row; an odd one out at the
 /// end takes the whole row instead of leaving half of it empty.
 class _Section extends StatelessWidget {
-  const _Section(this.section, this.kinds, {required this.india});
+  const _Section(this.section, this.kinds, {required this.indonesia});
 
   final CalculatorSection section;
   final List<CalculatorKind> kinds;
-  final bool india;
+  final bool indonesia;
 
   @override
   Widget build(BuildContext context) {
@@ -91,14 +90,14 @@ class _Section extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Expanded(child: CalculatorTile(kinds[i], india: india)),
+                  Expanded(child: CalculatorTile(kinds[i], indonesia: indonesia)),
                   const SizedBox(width: 12),
-                  Expanded(child: CalculatorTile(kinds[i + 1], india: india)),
+                  Expanded(child: CalculatorTile(kinds[i + 1], indonesia: indonesia)),
                 ],
               ),
             )
           else
-            CalculatorTile(kinds[i], india: india),
+            CalculatorTile(kinds[i], indonesia: indonesia),
           const SizedBox(height: 12),
         ],
         const SizedBox(height: 12),
@@ -109,10 +108,10 @@ class _Section extends StatelessWidget {
 
 /// A calculator's tile: its glyph, name and what it works out.
 class CalculatorTile extends StatelessWidget {
-  const CalculatorTile(this.kind, {required this.india, super.key});
+  const CalculatorTile(this.kind, {required this.indonesia, super.key});
 
   final CalculatorKind kind;
-  final bool india;
+  final bool indonesia;
 
   @override
   Widget build(BuildContext context) {
@@ -154,7 +153,7 @@ class CalculatorTile extends StatelessWidget {
               ),
               const SizedBox(height: 2),
               Text(
-                kind.subtitleFor(india: india),
+                kind.subtitleFor(indonesia: indonesia),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: theme.textTheme.bodySmall?.copyWith(

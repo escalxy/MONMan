@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/platform/platform_features.dart';
+import '../../core/branding/app_info.dart';
 import '../../core/branding/brand_mark.dart';
 import '../../core/countries.dart';
 import '../../core/theme/app_colors.dart';
@@ -271,7 +272,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     }
   }
 
-  /// XPENC web has no folder to look in: the backup is a file the user
+  /// MONMan web has no folder to look in: the backup is a file the user
   /// picks — the one their phone made, or one this browser downloaded.
   /// False if they cancelled.
   Future<bool> _restoreFromPickedFile(BackupService service) async {
@@ -501,7 +502,7 @@ class _PathChoiceStep extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Tr(
-            'Are you new to XPENC?',
+            tr('Are you new to {0}?', [AppInfo.name]),
             style: theme.textTheme.headlineMedium?.copyWith(
               fontWeight: FontWeight.w700,
               height: 1.2,
@@ -519,13 +520,13 @@ class _PathChoiceStep extends StatelessWidget {
           _ChoiceCard(
             icon: Icons.auto_awesome_outlined,
             title: tr("I'm new here"),
-            subtitle: tr('Show me a quick tour of how XPENC works.'),
+            subtitle: tr('Show me a quick tour of how {0} works.', [AppInfo.name]),
             onTap: () => onChoose(_UserPath.newUser),
           ),
           const SizedBox(height: 14),
           _ChoiceCard(
             icon: Icons.check_circle_outline_rounded,
-            title: tr('I already know XPENC'),
+            title: tr('I already know {0}', [AppInfo.name]),
             subtitle: tr('Skip the tour, and restore a backup if I have one.'),
             onTap: () => onChoose(_UserPath.oldUser),
           ),
@@ -907,8 +908,8 @@ class _StartStep extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Tr(
-            'Add an account from the Accounts tab, or just log your first '
-            'transaction — XPENC is ready whenever you are.',
+            tr('Add an account from the Accounts tab, or just log your first '
+            'transaction — {0} is ready whenever you are.', [AppInfo.name]),
             style: theme.textTheme.bodyLarge?.copyWith(
               color: cs.onSurfaceVariant,
               height: 1.4,
@@ -940,10 +941,10 @@ class _RestoreStep extends StatelessWidget {
       onSkip: restoring ? null : onSkip,
       title: tr('Restore your data?'),
       subtitle: PlatformFeatures.isWeb
-          ? tr('If you have an XPENC backup file, restore it now — or skip and '
-                'start fresh.')
-          : tr('If you have an XPENC backup on this phone, restore it now — or '
-                'skip and start fresh.'),
+          ? tr('If you have a {0} backup file, restore it now — or skip and '
+                'start fresh.', [AppInfo.name])
+          : tr('If you have a {0} backup on this phone, restore it now — or '
+                'skip and start fresh.', [AppInfo.name]),
       rows: [
         _FeatureRow(
           icon: Icons.cloud_download_outlined,

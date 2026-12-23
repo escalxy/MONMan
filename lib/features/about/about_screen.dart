@@ -63,7 +63,7 @@ class AboutScreen extends StatelessWidget {
                     builder: (buttonContext) => OutlinedButton.icon(
                       onPressed: () => _shareApp(buttonContext),
                       icon: const AppIcon(Icons.share_rounded, size: 20),
-                      label: const Tr('Share XPENC'),
+                      label: Tr(tr('Share {0}', [AppInfo.name])),
                     ),
                   ),
                 ),
@@ -224,7 +224,7 @@ class AboutScreen extends StatelessWidget {
                   Divider(height: 1, indent: 60),
                   _LinkTile(
                     icon: Icons.share_rounded,
-                    label: tr('Share XPENC'),
+                    label: tr('Share {0}', [AppInfo.name]),
                     value: tr('Send the Play Store link to a friend'),
                     onTap: () => _shareApp(context),
                   ),

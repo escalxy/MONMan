@@ -1,5 +1,8 @@
 /// Everything the app knows about itself and who made it.
 ///
+/// MONMan is a fork of XPENC by Yash Patil / ExoSynk Labs, adapted for
+/// Indonesian users. All original attribution is preserved below.
+///
 /// [version] and [buildNumber] mirror the `version:` line in `pubspec.yaml`.
 /// They are constants rather than a `package_info_plus` lookup on purpose: that
 /// plugin answers over a platform channel, which means every widget test that
@@ -10,13 +13,13 @@
 class AppInfo {
   const AppInfo._();
 
-  static const name = 'XPENC';
-  static const tagline = 'Money, tracked honestly.';
+  static const name = 'MONMan';
+  static const tagline = 'Kelola keuanganmu, offline & privat.';
 
   /// Shown under the wordmark on the About screen.
   static const description =
-      'Offline-first personal finance. Your ledger, budgets and dues live '
-      'on this device — nothing is ever uploaded.';
+      'Pengelola keuangan pribadi 100% offline. Catatan, anggaran, dan '
+      'tagihan tersimpan di perangkat ini — tidak ada yang diunggah.';
 
   // ── Version ────────────────────────────────────────────────────────────────
   static const version = '1.6.7';

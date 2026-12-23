@@ -52,9 +52,9 @@ final _arabicLetter = RegExp(r'(?=\p{L})\p{Script=Arabic}', unicode: true);
 final _cyrillicLetter = RegExp(r'(?=\p{L})\p{Script=Cyrillic}', unicode: true);
 
 /// The out-of-the-box currency. Kept as the default everywhere so nothing has
-/// to be configured before the first frame, and so existing users (whose
-/// `currencyCode` defaults to `INR`) see no change.
-const Currency kDefaultCurrency = Currency('INR', '₹', 'Indian Rupee');
+/// to be configured before the first frame. MONMan defaults to IDR (Indonesian
+/// Rupiah) with no decimal digits — Rp 50.000, bukan Rp 50.000,00.
+const Currency kDefaultCurrency = Currency('IDR', 'Rp', 'Indonesian Rupiah', decimalDigits: 0);
 
 /// Look a currency up by code — built-in or one the person made
 /// ([customCurrencyList]) — falling back to [kDefaultCurrency] for an unknown
@@ -145,7 +145,7 @@ const List<Currency> kCurrencies = [
   Currency('HUF', 'Ft', 'Hungarian Forint'),
   Currency('ISK', 'kr', 'Icelandic Króna', decimalDigits: 0),
   Currency('INR', '₹', 'Indian Rupee'),
-  Currency('IDR', 'Rp', 'Indonesian Rupiah'),
+  Currency('IDR', 'Rp', 'Indonesian Rupiah', decimalDigits: 0),
   Currency('IRR', '﷼', 'Iranian Rial'),
   Currency('IQD', 'ع.د', 'Iraqi Dinar', decimalDigits: 3),
   Currency('ILS', '₪', 'Israeli New Shekel'),

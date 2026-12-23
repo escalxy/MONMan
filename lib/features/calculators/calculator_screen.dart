@@ -47,6 +47,7 @@ class _DepositCalculatorScreenState extends State<DepositCalculatorScreen>
     with CalculatorFormMixin {
   var _mode = _DepositMode.fd;
   var _compounding = Compounding.quarterly;
+  var _taxWithholding = true;
   late final _amount = field('100000');
   late final _rate = field('7');
   late final _years = field('5');
@@ -63,11 +64,13 @@ class _DepositCalculatorScreenState extends State<DepositCalculatorScreen>
             annualRatePct: numOf(_rate),
             months: months,
             compounding: _compounding,
+            taxWithholding: _taxWithholding,
           )
         : DepositCalculator.recurringDeposit(
             installment: moneyOf(_amount),
             annualRatePct: numOf(_rate),
             months: months,
+            taxWithholding: _taxWithholding,
           );
 
     return CalculatorScaffold(
@@ -119,9 +122,17 @@ class _DepositCalculatorScreenState extends State<DepositCalculatorScreen>
           )
         else
           const SizedBox(height: 4),
+        CalcModeToggle(
+          value: _taxWithholding,
+          options: {
+            true: tr('Potongan pajak bunga final 20%'),
+            false: tr('Tanpa pajak'),
+          },
+          onChanged: (v) => setState(() => _taxWithholding = v),
+        ),
         CalcResultCard(
           label: tr('Maturity value'),
-          value: result.maturity,
+          value: result.netMaturity,
           format: MoneyFormat.symbol,
           sub: months <= 0 ? tr('Enter a tenure') : 'After ${_tenure(months)}',
           parts: [
@@ -130,9 +141,28 @@ class _DepositCalculatorScreenState extends State<DepositCalculatorScreen>
               result.invested,
               cs.primary,
             ),
-            CalcPart(tr('Interest earned'), result.returns, AppColors.income),
+            CalcPart(
+              tr('Interest earned'),
+              result.netInterest,
+              AppColors.income,
+            ),
           ],
         ),
+        if (_taxWithholding && months > 0) ...[
+          const SizedBox(height: 12),
+          CalcBreakdownCard(
+            rows: [
+              CalcRow(tr('Bunga kotor'), formatInr(result.returns)),
+              CalcRow(tr('Pajak (20%)'), formatInr(result.tax)),
+              CalcRow(tr('Bunga bersih'), formatInr(result.netInterest)),
+              CalcRow(
+                tr('Nilai jatuh tempo'),
+                formatInr(result.netMaturity),
+                bold: true,
+              ),
+            ],
+          ),
+        ],
         if (!isFd) ...[
           const SizedBox(height: 12),
           Tr(

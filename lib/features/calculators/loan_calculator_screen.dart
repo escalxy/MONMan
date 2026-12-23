@@ -24,6 +24,7 @@ class _LoanCalculatorScreenState extends State<LoanCalculatorScreen>
   late final _years = field('5');
   late final _months = field('0');
   late final _extra = field('0');
+  var _flat = false;
 
   @override
   Widget build(BuildContext context) {
@@ -34,23 +35,37 @@ class _LoanCalculatorScreenState extends State<LoanCalculatorScreen>
     final tenure = intOf(_years) * 12 + intOf(_months);
     final extra = moneyOf(_extra);
 
-    final emi = LoanAmortization.calculateEmi(
-      principal: principal,
-      annualRatePct: rate,
-      tenureMonths: tenure,
-    );
-    final schedule = LoanAmortization.schedule(
-      startingBalance: principal,
-      annualRatePct: rate,
-      emi: emi,
-    );
-    final totalInterest = schedule.fold(
+    final schedule = _flat
+        ? LoanAmortization.flatSchedule(
+            principal: principal,
+            annualRatePct: rate,
+            tenureMonths: tenure,
+          )
+        : null;
+    final emi = _flat
+        ? (schedule!.isEmpty
+              ? const Money.zero()
+              : schedule.first.principal + schedule.first.interest)
+        : LoanAmortization.calculateEmi(
+            principal: principal,
+            annualRatePct: rate,
+            tenureMonths: tenure,
+          );
+    final rows =
+        schedule ??
+        LoanAmortization.schedule(
+          startingBalance: principal,
+          annualRatePct: rate,
+          emi: emi,
+        );
+    final totalInterest = rows.fold(
       const Money.zero(),
       (Money s, r) => s + r.interest,
     );
 
     // Prepayment comparison, only when an extra amount is entered.
-    final withExtra = extra.isPositive && emi.isPositive
+    // Tidak berlaku untuk bunga flat (bunga tetap, tidak turun saat pelunasan).
+    final withExtra = !_flat && extra.isPositive && emi.isPositive
         ? LoanAmortization.schedule(
             startingBalance: principal,
             annualRatePct: rate,
@@ -65,8 +80,8 @@ class _LoanCalculatorScreenState extends State<LoanCalculatorScreen>
 
     // Group the month-by-month schedule into loan years.
     final yearly = <({Money principal, Money interest, Money balance})>[];
-    for (var i = 0; i < schedule.length; i += 12) {
-      final chunk = schedule.skip(i).take(12);
+    for (var i = 0; i < rows.length; i += 12) {
+      final chunk = rows.skip(i).take(12);
       yearly.add((
         principal: chunk.fold(const Money.zero(), (s, r) => s + r.principal),
         interest: chunk.fold(const Money.zero(), (s, r) => s + r.interest),
@@ -77,6 +92,24 @@ class _LoanCalculatorScreenState extends State<LoanCalculatorScreen>
     return CalculatorScaffold(
       title: tr('Loan EMI'),
       children: [
+        CalcModeToggle(
+          value: _flat,
+          options: {
+            false: tr('Bunga efektif (anuitas)'),
+            true: tr('Bunga flat'),
+          },
+          onChanged: (v) => setState(() => _flat = v),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 16),
+          child: Tr(
+            'Flat umum untuk kredit kendaraan/KTA, efektif/anuitas umum '
+            'untuk KPR.',
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: cs.onSurfaceVariant,
+            ),
+          ),
+        ),
         CalcField(
           controller: _principal,
           label: tr('Loan amount'),
@@ -110,19 +143,21 @@ class _LoanCalculatorScreenState extends State<LoanCalculatorScreen>
             CalcPart(tr('Total interest'), totalInterest, AppColors.expense),
           ],
         ),
-        const SizedBox(height: 20),
-        Tr(
-          'Prepay every month',
-          style: theme.textTheme.titleSmall?.copyWith(
-            fontWeight: FontWeight.w700,
+        if (!_flat) ...[
+          const SizedBox(height: 20),
+          Tr(
+            'Prepay every month',
+            style: theme.textTheme.titleSmall?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
           ),
-        ),
-        const SizedBox(height: 10),
-        CalcField(
-          controller: _extra,
-          label: tr('Extra payment on top of EMI'),
-          prefix: MoneyFormat.inputPrefix,
-        ),
+          const SizedBox(height: 10),
+          CalcField(
+            controller: _extra,
+            label: tr('Extra payment on top of EMI'),
+            prefix: MoneyFormat.inputPrefix,
+          ),
+        ],
         if (withExtra != null && extraInterest != null)
           CalcBreakdownCard(
             rows: [

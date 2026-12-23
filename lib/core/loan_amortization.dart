@@ -163,6 +163,39 @@ class LoanAmortization {
     return rows;
   }
 
+  /// Jadwal angsuran **bunga flat**: bunga tiap bulan tetap
+  /// `pokok × bunga tahunan / 12` dan pokok dibagi rata `pokok / tenor`.
+  /// Cicilan per bulan = pokok bulanan + bunga bulanan (tetap), sehingga
+  /// total bunga = bunga bulanan × [tenureMonths]. Sisa pembulatan pokok
+  /// ditanggung cicilan terakhir agar total pokok tepat sama dengan
+  /// [principal] dan saldo akhir 0. Kosong jika tenor/pokok tidak valid.
+  ///
+  /// Hanya dipakai kalkulator pinjaman; pinjaman di Goals & Loans tetap
+  /// memakai bunga efektif ([schedule]).
+  static List<({int index, Money interest, Money principal, Money balance})>
+  flatSchedule({
+    required Money principal,
+    required double annualRatePct,
+    required int tenureMonths,
+  }) {
+    final rows =
+        <({int index, Money interest, Money principal, Money balance})>[];
+    if (tenureMonths <= 0 || !principal.isPositive) return rows;
+    final interest = Money.fromPaise(
+      (principal.paise * annualRatePct / 1200).round(),
+    );
+    final perMonth = principal.paise ~/ tenureMonths;
+    var balance = principal;
+    for (var i = 0; i < tenureMonths; i++) {
+      final part = i == tenureMonths - 1
+          ? balance
+          : Money.fromPaise(perMonth);
+      balance -= part;
+      rows.add((index: i, interest: interest, principal: part, balance: balance));
+    }
+    return rows;
+  }
+
   static double _pow(double base, int exponent) {
     var result = 1.0;
     for (var i = 0; i < exponent; i++) {

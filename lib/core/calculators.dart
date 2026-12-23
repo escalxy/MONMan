@@ -27,12 +27,36 @@ enum Compounding {
 
 /// What you put in, what it grew to, and the difference.
 class GrowthResult {
-  const GrowthResult({required this.invested, required this.maturity});
+  const GrowthResult({
+    required this.invested,
+    required this.maturity,
+    this.tax = const Money.zero(),
+  });
 
   final Money invested;
+
+  /// Nilai jatuh tempo sebelum pajak (bruto).
   final Money maturity;
 
+  /// Pajak bunga final yang dipotong (nol jika tidak dipotong).
+  final Money tax;
+
+  /// Bunga kotor (sebelum pajak).
   Money get returns => maturity - invested;
+
+  /// Bunga bersih setelah pajak.
+  Money get netInterest => returns - tax;
+
+  /// Nilai jatuh tempo setelah pajak bunga.
+  Money get netMaturity => maturity - tax;
+}
+
+/// Tarif pajak final atas bunga deposito/tabungan berjangka (20%).
+const double kFinalInterestTaxRate = 0.20;
+
+Money _finalInterestTax(Money interest, bool taxWithholding) {
+  if (!taxWithholding || !interest.isPositive) return const Money.zero();
+  return Money.fromPaise((interest.paise * kFinalInterestTaxRate).round());
 }
 
 class DepositCalculator {
@@ -40,31 +64,38 @@ class DepositCalculator {
 
   /// Fixed deposit: `P × (1 + r/n)^(n·t)`, with [months] as the tenure so a
   /// 1 year 6 month FD doesn't have to be typed as 1.5 years.
+  ///
+  /// Jika [taxWithholding] true (default), 20% bunga dipotong sebagai pajak
+  /// final ([GrowthResult.tax]); `maturity` tetap nilai bruto.
   static GrowthResult fixedDeposit({
     required Money principal,
     required double annualRatePct,
     required int months,
     Compounding compounding = Compounding.quarterly,
+    bool taxWithholding = true,
   }) {
     if (!principal.isPositive || months <= 0) {
       return GrowthResult(invested: principal, maturity: principal);
     }
     final n = compounding.perYear;
     final factor = math.pow(1 + annualRatePct / 100 / n, n * months / 12);
+    final maturity = Money.fromPaise((principal.paise * factor).round());
     return GrowthResult(
       invested: principal,
-      maturity: Money.fromPaise((principal.paise * factor).round()),
+      maturity: maturity,
+      tax: _finalInterestTax(maturity - principal, taxWithholding),
     );
   }
 
   /// Recurring deposit, compounded quarterly — the method Indian banks and
   /// the post office use. Each monthly [installment] earns interest for the
   /// months it actually stays in: the first for all [months], the last for
-  /// one.
+  /// one. [taxWithholding] sama seperti [fixedDeposit].
   static GrowthResult recurringDeposit({
     required Money installment,
     required double annualRatePct,
     required int months,
+    bool taxWithholding = true,
   }) {
     if (!installment.isPositive || months <= 0) {
       return const GrowthResult(invested: Money.zero(), maturity: Money.zero());
@@ -74,9 +105,12 @@ class DepositCalculator {
     for (var k = 1; k <= months; k++) {
       maturity += installment.paise * math.pow(1 + q, k / 3);
     }
+    final invested = installment * months;
+    final maturityMoney = Money.fromPaise(maturity.round());
     return GrowthResult(
-      invested: installment * months,
-      maturity: Money.fromPaise(maturity.round()),
+      invested: invested,
+      maturity: maturityMoney,
+      tax: _finalInterestTax(maturityMoney - invested, taxWithholding),
     );
   }
 }

@@ -630,10 +630,11 @@ const _whatsNewEntries = <WhatsNewEntry>[
     title: 'Calculators (Beta)',
     location: 'More → Calculators',
     description:
-        'FD & RD, Loan EMI with a year-wise schedule and prepayment savings, '
-        'SIP & Lumpsum with yearly step-up, PPF, GST, and Income Tax for '
-        'India (new vs old regime), the US, the UK and Germany. Results '
-        'update as you type.',
+        'Deposito & tabungan berjangka dengan pajak bunga final 20%, '
+        'cicilan pinjaman (bunga flat atau efektif) lengkap dengan jadwal '
+        'per tahun dan hemat pelunasan awal, SIP & sekali bayar dengan '
+        'kenaikan tahunan, serta PPh 21 dan PPN untuk pengguna Indonesia. '
+        'Hasil langsung berubah saat kamu mengetik.',
   ),
   WhatsNewEntry(
     icon: Icons.tune_rounded,

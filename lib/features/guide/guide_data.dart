@@ -312,13 +312,14 @@ const guideSections = <GuideSection>[
       icon: Icons.calculate_outlined,
       title: 'Calculations (Beta)',
       whatItDoes:
-          'Every calculator on one page: FD & RD, Loan EMI (year-wise '
-          'schedule, prepayment savings), SIP & Lumpsum with yearly '
-          'step-up, and Income Tax for the US, the UK and Germany. In ₹, '
-          'also PPF, GST and India’s income tax (new vs old regime).',
+          'Semua kalkulator dalam satu halaman: Deposito Berjangka & '
+          'tabungan berjangka (pajak bunga final 20%), cicilan pinjaman '
+          '(bunga flat atau efektif, jadwal per tahun, hemat pelunasan '
+          'awal), SIP & sekali bayar dengan kenaikan tahunan. Dalam Rp '
+          '(IDR), tersedia juga PPh 21 dan PPN.',
       howToUse:
-          'Pick a calculator and type — results update live. For Income '
-          'Tax, choose the country first. Nothing is saved to your ledger.',
+          'Pilih kalkulator lalu ketik angkanya, hasil langsung berubah. '
+          'Tidak ada yang tersimpan ke catatan keuanganmu.',
       location: 'More → Calculations',
     ),
   ]),

@@ -80,3 +80,23 @@ packages/flutter_tesseract_ocr_floss/android/.gradle/
 # tool/l10n/wrap_strings.dart reports, rewritten on every run
 tool/l10n/findings.txt
 tool/l10n/const_data.txt
+
+# Legacy Flutter
+.flutter-plugins
+.packages
+
+# Signing & release artifacts (anywhere in the repo)
+*.jks
+*.keystore
+*.apk
+*.aab
+
+# Environment / secrets
+.env
+.env.*
+
+# OS
+Thumbs.db
+
+# AI agent working notes
+.agents/

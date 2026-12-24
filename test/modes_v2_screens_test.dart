@@ -115,7 +115,7 @@ void main() {
     await tester.runAsync(() => spend(1000, modeId: g.mode, payee: 'Shack'));
     await pump(tester, const DashboardScreen());
     expect(find.text('Left to spend'), findsOneWidget);
-    expect(find.textContaining('6,000'), findsWidgets);
+    expect(find.textContaining('6.000'), findsWidgets);
     for (final label in ['ACCOUNTS', 'PEOPLE', 'PLANNED']) {
       await tester.scrollUntilVisible(find.text(label), 300);
       expect(find.text(label), findsOneWidget);
@@ -164,7 +164,7 @@ void main() {
 
     await pump(tester, const AccountsScreen());
     expect(find.text('For Goa trip'), findsOneWidget);
-    expect(find.textContaining('3,500'), findsWidgets);
+    expect(find.textContaining('3.500'), findsWidgets);
     await unmount(tester);
 
     await pump(tester, const BudgetsScreen());

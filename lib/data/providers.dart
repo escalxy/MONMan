@@ -1205,12 +1205,16 @@ final currencyProvider = Provider<Currency>((ref) {
 
 /// Where the user lives (`Settings.countryCode`), as an ISO code. Before a
 /// country was ever stored (databases from older versions), it falls back
-/// to the parent currency's home when that's unambiguous — ₹ means India.
-/// Null when neither says.
+/// to the parent currency's home when that's unambiguous — Rp means
+/// Indonesia, ₹ means India. Null when neither says.
 final homeCountryProvider = Provider<String?>((ref) {
   final stored = ref.watch(settingsProvider).valueOrNull?.countryCode;
   if (stored != null && stored.isNotEmpty) return stored.toUpperCase();
-  return ref.watch(currencyProvider).code == 'INR' ? 'IN' : null;
+  return switch (ref.watch(currencyProvider).code) {
+    'IDR' => 'ID',
+    'INR' => 'IN',
+    _ => null,
+  };
 });
 
 /// Whether Indonesia-only tools (PPh 21, PPN, PPF) are offered —

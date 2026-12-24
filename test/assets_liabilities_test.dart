@@ -99,7 +99,7 @@ void main() {
 
     expect(find.text('You own'), findsOneWidget);
     expect(find.text('You owe'), findsOneWidget);
-    expect(find.textContaining('3,000'), findsWidgets);
+    expect(find.textContaining('3.000'), findsWidgets);
     expect(find.textContaining('800'), findsWidgets);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox.shrink());

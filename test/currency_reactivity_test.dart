@@ -54,6 +54,7 @@ void main() {
 
     // The default is the Rupiah, which shows no cents.
     expect(find.textContaining('Rp'), findsOneWidget);
+    expect(find.textContaining('Rp1.25'), findsOneWidget);
     expect(find.textContaining(r'$'), findsNothing);
     expect(find.textContaining('.50'), findsNothing);
 

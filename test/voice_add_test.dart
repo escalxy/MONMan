@@ -90,6 +90,7 @@ void main() {
       await db.setCurrencyCode('IDR');
       await c.read(settingsProvider.future);
       await Future<void>.delayed(Duration.zero);
+      expect(c.read(homeCountryProvider), 'ID');
       expect(c.read(indiaToolsProvider), isTrue);
 
       await db.setCurrencyCode('INR');

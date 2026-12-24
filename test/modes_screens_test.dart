@@ -158,7 +158,7 @@ void main() {
     await pump(tester, ModeDetailScreen(modeId: id!));
 
     expect(find.text('Goa trip'), findsWidgets);
-    expect(find.textContaining('1,500'), findsWidgets);
+    expect(find.textContaining('1.500'), findsWidgets);
     expect(find.textContaining('left of'), findsOneWidget);
     expect(find.text('Shack'), findsOneWidget);
     expect(find.text('Ferry'), findsOneWidget);

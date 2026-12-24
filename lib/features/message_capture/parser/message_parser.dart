@@ -67,6 +67,28 @@ class MessageParser {
     caseSensitive: false,
   );
 
+  /// Fund-receipt phrases. These decide credit even when `pembayaran` comes
+  /// first, so a merchant's `Pembayaran QRIS diterima Rp50.000` is income.
+  /// `qris diterima` also covers `pembayaran qris diterima`.
+  static final _idReceipt = RegExp(
+    r'\b(?:qris\s+diterima|pembayaran\s+diterima|telah\s+diterima|'
+    r'dana\s+diterima|uang\s+masuk|transfer\s+masuk|'
+    r'anda\s+(?:telah\s+)?menerima)\b',
+    caseSensitive: false,
+  );
+
+  /// The payer's own receipt: the biller received the user's money, e.g.
+  /// `Pembayaran Anda telah diterima oleh PLN`. When any of these appear,
+  /// [_idReceipt] gets no priority and the first-verb rule decides as before.
+  static final _idPayerSide = RegExp(
+    r'\b(?:diterima\s+oleh|kami\s+terima|pembayaran\s+(?:anda|ke|tagihan)|'
+    r'(?:berhasil|telah)\s+dibayar)\b',
+    caseSensitive: false,
+  );
+
+  /// The one debit word a receipt phrase may override, see [_receiptWins].
+  static final _idPaymentWord = RegExp(r'\bpembayaran\b', caseSensitive: false);
+
   /// A bare `masuk` ("saldo ... masuk") only counts when nothing more specific
   /// was found, because it also appears in unrelated phrases.
   static final _idWeakCredit = RegExp(r'\bmasuk\b', caseSensitive: false);
@@ -270,11 +292,14 @@ class MessageParser {
   /// Specific phrases (`transfer masuk`, `top up`) beat the bare word `masuk`,
   /// which only decides when nothing else matched. `kartu kredit/debit` is
   /// blanked out first: it names a card, not a direction.
+  ///
+  /// One exception runs first, see [_receiptWins].
   TxDirection? _extractDirection(String raw) {
     final body = raw.replaceAllMapped(
       _cardProduct,
       (m) => ' ' * m.group(0)!.length,
     );
+    if (_receiptWins(body)) return TxDirection.credit;
     final d = _firstStart(body, _debit, _idDebit);
     final c = _firstStart(body, _credit, _idCredit);
     if (d == null && c == null) {
@@ -283,6 +308,22 @@ class MessageParser {
     if (d == null) return TxDirection.credit;
     if (c == null) return TxDirection.debit;
     return d < c ? TxDirection.debit : TxDirection.credit;
+  }
+
+  /// A fund-receipt phrase ([_idReceipt]) means credit even after an earlier
+  /// `pembayaran`, as in `Pembayaran QRIS diterima Rp50.000`.
+  ///
+  /// `telah diterima` is ambiguous, so the priority is switched off in two
+  /// cases and the first-verb rule decides as before (never a forced debit):
+  /// the text is the payer's own receipt ([_idPayerSide]), or it has any
+  /// other money-out word (`transfer ke`, `top up`, `debited`, ...), as in
+  /// `Transfer ke BUDI Rp500.000 telah diterima`.
+  static bool _receiptWins(String body) {
+    if (!_idReceipt.hasMatch(body) || _idPayerSide.hasMatch(body)) {
+      return false;
+    }
+    final rest = body.replaceAll(_idPaymentWord, ' ');
+    return !_debit.hasMatch(rest) && !_idDebit.hasMatch(rest);
   }
 
   static int? _firstStart(String body, RegExp a, RegExp b) {

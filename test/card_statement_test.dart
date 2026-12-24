@@ -159,8 +159,8 @@ void main() {
     expect(find.textContaining('Statement, closed'), findsOneWidget);
     expect(find.textContaining('Left to pay'), findsOneWidget);
     expect(find.textContaining('Next statement so far'), findsOneWidget);
-    expect(find.textContaining('5,000'), findsWidgets);
-    expect(find.textContaining('1,200'), findsWidgets);
+    expect(find.textContaining('5.000'), findsWidgets);
+    expect(find.textContaining('1.200'), findsWidgets);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(seconds: 1));

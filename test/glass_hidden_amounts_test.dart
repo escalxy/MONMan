@@ -35,7 +35,7 @@ void main() {
     final handle = tester.ensureSemantics();
     await tester.pumpWidget(app(Money.fromRupees(1234), glass: true));
     expect(find.byType(ImageFiltered), findsOneWidget);
-    expect(find.textContaining('1,234'), findsNothing);
+    expect(find.textContaining('1.234'), findsNothing);
     expect(find.bySemanticsLabel('Amount hidden'), findsOneWidget);
     final small = shown(tester);
 

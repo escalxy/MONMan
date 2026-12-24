@@ -179,8 +179,9 @@ class MoneyText extends StatelessWidget {
   final TextStyle? style;
   final Color? color;
 
-  /// Draws what follows the decimal point at this fraction of the figure's
-  /// size — `₹1,24,500`·`.50` — so a headline reads by its whole part.
+  /// Draws what follows the currency's decimal mark at this fraction of the
+  /// figure's size — `₹1,24,500`·`.50` — so a headline reads by its whole
+  /// part. A currency without decimals (`Rp1.250.000`) is drawn whole.
   /// Null (the default) draws it all at one size.
   final double? fractionScale;
 
@@ -248,7 +249,7 @@ class MoneyText extends StatelessWidget {
                     : MoneyFormat.symbolIn(amount, currency!);
 
     final scale = fractionScale;
-    final dot = text.lastIndexOf('.');
+    final dot = MoneyFormat.fractionStartIn(text, displayCurrency);
     if (!hidden && scale != null && dot > 0 && dot < text.length - 1) {
       final size = textStyle?.fontSize ?? 16;
       return Text.rich(

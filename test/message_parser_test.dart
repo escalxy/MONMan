@@ -318,4 +318,56 @@ void main() {
       expect(templateForSender('JD-HDFCBK-S')?.bank, 'HDFC Bank');
     });
   });
+
+  group('Indonesian receipts beat an earlier "pembayaran"', () {
+    test('Pembayaran QRIS diterima is income', () {
+      final p = ok('Pembayaran QRIS diterima Rp50.000', sender: 'BCA');
+      expect(p.amount, Money.fromRupees(50000));
+      expect(p.currency, 'IDR');
+      expect(p.direction, TxDirection.credit);
+    });
+
+    test('other receipt phrases are income', () {
+      expect(
+          ok('Pembayaran diterima Rp1.250.000 dari BUDI', sender: 'BCA')
+              .direction,
+          TxDirection.credit);
+      final p = ok('Dana diterima Rp1.250.000 dari BUDI', sender: 'DANA');
+      expect(p.amount, Money.fromRupees(1250000));
+      expect(p.direction, TxDirection.credit);
+      expect(
+          ok('Anda telah menerima transfer Rp75.000', sender: 'OVO')
+              .direction,
+          TxDirection.credit);
+      final masuk = ok('Pembayaran dari BUDI SANTOSO, uang masuk Rp200.000',
+          sender: 'BCA');
+      expect(masuk.amount, Money.fromRupees(200000));
+      expect(masuk.direction, TxDirection.credit);
+    });
+
+    test('the payer side stays an expense', () {
+      final qris =
+          ok('Pembayaran QRIS berhasil Rp50.000 ke WARUNG ABC', sender: 'BCA');
+      expect(qris.amount, Money.fromRupees(50000));
+      expect(qris.direction, TxDirection.debit);
+      expect(
+          ok('Pembayaran Anda sebesar Rp150.000 telah diterima oleh PLN',
+                  sender: 'BCA')
+              .direction,
+          TxDirection.debit);
+      expect(
+          ok('Pembayaran tagihan Anda sebesar Rp150.000 telah kami terima',
+                  sender: 'BCA')
+              .direction,
+          TxDirection.debit);
+    });
+
+    test('telah diterima does not override other money-out verbs', () {
+      final p = ok('Transfer ke BUDI Rp500.000 telah diterima', sender: 'BCA');
+      expect(p.amount, Money.fromRupees(500000));
+      expect(p.direction, TxDirection.debit);
+      expect(ok('Top up Rp100.000 telah diterima', sender: 'DANA').direction,
+          TxDirection.debit);
+    });
+  });
 }

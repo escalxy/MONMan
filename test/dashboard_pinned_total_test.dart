@@ -57,8 +57,27 @@ void main() {
         matching: find.byType(Text),
       ),
     );
-    expect(text.data, 'Rp1,234');
+    expect(text.data, 'Rp1.234');
     expect(text.textSpan, isNull);
+
+    // The grouping dots of a bigger figure are not a decimal mark either.
+    await tester.pumpWidget(
+      MaterialApp(
+        home: MoneyText(
+          Money.fromRupees(1250000),
+          style: const TextStyle(fontSize: 20),
+          fractionScale: 0.5,
+        ),
+      ),
+    );
+    final whole = tester.widget<Text>(
+      find.descendant(
+        of: find.byType(MoneyText),
+        matching: find.byType(Text),
+      ),
+    );
+    expect(whole.data, 'Rp1.250.000');
+    expect(whole.textSpan, isNull);
   });
 
   testWidgets('the Dashboard title becomes Total money once the card has '

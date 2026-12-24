@@ -108,7 +108,7 @@ void main() {
         await db.setCalendarShowsAmounts(true);
       });
       await pump(tester, const CalendarScreen());
-      expect(find.text('1.5K'), findsOneWidget);
+      expect(find.text('1,5\u00A0rb'), findsOneWidget);
       expect(tester.takeException(), isNull);
       await unmount(tester);
     });
@@ -120,7 +120,7 @@ void main() {
         await db.setHideAmounts(true);
       });
       await pump(tester, const CalendarScreen());
-      expect(find.text('1.5K'), findsNothing);
+      expect(find.text('1,5\u00A0rb'), findsNothing);
       expect(tester.takeException(), isNull);
       await unmount(tester);
     });

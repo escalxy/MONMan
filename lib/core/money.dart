@@ -20,15 +20,43 @@ class Money implements Comparable<Money> {
   /// Build from a rupee amount. Rounds to the nearest paisa.
   factory Money.fromRupees(num rupees) => Money((rupees * 100).round());
 
-  /// Parse user input like `"1,250.50"`, `"₹1250"`, `"1250"`.
-  /// Returns `null` when the text isn't a valid amount.
-  static Money? tryParse(String input) {
+  /// Parse user input like `"1,250.50"`, `"₹1250"`, `"1250"` — and the
+  /// Indonesian way, dots grouping thousands: `"Rp1.250.000"`,
+  /// `"1.250.000,50"`, `"50.000"`. Returns `null` when the text isn't a
+  /// valid amount.
+  ///
+  /// Dots group thousands only in that exact shape (1–3 digits, not
+  /// starting with 0, then `.ddd` groups, optionally a `,` decimal part):
+  /// always with two or more groups or a decimal comma, which can't be a
+  /// decimal number; with one group (`50.000`, `1.250`) only when
+  /// [currency] — by default the configured [MoneyFormat.currency] — has
+  /// no decimals, like the rupiah. Otherwise `1.250` stays 1.25, and
+  /// everything else reads as it always has.
+  static Money? tryParse(String input, {Currency? currency}) {
+    final grouped = _dotGrouped.firstMatch(
+      input.replaceAll(RegExp(r'[^0-9.,\-]'), ''),
+    );
+    if (grouped != null) {
+      final whole = grouped[2]!;
+      final fraction = grouped[3];
+      final noDecimals = (currency ?? MoneyFormat.currency).decimalDigits == 0;
+      if (fraction != null || '.'.allMatches(whole).length > 1 || noDecimals) {
+        final value = double.tryParse(
+          '${grouped[1]}${whole.replaceAll('.', '')}'
+          '${fraction == null ? '' : '.$fraction'}',
+        );
+        return value == null ? null : Money.fromRupees(value);
+      }
+    }
     final cleaned = input.replaceAll(RegExp(r'[^0-9.\-]'), '');
     if (cleaned.isEmpty) return null;
     final rupees = double.tryParse(cleaned);
     if (rupees == null) return null;
     return Money.fromRupees(rupees);
   }
+
+  static final _dotGrouped =
+      RegExp(r'^(-?)([1-9]\d{0,2}(?:\.\d{3})+)(?:,(\d+))?$');
 
   /// Text typed on the phone's own keyboard (a notification reply), where
   /// either mark can be the decimal one: `12,50` is 12.50 in most of Europe
@@ -39,8 +67,9 @@ class Money implements Comparable<Money> {
   /// - one mark followed by one or two digits: the decimal (`12,5`,
   ///   `12,50`, `12.50`);
   /// - otherwise a comma groups thousands (`1,250`, `1,25,000`), and so do
-  ///   repeated dots (`1.234.567`). A lone `1.234` stays 1.234, as
-  ///   [tryParse] always read it.
+  ///   repeated dots (`1.234.567`). A lone `1.234` reads as [tryParse]
+  ///   reads it: 1234 for a currency without decimals (the rupiah), 1.234
+  ///   otherwise.
   static Money? tryParseTyped(String input) {
     final s = input.replaceAll(RegExp(r'[^0-9.,\-]'), '');
     final lastDot = s.lastIndexOf('.');
@@ -124,9 +153,15 @@ class MoneyFormat {
     _compact = _buildCompact(currency, showSymbol);
   }
 
-  // Digit grouping follows the currency's home convention: the rupee groups in
-  // lakhs (12,34,567), everyone else in thousands (1,234,567).
-  static String _localeFor(Currency c) => c.code == 'INR' ? 'en_IN' : 'en_US';
+  // Digit grouping follows the currency's home convention: the rupee groups
+  // in lakhs (12,34,567), the rupiah with dots and a decimal comma
+  // (1.234.567 — intl's `id`, which is what `id_ID` resolves to), everyone
+  // else in thousands (1,234,567).
+  static String _localeFor(Currency c) => switch (c.code) {
+        'INR' => 'en_IN',
+        'IDR' => 'id',
+        _ => 'en_US',
+      };
 
   /// [Currency.shownSymbol] as an amount's prefix: a code standing in for a
   /// symbol keeps a (non-breaking) space before the digits — "JOD 99.991".
@@ -177,6 +212,15 @@ class MoneyFormat {
 
   /// `12,50,000.00` — never carries a symbol, whatever the setting.
   static String bare(Money m) => _bare.format(m.rupees);
+
+  /// Where the fraction starts in [text], an amount formatted in
+  /// [currency] — the index of its locale's decimal mark — or -1 when it
+  /// has none. A currency without decimals never has one, so the
+  /// rupiah's grouping dots (Rp1.250.000) are never taken for it.
+  static int fractionStartIn(String text, Currency currency) {
+    if (currency.decimalDigits == 0) return -1;
+    return text.lastIndexOf(_buildBare(currency).symbols.DECIMAL_SEP);
+  }
 
   /// `₹12.5L` — for tight spaces like chart labels.
   static String compact(Money m) => _compact.format(m.rupees).trim();

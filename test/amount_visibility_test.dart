@@ -51,13 +51,13 @@ void main() {
       (tester) async {
     await tester.pumpWidget(const _Harness());
 
-    expect(find.textContaining('Rp1,250,000'), findsOneWidget);
+    expect(find.textContaining('Rp1.250.000'), findsOneWidget);
     expect(find.textContaining('•'), findsNothing);
 
     await tester.tap(find.text('hide'));
     await tester.pump();
 
-    expect(find.textContaining('Rp1,250,000'), findsNothing);
+    expect(find.textContaining('Rp1.250.000'), findsNothing);
     expect(find.textContaining('•'), findsOneWidget);
   });
 
@@ -86,7 +86,7 @@ void main() {
     await tester.pumpWidget(
       const MaterialApp(home: Scaffold(body: MoneyText(Money(125000000)))),
     );
-    expect(find.textContaining('Rp1,250,000'), findsOneWidget);
+    expect(find.textContaining('Rp1.250.000'), findsOneWidget);
   });
 
   group('Settings.hideAmounts persistence', () {

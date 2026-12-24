@@ -11,11 +11,13 @@ of sync with each other.
 
 The mark
 --------
-A white "X" on a near-black squircle. The X is two stadium bars crossed at
-right angles; the ascending bar is punched out of the descending one by a thin
-transparent seam, so the two strokes read as separate objects at 48 dp instead
-of merging into a blob. The seam is transparent rather than black, which is
-what lets the same foreground sit on the adaptive icon's own background layer.
+A white "M" on a near-black squircle — the same shape `BrandMark` paints in
+`lib/core/branding/brand_mark.dart` (`BrandGeometry`). The M is one monoline
+stroke through five points: up the left stem, down to the middle vertex, up
+and down the right stem, with round caps and round joins, mirror-symmetric
+about the vertical centre line. It is drawn as the union of one stadium per
+segment, which is exactly that stroke. The numbers are duplicated, not shared
+(Python here, Dart there): change one, change the other.
 
 Anti-aliasing: PIL has none, so every shape is rasterised into a single-channel
 mask at SS× scale and box-filtered down. Masks (not RGBA) because resizing an
@@ -33,7 +35,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 # ── Brand ────────────────────────────────────────────────────────────────────
-INK = (255, 255, 255)          # the X
+INK = (255, 255, 255)          # the M
 TILE_TOP = (23, 23, 26)        # squircle gradient, top
 TILE_BOTTOM = (0, 0, 0)        # squircle gradient, bottom — true black, AMOLED
 RIM_ALPHA = 22                 # hairline light edge, keeps the tile off a dark wall
@@ -50,19 +52,39 @@ WEB = ROOT / "web"
 
 
 class Geometry:
-    """Where the X sits inside its canvas, as fractions of canvas width."""
+    """Where the M sits inside its canvas, as fractions of the canvas size.
 
-    def __init__(self, bar_len: float, thickness: float, seam: float):
-        self.bar_len = bar_len
+    `half_width` is the distance from the centre line to each stem's centre
+    line; `top`, `bottom` and `vertex` are centre-line heights: where the
+    stems start and end, and where the two diagonals meet."""
+
+    def __init__(self, thickness: float, half_width: float,
+                 top: float, bottom: float, vertex: float):
         self.thickness = thickness
-        self.seam = seam
+        self.half_width = half_width
+        self.top = top
+        self.bottom = bottom
+        self.vertex = vertex
 
     def scaled(self, k: float) -> "Geometry":
-        return Geometry(self.bar_len * k, self.thickness * k, self.seam * k)
+        """The same M scaled by k about the canvas centre."""
+        def about_centre(v: float) -> float:
+            return 0.5 + (v - 0.5) * k
+        return Geometry(self.thickness * k, self.half_width * k,
+                        about_centre(self.top), about_centre(self.bottom),
+                        about_centre(self.vertex))
+
+    def points(self):
+        """The stroke's five centre-line points, in canvas fractions."""
+        left, right = 0.5 - self.half_width, 0.5 + self.half_width
+        return [(left, self.bottom), (left, self.top), (0.5, self.vertex),
+                (right, self.top), (right, self.bottom)]
 
 
-# The one hand-chosen framing: on a legacy icon the X spans ~49% of the tile.
-LEGACY = Geometry(bar_len=0.560, thickness=0.128, seam=0.030)
+# The one hand-chosen framing, identical to BrandGeometry in brand_mark.dart:
+# with its round caps the M spans 0.512 × 0.452 of the tile, centred.
+LEGACY = Geometry(thickness=0.112, half_width=0.200,
+                  top=0.330, bottom=0.670, vertex=0.555)
 
 # An adaptive icon is a 108 dp canvas of which the launcher only ever shows the
 # middle 72 dp. Shrinking the mark by exactly that ratio makes it come out the
@@ -73,7 +95,7 @@ ADAPTIVE = LEGACY.scaled(72 / 108)
 SPLASH = LEGACY.scaled(1.5)
 
 # The same numbers in the VectorDrawable's 108×108 viewport, for the themed icon.
-VEC_BAR_LEN = ADAPTIVE.bar_len * 108
+VEC_POINTS = [(x * 108, y * 108) for x, y in ADAPTIVE.points()]
 VEC_THICK = ADAPTIVE.thickness * 108
 
 
@@ -92,16 +114,17 @@ def _squircle_points(cx: float, cy: float, a: float, steps: int = 720):
     return pts
 
 
-def _stadium(draw: ImageDraw.ImageDraw, cx, cy, half, thick, angle_deg, value):
-    """A rounded-cap bar of length 2*half through (cx, cy) at angle_deg."""
-    rad = math.radians(angle_deg)
-    dx, dy = math.cos(rad) * half, math.sin(rad) * half
-    x0, y0 = cx - dx, cy - dy
-    x1, y1 = cx + dx, cy + dy
+def _capsule(draw: ImageDraw.ImageDraw, a, b, thick, value):
+    """A stadium `thick` wide whose centre line runs from a to b."""
+    (x0, y0), (x1, y1) = a, b
     r = thick / 2
-    draw.line([(x0, y0), (x1, y1)], fill=value, width=int(round(thick)))
-    # PIL has no round caps — add them.
-    for x, y in ((x0, y0), (x1, y1)):
+    length = math.hypot(x1 - x0, y1 - y0)
+    nx, ny = (y1 - y0) / length * r, -(x1 - x0) / length * r
+    # The body as an exact-width polygon (draw.line rounds width to an int)...
+    draw.polygon([(x0 + nx, y0 + ny), (x1 + nx, y1 + ny),
+                  (x1 - nx, y1 - ny), (x0 - nx, y0 - ny)], fill=value)
+    # ...and PIL has no round caps — add them.
+    for x, y in (a, b):
         draw.ellipse([x - r, y - r, x + r, y + r], fill=value)
 
 
@@ -110,19 +133,16 @@ def _downsample(mask: Image.Image, size: int) -> Image.Image:
 
 
 def mark_mask(size: int, g: Geometry) -> Image.Image:
-    """Alpha mask of the X, anti-aliased, seam knocked out to zero."""
+    """Alpha mask of the M, anti-aliased: one capsule per stroke segment, so
+    the caps and the joins come out round."""
     s = size * SS
     m = Image.new("L", (s, s), 0)
     d = ImageDraw.Draw(m)
 
-    c = s / 2
-    half = g.bar_len * s / 2
+    pts = [(x * s, y * s) for x, y in g.points()]
     thick = g.thickness * s
-    seam = g.seam * s
-
-    _stadium(d, c, c, half, thick, 45, 255)                 # descending ↘
-    _stadium(d, c, c, half, thick + 2 * seam, -45, 0)       # carve the seam
-    _stadium(d, c, c, half, thick, -45, 255)                # ascending ↗
+    for a, b in zip(pts, pts[1:]):
+        _capsule(d, a, b, thick, 255)
     return _downsample(m, size)
 
 
@@ -176,7 +196,7 @@ def tile(size: int, circle: bool = False) -> Image.Image:
 
 
 def icon(size: int, circle: bool = False) -> Image.Image:
-    """Full launcher / favicon artwork: X on tile."""
+    """Full launcher / favicon artwork: M on tile."""
     base = tile(size, circle)
     ink = Image.new("RGBA", (size, size), INK + (0,))
     ink.putalpha(mark_mask(size, LEGACY))
@@ -184,7 +204,7 @@ def icon(size: int, circle: bool = False) -> Image.Image:
 
 
 def foreground(size: int) -> Image.Image:
-    """Adaptive-icon foreground: the X alone, on transparency."""
+    """Adaptive-icon foreground: the M alone, on transparency."""
     img = Image.new("RGBA", (size, size), INK + (0,))
     img.putalpha(mark_mask(size, ADAPTIVE))
     return img
@@ -222,24 +242,25 @@ ADAPTIVE_XML = """<?xml version="1.0" encoding="utf-8"?>
 """
 
 
-def _bar_path(length: float, thick: float) -> str:
-    """One stadium bar as SVG/VectorDrawable path data, centred on (54, 54)."""
+def _capsule_path(a, b, thick: float) -> str:
+    """One stadium as SVG/VectorDrawable path data, centre line a → b."""
+    (x0, y0), (x1, y1) = a, b
     r = thick / 2
-    x0, x1 = 54 - length / 2 + r, 54 + length / 2 - r
-    y0, y1 = 54 - r, 54 + r
-    return (f"M{x0:.2f},{y0:.2f} H{x1:.2f} "
-            f"A{r:.2f},{r:.2f} 0 0 1 {x1:.2f},{y1:.2f} "
-            f"H{x0:.2f} A{r:.2f},{r:.2f} 0 0 1 {x0:.2f},{y0:.2f} Z")
+    length = math.hypot(x1 - x0, y1 - y0)
+    nx, ny = (y1 - y0) / length * r, -(x1 - x0) / length * r
+    return (f"M{x0 + nx:.2f},{y0 + ny:.2f} L{x1 + nx:.2f},{y1 + ny:.2f} "
+            f"A{r:.2f},{r:.2f} 0 0 1 {x1 - nx:.2f},{y1 - ny:.2f} "
+            f"L{x0 - nx:.2f},{y0 - ny:.2f} "
+            f"A{r:.2f},{r:.2f} 0 0 1 {x0 + nx:.2f},{y0 + ny:.2f} Z")
 
 
 def monochrome_vector() -> str:
-    """Themed-icon drawable (Android 13+). Single tint, so no seam is drawn."""
-    bar = _bar_path(VEC_BAR_LEN, VEC_THICK)
+    """Themed-icon drawable (Android 13+): the M as one filled capsule per
+    stroke segment. Separate paths, so overlaps can never cancel out."""
     groups = "\n".join(
-        f'''    <group android:pivotX="54" android:pivotY="54" android:rotation="{rot}">
-        <path android:fillColor="#FFFFFFFF" android:pathData="{bar}" />
-    </group>'''
-        for rot in (45, -45)
+        f'    <path android:fillColor="#FFFFFFFF" '
+        f'android:pathData="{_capsule_path(a, b, VEC_THICK)}" />'
+        for a, b in zip(VEC_POINTS, VEC_POINTS[1:])
     )
     return f"""<?xml version="1.0" encoding="utf-8"?>
 <!-- Generated by tool/generate_icons.py — do not hand-edit. -->
@@ -257,9 +278,8 @@ def svg_master() -> str:
     """Scalable source of truth for the web / press kit."""
     pts = _squircle_points(512, 512, 512 * (1 - TILE_INSET), steps=180)
     poly = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
-    bar_len, thick = LEGACY.bar_len * 1024, LEGACY.thickness * 1024
-    r = thick / 2
-    x0, x1 = 512 - bar_len / 2 + r, 512 + bar_len / 2 - r
+    thick = LEGACY.thickness * 1024
+    stroke = " ".join(f"{x * 1024:.1f},{y * 1024:.1f}" for x, y in LEGACY.points())
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
   <title>XPENC</title>
   <defs>
@@ -272,12 +292,8 @@ def svg_master() -> str:
   <g clip-path="url(#squircle)">
     <rect width="1024" height="1024" fill="url(#tile)"/>
   </g>
-  <g stroke="#FFFFFF" stroke-width="{thick:.1f}" stroke-linecap="round" fill="none">
-    <line x1="{x0:.1f}" y1="{x0:.1f}" x2="{x1:.1f}" y2="{x1:.1f}"/>
-    <line x1="{x0:.1f}" y1="{x1:.1f}" x2="{x1:.1f}" y2="{x0:.1f}"
-          stroke="#000000" stroke-width="{thick + 2 * LEGACY.seam * 1024:.1f}"/>
-    <line x1="{x0:.1f}" y1="{x1:.1f}" x2="{x1:.1f}" y2="{x0:.1f}" stroke="#FFFFFF"/>
-  </g>
+  <polyline points="{stroke}" fill="none" stroke="#FFFFFF"
+            stroke-width="{thick:.1f}" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 """
 

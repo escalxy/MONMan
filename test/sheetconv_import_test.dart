@@ -3,9 +3,9 @@ import 'dart:io';
 
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/currency.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/tables.dart';
+import 'package:monman/core/currency.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/tables.dart';
 
 /// The website's spreadsheet converter (website/sheetconv.html, core in
 /// website/js/sheetconv-core.js) hand-writes backup JSON for

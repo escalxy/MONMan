@@ -1,8 +1,8 @@
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/currency.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/data/database.dart';
+import 'package:monman/core/currency.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/data/database.dart';
 
 /// Multi-currency (issue #6): amounts can render in any currency, and the
 /// symbol can be hidden entirely for a currency we don't carry.

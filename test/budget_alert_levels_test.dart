@@ -4,12 +4,12 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/core/notifications/notification_service.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/providers.dart';
-import 'package:xpenc/data/tables.dart';
-import 'package:xpenc/features/budgets/budgets_screen.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/core/notifications/notification_service.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/providers.dart';
+import 'package:monman/data/tables.dart';
+import 'package:monman/features/budgets/budgets_screen.dart';
 
 /// #186: a budget can alert at several levels — 50%, 80%, 100% — each once
 /// a period.

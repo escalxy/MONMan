@@ -1,10 +1,10 @@
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/currency.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/core/widgets/money_text.dart';
-import 'package:xpenc/data/database.dart';
+import 'package:monman/core/currency.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/core/widgets/money_text.dart';
+import 'package:monman/data/database.dart';
 
 /// The eye icon in the top bar flips this, and every amount on screen must
 /// mask or reveal instantly — not just the next screen the user opens. Mirrors

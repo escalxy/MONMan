@@ -2,11 +2,11 @@ import 'dart:convert';
 
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/connector/shared/shared_merge.dart';
-import 'package:xpenc/core/connector/shared/shared_snapshot.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/tables.dart';
+import 'package:monman/core/connector/shared/shared_merge.dart';
+import 'package:monman/core/connector/shared/shared_snapshot.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/tables.dart';
 
 /// Entries shared with Connector friends: the snapshot Connector leaves,
 /// the merge rules, and what the database does with them.

@@ -1,10 +1,10 @@
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/providers.dart';
-import 'package:xpenc/data/tables.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/providers.dart';
+import 'package:monman/data/tables.dart';
 
 /// GitHub #201: a refund — money in under a money-out category — gives back
 /// to that category's budget. €200 budget, €100 spent, €30 refunded: €70

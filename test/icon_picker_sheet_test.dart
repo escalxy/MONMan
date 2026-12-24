@@ -2,14 +2,14 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/app_icons.dart';
-import 'package:xpenc/core/theme/app_theme.dart';
-import 'package:xpenc/core/widgets/app_surfaces.dart';
-import 'package:xpenc/core/widgets/custom_icon_badge.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/providers.dart';
-import 'package:xpenc/features/accounts/add_account_sheet.dart';
-import 'package:xpenc/features/categories/categories_screen.dart';
+import 'package:monman/core/app_icons.dart';
+import 'package:monman/core/theme/app_theme.dart';
+import 'package:monman/core/widgets/app_surfaces.dart';
+import 'package:monman/core/widgets/custom_icon_badge.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/providers.dart';
+import 'package:monman/features/accounts/add_account_sheet.dart';
+import 'package:monman/features/categories/categories_screen.dart';
 
 /// GitHub #102: Categories (and anywhere else an icon is chosen) should offer
 /// every icon in `AppIcons`, filterable by search, with recently-picked icons

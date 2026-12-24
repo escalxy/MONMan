@@ -132,7 +132,7 @@ abstract interface class ConnectorInboxChannel {
 class AndroidConnectorInboxChannel implements ConnectorInboxChannel {
   const AndroidConnectorInboxChannel();
 
-  static const _channel = MethodChannel('xpenc/connector');
+  static const _channel = MethodChannel('monman/connector');
 
   @override
   Future<ConnectorInbox?> read() async {

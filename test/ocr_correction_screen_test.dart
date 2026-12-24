@@ -2,10 +2,10 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/theme/app_theme.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/providers.dart';
-import 'package:xpenc/features/message_capture/ocr_feedback/ocr_correction_screen.dart';
+import 'package:monman/core/theme/app_theme.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/providers.dart';
+import 'package:monman/features/message_capture/ocr_feedback/ocr_correction_screen.dart';
 
 /// See test/smoke_test.dart for the three rules that keep Drift-backed
 /// widget tests from tripping the `!timersPending` assertion: database work

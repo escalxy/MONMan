@@ -1,9 +1,9 @@
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/budget_cycle.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/tables.dart';
+import 'package:monman/core/budget_cycle.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/tables.dart';
 
 /// A paycheck-driven budget cycle (e.g. paid on the 15th) at the actual
 /// database layer — `budget_cycle_test.dart` covers the pure date math in

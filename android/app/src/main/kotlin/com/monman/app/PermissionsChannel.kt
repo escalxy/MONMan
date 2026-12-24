@@ -12,7 +12,7 @@ import androidx.fragment.app.FragmentActivity
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodChannel
 
-private const val PERMISSIONS_CHANNEL = "xpenc/permissions"
+private const val PERMISSIONS_CHANNEL = "monman/permissions"
 
 // Plain strings rather than `Manifest.permission.*` — test/native_channel_test
 // keeps that token out of MainActivity, and these are the only runtime

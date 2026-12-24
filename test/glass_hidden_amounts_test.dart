@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/core/theme/app_theme.dart';
-import 'package:xpenc/core/theme/theme_preset.dart';
-import 'package:xpenc/core/widgets/money_text.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/core/theme/app_theme.dart';
+import 'package:monman/core/theme/theme_preset.dart';
+import 'package:monman/core/widgets/money_text.dart';
 
 /// Hide amounts under Glass: the figure turns to frosted glass — and what's
 /// frosted is a fixed decoy, never the real digits (a blur of real digits in

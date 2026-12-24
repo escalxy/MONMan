@@ -2,13 +2,13 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/core/theme/app_theme.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/providers.dart';
-import 'package:xpenc/data/tables.dart';
-import 'package:xpenc/features/auto/auto_screen.dart';
-import 'package:xpenc/features/auto/recurring_rule_sheet.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/core/theme/app_theme.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/providers.dart';
+import 'package:monman/data/tables.dart';
+import 'package:monman/features/auto/auto_screen.dart';
+import 'package:monman/features/auto/recurring_rule_sheet.dart';
 
 /// Auto rules that move money between the person's own accounts — bank to
 /// cash, onto a credit card, into a goal or towards a loan.

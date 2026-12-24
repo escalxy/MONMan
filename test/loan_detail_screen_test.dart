@@ -3,15 +3,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/core/theme/app_theme.dart';
-import 'package:xpenc/core/widgets/amount_keypad_field.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/providers.dart';
-import 'package:xpenc/data/tables.dart';
-import 'package:xpenc/features/savings/loan_detail_screen.dart';
-import 'package:xpenc/features/savings/savings_goals_screen.dart';
-import 'package:xpenc/features/transactions/transaction_detail_screen.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/core/theme/app_theme.dart';
+import 'package:monman/core/widgets/amount_keypad_field.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/providers.dart';
+import 'package:monman/data/tables.dart';
+import 'package:monman/features/savings/loan_detail_screen.dart';
+import 'package:monman/features/savings/savings_goals_screen.dart';
+import 'package:monman/features/transactions/transaction_detail_screen.dart';
 
 /// Rate-based loan tracking's new UI, rendered against a real database at a
 /// real phone size — same rule as test/screens_smoke_test.dart: must not

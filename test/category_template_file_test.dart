@@ -4,15 +4,15 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/app_icons.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/core/platform/outgoing_file.dart';
-import 'package:xpenc/data/built_in_category_templates.dart';
-import 'package:xpenc/data/category_template_file.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/providers.dart';
-import 'package:xpenc/data/tables.dart';
-import 'package:xpenc/features/categories/category_templates_screen.dart';
+import 'package:monman/core/app_icons.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/core/platform/outgoing_file.dart';
+import 'package:monman/data/built_in_category_templates.dart';
+import 'package:monman/data/category_template_file.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/providers.dart';
+import 'package:monman/data/tables.dart';
+import 'package:monman/features/categories/category_templates_screen.dart';
 
 /// #187: category templates travel as files — share one, import one — and
 /// 50/30/20 comes ready-made.

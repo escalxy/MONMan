@@ -3,14 +3,14 @@ import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/routing/app_router.dart';
-import 'package:xpenc/core/theme/app_theme.dart';
-import 'package:xpenc/core/theme/glass.dart';
-import 'package:xpenc/core/theme/theme_preset.dart';
-import 'package:xpenc/core/widgets/app_surfaces.dart';
-import 'package:xpenc/core/widgets/glass_sheet.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/providers.dart';
+import 'package:monman/core/routing/app_router.dart';
+import 'package:monman/core/theme/app_theme.dart';
+import 'package:monman/core/theme/glass.dart';
+import 'package:monman/core/theme/theme_preset.dart';
+import 'package:monman/core/widgets/app_surfaces.dart';
+import 'package:monman/core/widgets/glass_sheet.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/providers.dart';
 
 /// Glass's sheets are the tab bar transforming — the bar's capsule grows into
 /// the sheet and folds back into the bar — and searching Transactions turns

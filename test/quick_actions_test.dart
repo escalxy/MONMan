@@ -1,10 +1,10 @@
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/core/routing/hold_menu_geometry.dart';
-import 'package:xpenc/core/routing/quick_actions.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/tables.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/core/routing/hold_menu_geometry.dart';
+import 'package:monman/core/routing/quick_actions.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/tables.dart';
 
 void main() {
   group('parseHoldMenuSlots', () {

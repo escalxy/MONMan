@@ -48,11 +48,11 @@ abstract interface class SmsInbox {
   Future<List<InboxSender>> senders({required DateTime since});
 }
 
-/// [SmsInbox] over the `xpenc/sms` channel.
+/// [SmsInbox] over the `monman/sms` channel.
 class ChannelSmsInbox implements SmsInbox {
   const ChannelSmsInbox();
 
-  static const _channel = MethodChannel('xpenc/sms');
+  static const _channel = MethodChannel('monman/sms');
 
   @override
   Future<bool> declared() async {

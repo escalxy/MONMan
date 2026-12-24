@@ -1,9 +1,9 @@
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/tables.dart';
-import 'package:xpenc/features/data_export/statement_pdf.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/tables.dart';
+import 'package:monman/features/data_export/statement_pdf.dart';
 
 /// Building a PDF is where a real class of bug hides — a missing font glyph,
 /// a widget that throws on empty data — that a pure data-layer test can't

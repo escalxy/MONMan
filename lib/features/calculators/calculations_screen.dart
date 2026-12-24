@@ -54,7 +54,7 @@ class CalculationsScreen extends ConsumerWidget {
                 leading: const AppIcon(Icons.public_rounded),
                 title: const Tr('Kalkulator Indonesia'),
                 subtitle: Tr(
-                  'PPh 21, PPN dan PPF tampil ketika mata uang kamu adalah Rp.',
+                  'PPh 21, PPN dan deposito tampil ketika mata uang kamu adalah Rp.',
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: cs.onSurfaceVariant,
                   ),

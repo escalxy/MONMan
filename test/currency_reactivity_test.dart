@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/currency.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/core/widgets/money_text.dart';
+import 'package:monman/core/currency.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/core/widgets/money_text.dart';
 
 /// A change of currency must reformat amounts already on screen — not just the
 /// next screen the user opens. This mirrors how `app.dart` reconfigures

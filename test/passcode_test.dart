@@ -1,9 +1,9 @@
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/security/passcode.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/providers.dart';
+import 'package:monman/core/security/passcode.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/providers.dart';
 
 /// Guards the passcode lock's core correctness: nothing here touches
 /// widgets, only the hashing and the database round-trip a wrong widget

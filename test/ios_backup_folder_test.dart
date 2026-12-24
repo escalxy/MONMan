@@ -5,13 +5,13 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/core/platform/platform_features.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/tables.dart';
-import 'package:xpenc/features/data_export/app_folder_backups.dart';
-import 'package:xpenc/features/data_export/backup_service.dart';
-import 'package:xpenc/features/message_capture/ocr_service.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/core/platform/platform_features.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/tables.dart';
+import 'package:monman/features/data_export/app_folder_backups.dart';
+import 'package:monman/features/data_export/backup_service.dart';
+import 'package:monman/features/message_capture/ocr_service.dart';
 
 class _FakePathProvider extends PathProviderPlatform
     with MockPlatformInterfaceMixin {

@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/currency.dart';
-import 'package:xpenc/core/l10n/l10n.dart';
-import 'package:xpenc/core/money.dart';
+import 'package:monman/core/currency.dart';
+import 'package:monman/core/l10n/l10n.dart';
+import 'package:monman/core/money.dart';
 
 /// GitHub #215: the Jordanian Dinar showed "د.ا" in the English interface.
 /// A symbol spelt in another script's letters gives way to the ISO code —

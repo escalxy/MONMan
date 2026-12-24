@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/budget_cycle.dart';
+import 'package:monman/core/budget_cycle.dart';
 
 /// A paycheck-driven budget cycle — e.g. paid on the 15th, so the budgeting
 /// "month" runs 15th-to-15th instead of 1st-to-1st. `startDay: 1` (the

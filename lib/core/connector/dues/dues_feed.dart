@@ -295,9 +295,9 @@ Future<bool> publishDues(AppDatabase db) async {
   }
 }
 
-/// `xpenc/connector`'s `publishDues` — see `ConnectorChannel.kt`.
+/// `monman/connector`'s `publishDues` — see `ConnectorChannel.kt`.
 abstract final class DuesBridge {
-  static const _channel = MethodChannel('xpenc/connector');
+  static const _channel = MethodChannel('monman/connector');
 
   /// Hands [json] to Connector; null tells it XPENC stopped sharing, so
   /// PLANR clears its XPENC reminders. False without a Connector that knows

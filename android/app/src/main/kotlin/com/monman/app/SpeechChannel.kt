@@ -13,8 +13,8 @@ import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodChannel
 
-private const val SPEECH_CHANNEL = "xpenc/speech"
-private const val SPEECH_EVENTS = "xpenc/speech/events"
+private const val SPEECH_CHANNEL = "monman/speech"
+private const val SPEECH_EVENTS = "monman/speech/events"
 private const val RECORD_AUDIO_PERMISSION = "android.permission.RECORD_AUDIO"
 
 /**

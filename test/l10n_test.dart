@@ -5,14 +5,14 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/l10n/l10n.dart';
-import 'package:xpenc/core/l10n/language_pack.dart';
-import 'package:xpenc/core/theme/app_theme.dart';
-import 'package:xpenc/core/week_start.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/providers.dart';
-import 'package:xpenc/features/settings/settings_screen.dart';
-import 'package:xpenc/features/settings/language_settings_screen.dart';
+import 'package:monman/core/l10n/l10n.dart';
+import 'package:monman/core/l10n/language_pack.dart';
+import 'package:monman/core/theme/app_theme.dart';
+import 'package:monman/core/week_start.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/providers.dart';
+import 'package:monman/features/settings/settings_screen.dart';
+import 'package:monman/features/settings/language_settings_screen.dart';
 
 /// GitHub #191 / #202: the interface in the person's own language.
 void main() {

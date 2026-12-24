@@ -2,20 +2,20 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/core/theme/app_theme.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/modes_db.dart';
-import 'package:xpenc/data/providers.dart';
-import 'package:xpenc/data/tables.dart';
-import 'package:xpenc/features/accounts/accounts_screen.dart';
-import 'package:xpenc/features/add_transaction/add_transaction_screen.dart';
-import 'package:xpenc/features/budgets/budgets_screen.dart';
-import 'package:xpenc/features/dashboard/dashboard_screen.dart';
-import 'package:xpenc/features/modes/mode_summary_screen.dart';
-import 'package:xpenc/features/modes/modes_screen.dart';
-import 'package:xpenc/features/persons/persons_screen.dart';
-import 'package:xpenc/features/reports/stats_screen.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/core/theme/app_theme.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/modes_db.dart';
+import 'package:monman/data/providers.dart';
+import 'package:monman/data/tables.dart';
+import 'package:monman/features/accounts/accounts_screen.dart';
+import 'package:monman/features/add_transaction/add_transaction_screen.dart';
+import 'package:monman/features/budgets/budgets_screen.dart';
+import 'package:monman/features/dashboard/dashboard_screen.dart';
+import 'package:monman/features/modes/mode_summary_screen.dart';
+import 'package:monman/features/modes/modes_screen.dart';
+import 'package:monman/features/persons/persons_screen.dart';
+import 'package:monman/features/reports/stats_screen.dart';
 
 /// Modes v2 on screen — the sandbox, the mode home, limits on Add, splitting
 /// with the mode's people, planned costs and the summary. 360dp, 1.3× text.

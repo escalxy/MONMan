@@ -2,9 +2,9 @@ import 'dart:convert';
 
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/tables.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/tables.dart';
 
 /// CurrencyRates is a brand-new table (not present when exportAll/importAll
 /// were first written) — this guards it actually rides along in a backup,

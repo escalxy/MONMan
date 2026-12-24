@@ -1,7 +1,7 @@
 import 'package:csv/csv.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/features/data_export/csv_import.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/features/data_export/csv_import.dart';
 
 /// GitHub #17: importing a bank-exported CSV statement. Two shapes cover
 /// most Indian bank exports — a single signed Amount column, or separate

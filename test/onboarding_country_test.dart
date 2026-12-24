@@ -3,12 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:xpenc/core/countries.dart';
-import 'package:xpenc/core/currency.dart';
-import 'package:xpenc/core/theme/app_theme.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/providers.dart';
-import 'package:xpenc/features/onboarding/onboarding_screen.dart';
+import 'package:monman/core/countries.dart';
+import 'package:monman/core/currency.dart';
+import 'package:monman/core/theme/app_theme.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/providers.dart';
+import 'package:monman/features/onboarding/onboarding_screen.dart';
 
 /// The first-run country pick: every listed country resolves to a currency
 /// the app carries, and onboarding writes the pick as the parent currency.

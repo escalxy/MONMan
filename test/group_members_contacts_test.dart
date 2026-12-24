@@ -2,11 +2,11 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/theme/app_theme.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/providers.dart';
-import 'package:xpenc/features/persons/contact_import.dart';
-import 'package:xpenc/features/persons/group_member_picker_sheet.dart';
+import 'package:monman/core/theme/app_theme.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/providers.dart';
+import 'package:monman/features/persons/contact_import.dart';
+import 'package:monman/features/persons/group_member_picker_sheet.dart';
 
 /// Group members can come from archived people and phone contacts; a newly
 /// added archived member returns to the Individual list, and an existing

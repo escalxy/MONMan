@@ -19,7 +19,7 @@ abstract interface class ConnectorFriendsSource {
 class AndroidFriendsSource implements ConnectorFriendsSource {
   const AndroidFriendsSource();
 
-  static const _channel = MethodChannel('xpenc/connector');
+  static const _channel = MethodChannel('monman/connector');
 
   @override
   Future<FriendsLookup> load() async {

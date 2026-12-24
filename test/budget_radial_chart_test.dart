@@ -4,8 +4,8 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/features/reports/chart_widgets.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/features/reports/chart_widgets.dart';
 
 class _Rgb {
   const _Rgb(this.r, this.g, this.b);

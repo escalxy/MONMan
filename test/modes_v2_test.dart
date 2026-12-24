@@ -4,12 +4,12 @@ import 'dart:io';
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/mode_providers.dart';
-import 'package:xpenc/data/modes_db.dart';
-import 'package:xpenc/data/providers.dart';
-import 'package:xpenc/data/tables.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/mode_providers.dart';
+import 'package:monman/data/modes_db.dart';
+import 'package:monman/data/providers.dart';
+import 'package:monman/data/tables.dart';
 
 /// Modes v2 — people, allocations, limits, trip wallet, planned costs and
 /// mode templates. See `docs/superpowers/specs/2026-10-17-modes-v2-design.md`.

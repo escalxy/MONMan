@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/calculators.dart';
-import 'package:xpenc/core/l10n/l10n.dart';
-import 'package:xpenc/core/loan_amortization.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/features/calculators/loan_calculator_screen.dart';
+import 'package:monman/core/calculators.dart';
+import 'package:monman/core/l10n/l10n.dart';
+import 'package:monman/core/loan_amortization.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/features/calculators/loan_calculator_screen.dart';
 
 Money r(num rupees) => Money.fromRupees(rupees);
 

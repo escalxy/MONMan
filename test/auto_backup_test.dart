@@ -1,9 +1,9 @@
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/tables.dart';
-import 'package:xpenc/features/data_export/backup_service.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/tables.dart';
+import 'package:monman/features/data_export/backup_service.dart';
 
 /// Automatic backups (schedule, due-date math, retention cleanup) and
 /// "Clear all data" — none of this touches the actual MediaStore plugin

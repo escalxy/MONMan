@@ -14,7 +14,7 @@ import 'dart:io';
 
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/data/database.dart';
+import 'package:monman/data/database.dart';
 
 import 'demo_ledger.dart';
 

@@ -1,10 +1,10 @@
 import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/tables.dart';
-import 'package:xpenc/features/reports/account_reports_data.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/tables.dart';
+import 'package:monman/features/reports/account_reports_data.dart';
 
 /// Account Reports rebuilds every figure from the ledger — these pin it to
 /// the same rules [AppDatabase] applies to real balances.

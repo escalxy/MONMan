@@ -4,12 +4,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/layout/desktop.dart';
-import 'package:xpenc/core/routing/app_router.dart';
-import 'package:xpenc/core/theme/app_theme.dart';
-import 'package:xpenc/core/theme/theme_preset.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/providers.dart';
+import 'package:monman/core/layout/desktop.dart';
+import 'package:monman/core/routing/app_router.dart';
+import 'package:monman/core/theme/app_theme.dart';
+import 'package:monman/core/theme/theme_preset.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/providers.dart';
 
 /// XPENC on a tablet: the tabs are a vertical rail in the bottom-right
 /// corner with the ➕ under them, a ☰ in the top-left corner opens every

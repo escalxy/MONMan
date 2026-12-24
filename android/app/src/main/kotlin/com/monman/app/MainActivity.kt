@@ -7,7 +7,7 @@ import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
-private const val SCREEN_SECURITY_CHANNEL = "xpenc/screen_security"
+private const val SCREEN_SECURITY_CHANNEL = "monman/screen_security"
 
 /**
  * Host activity for the XPENC Flutter app.
@@ -31,7 +31,7 @@ private const val SCREEN_SECURITY_CHANNEL = "xpenc/screen_security"
  *
  * Screenshot blocking
  * --------------------
- * `xpenc/screen_security` toggles `FLAG_SECURE` on this window — Android's
+ * `monman/screen_security` toggles `FLAG_SECURE` on this window — Android's
  * own screenshot/screen-recording block, which also blanks the app's
  * recent-apps thumbnail. No permission needed; it's a window flag, not a
  * capability grant. Dart side: `ScreenSecurity` in
@@ -49,18 +49,18 @@ private const val SCREEN_SECURITY_CHANNEL = "xpenc/screen_security"
  *
  * Permissions
  * -----------
- * `xpenc/permissions` lives in [PermissionsChannel] — created here as a field
+ * `monman/permissions` lives in [PermissionsChannel] — created here as a field
  * because its result launcher must be registered before the activity starts.
  *
  * Connector
  * ---------
- * `xpenc/connector` lives in [ConnectorChannel]: on the device, it reads
+ * `monman/connector` lives in [ConnectorChannel]: on the device, it reads
  * the friends list the Connector app shares and a backup it pulled from
  * another device, and tells Connector when that backup was taken in.
  *
  * Share targets
  * -------------
- * `xpenc/share_targets` lives in [ShareTargetsChannel]: Share → WhatsApp /
+ * `monman/share_targets` lives in [ShareTargetsChannel]: Share → WhatsApp /
  * Messages hands the statement file straight to that app.
  */
 class MainActivity : FlutterFragmentActivity() {

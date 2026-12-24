@@ -8,16 +8,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/core/theme/app_theme.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/providers.dart';
-import 'package:xpenc/data/tables.dart';
-import 'package:xpenc/features/data_export/app_folder_backups.dart';
-import 'package:xpenc/features/data_export/backup_crypto.dart';
-import 'package:xpenc/features/data_export/backup_keys.dart';
-import 'package:xpenc/features/data_export/backup_screen.dart';
-import 'package:xpenc/features/data_export/backup_service.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/core/theme/app_theme.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/providers.dart';
+import 'package:monman/data/tables.dart';
+import 'package:monman/features/data_export/app_folder_backups.dart';
+import 'package:monman/features/data_export/backup_crypto.dart';
+import 'package:monman/features/data_export/backup_keys.dart';
+import 'package:monman/features/data_export/backup_screen.dart';
+import 'package:monman/features/data_export/backup_service.dart';
 
 class _FakePathProvider extends PathProviderPlatform
     with MockPlatformInterfaceMixin {

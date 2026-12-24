@@ -22,7 +22,7 @@ import java.io.ByteArrayOutputStream
 import java.io.File
 import java.util.concurrent.Executors
 
-private const val CHANNEL = "xpenc/share_targets"
+private const val CHANNEL = "monman/share_targets"
 
 // WhatsApp, then WhatsApp Business.
 private val WHATSAPP_PACKAGES = listOf("com.whatsapp", "com.whatsapp.w4b")
@@ -42,7 +42,7 @@ private const val KEY_PINNED = "pinned"
 class ShareFileProvider : FileProvider()
 
 /**
- * `xpenc/share_targets`: hands a share — a statement image or PDF — straight
+ * `monman/share_targets`: hands a share — a statement image or PDF — straight
  * to an app on the share screen's row, rather than through the system share
  * sheet ("More" still goes there, through share_plus).
  *

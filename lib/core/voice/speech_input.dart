@@ -68,8 +68,8 @@ abstract interface class SpeechEngine {
 }
 
 class AndroidSpeechEngine implements SpeechEngine {
-  static const _channel = MethodChannel('xpenc/speech');
-  static const _events = EventChannel('xpenc/speech/events');
+  static const _channel = MethodChannel('monman/speech');
+  static const _events = EventChannel('monman/speech/events');
 
   Stream<SpeechEvent>? _stream;
 

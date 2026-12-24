@@ -3,21 +3,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/core/theme/app_theme.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/mode_providers.dart';
-import 'package:xpenc/data/modes_db.dart';
-import 'package:xpenc/data/providers.dart';
-import 'package:xpenc/data/tables.dart';
-import 'package:xpenc/features/add_transaction/add_transaction_screen.dart';
-import 'package:xpenc/features/dashboard/dashboard_screen.dart';
-import 'package:xpenc/features/modes/mode_detail_screen.dart';
-import 'package:xpenc/features/modes/mode_editor_screen.dart';
-import 'package:xpenc/features/modes/mode_home.dart';
-import 'package:xpenc/features/modes/modes_screen.dart';
-import 'package:xpenc/features/more/more_screen.dart';
-import 'package:xpenc/features/transactions/transactions_screen.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/core/theme/app_theme.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/mode_providers.dart';
+import 'package:monman/data/modes_db.dart';
+import 'package:monman/data/providers.dart';
+import 'package:monman/data/tables.dart';
+import 'package:monman/features/add_transaction/add_transaction_screen.dart';
+import 'package:monman/features/dashboard/dashboard_screen.dart';
+import 'package:monman/features/modes/mode_detail_screen.dart';
+import 'package:monman/features/modes/mode_editor_screen.dart';
+import 'package:monman/features/modes/mode_home.dart';
+import 'package:monman/features/modes/modes_screen.dart';
+import 'package:monman/features/more/more_screen.dart';
+import 'package:monman/features/transactions/transactions_screen.dart';
 
 /// Modes on screen: making one, its page, joining from Add, the folded card
 /// in Transactions and the focused app — all at 360dp with 1.3× text.

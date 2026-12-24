@@ -2,13 +2,13 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/routing/app_router.dart';
-import 'package:xpenc/core/theme/app_colors.dart';
-import 'package:xpenc/core/theme/app_theme.dart';
-import 'package:xpenc/core/theme/theme_shape.dart';
-import 'package:xpenc/core/widgets/app_surfaces.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/providers.dart';
+import 'package:monman/core/routing/app_router.dart';
+import 'package:monman/core/theme/app_colors.dart';
+import 'package:monman/core/theme/app_theme.dart';
+import 'package:monman/core/theme/theme_shape.dart';
+import 'package:monman/core/widgets/app_surfaces.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/providers.dart';
 
 /// Noir's own look: bold type, cards without divider lines, square-cornered
 /// icons, and hold-to-edit drawn in its own colours. Classic is the control.

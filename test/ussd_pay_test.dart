@@ -4,11 +4,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:xpenc/core/theme/app_theme.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/providers.dart';
-import 'package:xpenc/features/payments/ussd_pay_screen.dart';
-import 'package:xpenc/features/persons/persons_screen.dart';
+import 'package:monman/core/theme/app_theme.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/providers.dart';
+import 'package:monman/features/payments/ussd_pay_screen.dart';
+import 'package:monman/features/persons/persons_screen.dart';
 
 /// "Pay without internet" (*99#, Beta) — defaults off, gates the Persons
 /// FAB, and hands off to `/add` with a plain expense prefilled rather than

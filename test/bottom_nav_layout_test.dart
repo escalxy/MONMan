@@ -1,7 +1,7 @@
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/routing/bottom_nav_layout.dart';
-import 'package:xpenc/data/database.dart';
+import 'package:monman/core/routing/bottom_nav_layout.dart';
+import 'package:monman/data/database.dart';
 
 /// The bottom bar's four tab slots: any module in any slot, each once, and
 /// More always on the bar.

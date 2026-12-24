@@ -2,10 +2,10 @@ import 'dart:io';
 
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/tables.dart';
-import 'package:xpenc/features/message_capture/parser/bank_message.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/tables.dart';
+import 'package:monman/features/message_capture/parser/bank_message.dart';
 
 /// Local AI is gone (schema 101): a 1.6.7 beta database that had it must
 /// open cleanly, lose only the AI's memory, and gain the GitHub bank senders.

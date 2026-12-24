@@ -2,8 +2,8 @@ import 'dart:convert';
 
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/security/totp.dart';
-import 'package:xpenc/data/database.dart';
+import 'package:monman/core/security/totp.dart';
+import 'package:monman/data/database.dart';
 
 /// A backup carries the ledger, never the phone's lock — and the Connector
 /// app now uploads backups to GitHub and imports them across phones.

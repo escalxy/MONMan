@@ -2,10 +2,10 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/budget_cycle.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/providers.dart';
-import 'package:xpenc/features/settings/budget_start_day_sheet.dart';
+import 'package:monman/core/budget_cycle.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/providers.dart';
+import 'package:monman/features/settings/budget_start_day_sheet.dart';
 
 /// #182: a month that runs from payday — any day up to the 31st, or the
 /// last working day of the month.

@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/widgets/app_surfaces.dart';
+import 'package:monman/core/widgets/app_surfaces.dart';
 
 /// GitHub #220 — a snackbar with a button ("Saved €21.99 · Edit") never went
 /// away. Flutter 3.38 makes `SnackBar.persist` default to `action != null`,

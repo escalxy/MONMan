@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/features/add_transaction/amount_buffer.dart';
+import 'package:monman/features/add_transaction/amount_buffer.dart';
 
 /// GitHub #45: opening an existing transaction for edit prefilled the
 /// keypad buffer with its amount (e.g. "15.44"), which already has two

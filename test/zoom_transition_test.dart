@@ -2,17 +2,17 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/core/routing/app_router.dart';
-import 'package:xpenc/core/theme/app_theme.dart';
-import 'package:xpenc/core/theme/bar_page_transition.dart';
-import 'package:xpenc/core/theme/theme_preset.dart';
-import 'package:xpenc/core/theme/zoom_origin.dart';
-import 'package:xpenc/core/widgets/app_surfaces.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/providers.dart';
-import 'package:xpenc/data/tables.dart';
-import 'package:xpenc/features/transactions/transaction_detail_screen.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/core/routing/app_router.dart';
+import 'package:monman/core/theme/app_theme.dart';
+import 'package:monman/core/theme/bar_page_transition.dart';
+import 'package:monman/core/theme/theme_preset.dart';
+import 'package:monman/core/theme/zoom_origin.dart';
+import 'package:monman/core/widgets/app_surfaces.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/providers.dart';
+import 'package:monman/data/tables.dart';
+import 'package:monman/features/transactions/transaction_detail_screen.dart';
 
 /// Detail pages zoom out of the card or row that was tapped, and shrink
 /// back into it on Back (`pushZoom`).

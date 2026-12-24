@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/calculators.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/core/world_tax.dart';
+import 'package:monman/core/calculators.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/core/world_tax.dart';
 
 Money r(num rupees) => Money.fromRupees(rupees);
 

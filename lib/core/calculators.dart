@@ -196,9 +196,6 @@ class InvestmentCalculator {
   }
 }
 
-/// PPF's statutory yearly deposit ceiling.
-const Money kPpfYearlyLimit = Money(15000000);
-
 class PpnCalculator {
   const PpnCalculator._();
 

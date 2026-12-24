@@ -2,8 +2,8 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/branding/app_info.dart';
-import 'package:xpenc/core/branding/brand_mark.dart';
+import 'package:monman/core/branding/app_info.dart';
+import 'package:monman/core/branding/brand_mark.dart';
 
 /// `AppInfo` hardcodes the version so the About screen needs no platform
 /// plugin. That is only safe if something fails when it drifts from the
@@ -16,10 +16,10 @@ void main() {
       pubspec = File('pubspec.yaml').readAsStringSync();
     });
 
-    test('package name is xpenc', () {
+    test('package name is monman', () {
       expect(
         RegExp(r'^name:\s*(\S+)', multiLine: true).firstMatch(pubspec)?.group(1),
-        'xpenc',
+        'monman',
       );
     });
 

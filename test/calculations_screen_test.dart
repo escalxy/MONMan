@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/data/providers.dart';
-import 'package:xpenc/features/calculators/calculations_screen.dart';
-import 'package:xpenc/features/calculators/calculator_kind.dart';
-import 'package:xpenc/features/calculators/world_tax_bodies.dart';
+import 'package:monman/data/providers.dart';
+import 'package:monman/features/calculators/calculations_screen.dart';
+import 'package:monman/features/calculators/calculator_kind.dart';
+import 'package:monman/features/calculators/world_tax_bodies.dart';
 
 /// More → Calculations: every calculator on one page; PPN, PPF and PPh 21
 /// only for someone in Rp (Indonesian Rupiah).

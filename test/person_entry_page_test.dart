@@ -4,15 +4,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/core/theme/app_theme.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/providers.dart';
-import 'package:xpenc/data/tables.dart';
-import 'package:xpenc/features/persons/person_detail_screen.dart';
-import 'package:xpenc/features/persons/person_entry_detail_screen.dart';
-import 'package:xpenc/features/share/share_cards.dart';
-import 'package:xpenc/features/share/share_models.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/core/theme/app_theme.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/providers.dart';
+import 'package:monman/data/tables.dart';
+import 'package:monman/features/persons/person_detail_screen.dart';
+import 'package:monman/features/persons/person_entry_detail_screen.dart';
+import 'package:monman/features/share/share_cards.dart';
+import 'package:monman/features/share/share_models.dart';
 
 /// A person's history reads month by month, and tapping an entry opens its
 /// own page — every detail, the balance after it, and Share / Edit /

@@ -12,8 +12,8 @@ import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodChannel
 
-private const val CHANNEL = "xpenc/connector"
-private const val CHANGES = "xpenc/connector/changes"
+private const val CHANNEL = "monman/connector"
+private const val CHANGES = "monman/connector/changes"
 private const val CONNECTOR_PACKAGE = "com.yash.xpenc.conectr"
 
 // The Connector app's XpencProvider. (The authority's name predates the
@@ -21,7 +21,7 @@ private const val CONNECTOR_PACKAGE = "com.yash.xpenc.conectr"
 private const val AUTHORITY = "com.yash.xpenc.conectr.friends"
 
 /**
- * `xpenc/connector`: what the Connector app shares with XPENC on the phone,
+ * `monman/connector`: what the Connector app shares with XPENC on the phone,
  * through its `XpencProvider` — which answers XPENC alone, checked by
  * package name and signing certificate on its side:
  *
@@ -30,7 +30,7 @@ private const val AUTHORITY = "com.yash.xpenc.conectr.friends"
  *   another device, taken in without Import from file, and Connector told.
  * - `shared` / `sharedOp` / `sharedSync`: entries shared with Connector
  *   friends — what Connector last saw, queueing an add / edit / delete /
- *   answer, and asking it to sync now. `xpenc/connector/changes` fires when
+ *   answer, and asking it to sync now. `monman/connector/changes` fires when
  *   any of it (or the friends list) changes, while XPENC listens.
  * - `publishDues`: XPENC's upcoming dues (or null: stop sharing them), kept
  *   by Connector for PLANR's reminders — `core/connector/dues/dues_feed.dart`.

@@ -5,7 +5,7 @@ library;
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/platform/stored_images.dart';
+import 'package:monman/core/platform/stored_images.dart';
 
 /// XPENC web keeps receipt and person photos in the browser's IndexedDB —
 /// see `stored_images_web.dart`.

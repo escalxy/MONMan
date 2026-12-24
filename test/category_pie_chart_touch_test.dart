@@ -2,8 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/features/reports/chart_widgets.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/features/reports/chart_widgets.dart';
 
 // GitHub #192: on the Dashboard's Spending donut, tapping a wedge didn't
 // reliably show its name in the centre, and small wedges never did.

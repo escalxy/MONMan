@@ -11,7 +11,7 @@ import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodChannel
 import java.util.concurrent.Executors
 
-private const val SMS_CHANNEL = "xpenc/sms"
+private const val SMS_CHANNEL = "monman/sms"
 private const val READ_SMS_PERMISSION = "android.permission.READ_SMS"
 
 /** The most inbox rows one [SmsChannel.senders] pass looks at. */

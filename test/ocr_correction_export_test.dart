@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/features/message_capture/ocr_feedback/ocr_correction_export.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/features/message_capture/ocr_feedback/ocr_correction_export.dart';
 
 OcrCorrectionRow _row({
   bool wasCorrect = false,

@@ -3,17 +3,17 @@ import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/core/platform/outgoing_file.dart';
-import 'package:xpenc/core/theme/app_theme.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/providers.dart';
-import 'package:xpenc/data/tables.dart';
-import 'package:xpenc/features/share/share_cards.dart';
-import 'package:xpenc/features/share/share_flows.dart';
-import 'package:xpenc/features/share/share_models.dart';
-import 'package:xpenc/features/share/share_pdfs.dart';
-import 'package:xpenc/features/share/share_screen.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/core/platform/outgoing_file.dart';
+import 'package:monman/core/theme/app_theme.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/providers.dart';
+import 'package:monman/data/tables.dart';
+import 'package:monman/features/share/share_cards.dart';
+import 'package:monman/features/share/share_flows.dart';
+import 'package:monman/features/share/share_models.dart';
+import 'package:monman/features/share/share_pdfs.dart';
+import 'package:monman/features/share/share_screen.dart';
 
 const _whatsappId = 'com.whatsapp/com.whatsapp.contact.picker.ContactPicker';
 const _messagesId =

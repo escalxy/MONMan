@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/currency.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/core/widgets/money_text.dart';
+import 'package:monman/core/currency.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/core/widgets/money_text.dart';
 
 void main() {
   tearDown(() => MoneyFormat.configure(

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/layout/masonry.dart';
+import 'package:monman/core/layout/masonry.dart';
 
 /// The PC dashboard's two columns (see `_DesktopDashboard`): each widget goes
 /// to the shorter side, so widgets that turn out empty — most of them, on a

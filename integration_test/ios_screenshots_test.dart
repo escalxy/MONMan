@@ -18,11 +18,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:xpenc/app.dart';
-import 'package:xpenc/core/routing/app_router.dart';
-import 'package:xpenc/core/theme/glass.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/providers.dart';
+import 'package:monman/app.dart';
+import 'package:monman/core/routing/app_router.dart';
+import 'package:monman/core/theme/glass.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/providers.dart';
 
 import '../tool/demo_seed/demo_ledger.dart';
 

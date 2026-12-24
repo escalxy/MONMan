@@ -1,11 +1,11 @@
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/security/totp.dart';
-import 'package:xpenc/core/security/unlock_method.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/providers.dart';
-import 'package:xpenc/data/tables.dart';
+import 'package:monman/core/security/totp.dart';
+import 'package:monman/core/security/unlock_method.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/providers.dart';
+import 'package:monman/data/tables.dart';
 
 /// Independent on/off toggles per unlock method (GitHub #104 → #111 →
 /// this), OR semantics: turning on more than one of PIN / master password /

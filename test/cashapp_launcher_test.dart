@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/core/payments/cashapp_launcher.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/core/payments/cashapp_launcher.dart';
 
 void main() {
   group('CashAppLauncher.buildUri', () {

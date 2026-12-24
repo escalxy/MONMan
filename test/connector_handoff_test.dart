@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/connector/connector_handoff.dart';
-import 'package:xpenc/core/platform/platform_features.dart';
+import 'package:monman/core/connector/connector_handoff.dart';
+import 'package:monman/core/platform/platform_features.dart';
 
 /// XPENC tells the Connector app which backup it just imported by that
 /// file's git blob sha — the same fingerprint Connector keeps of the file it

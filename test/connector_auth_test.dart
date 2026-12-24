@@ -3,8 +3,8 @@ import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/connector/auth/supabase_auth_api.dart';
-import 'package:xpenc/core/connector/sync/github_backup_api.dart';
+import 'package:monman/core/connector/auth/supabase_auth_api.dart';
+import 'package:monman/core/connector/sync/github_backup_api.dart';
 
 void main() {
   test('PKCE challenge matches RFC 7636 appendix B', () {

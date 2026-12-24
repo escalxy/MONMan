@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/core/widgets/amount_keypad_field.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/core/widgets/amount_keypad_field.dart';
 
 /// GitHub #135: every `Money` amount field should open this in-app keypad
 /// instead of the OS keyboard. These tests cover the widget's own behavior

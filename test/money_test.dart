@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/currency.dart';
-import 'package:xpenc/core/money.dart';
+import 'package:monman/core/currency.dart';
+import 'package:monman/core/money.dart';
 
 void main() {
   group('Money', () {

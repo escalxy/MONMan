@@ -11,8 +11,8 @@ import 'shared_snapshot.dart';
 class SharedBridge {
   const SharedBridge();
 
-  static const _channel = MethodChannel('xpenc/connector');
-  static const _changes = EventChannel('xpenc/connector/changes');
+  static const _channel = MethodChannel('monman/connector');
+  static const _changes = EventChannel('monman/connector/changes');
 
   /// [SharedSnapshot.none] when there's no Connector here; one that's
   /// [SharedSnapshot.blocked] when it's here but shares nothing with us.

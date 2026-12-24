@@ -2,12 +2,12 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/routing/app_router.dart';
-import 'package:xpenc/core/theme/app_theme.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/providers.dart';
-import 'package:xpenc/features/dashboard/dashboard_layout.dart';
-import 'package:xpenc/features/settings/dashboard_settings_screen.dart';
+import 'package:monman/core/routing/app_router.dart';
+import 'package:monman/core/theme/app_theme.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/providers.dart';
+import 'package:monman/features/dashboard/dashboard_layout.dart';
+import 'package:monman/features/settings/dashboard_settings_screen.dart';
 
 /// Settings ▸ Customize dashboard: which widgets, in what order.
 void main() {

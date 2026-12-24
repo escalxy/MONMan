@@ -2,14 +2,14 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/platform/platform_features.dart';
-import 'package:xpenc/core/theme/app_theme.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/providers.dart';
-import 'package:xpenc/features/settings/notifications_settings_screen.dart';
-import 'package:xpenc/features/settings/quick_actions_settings_screen.dart';
-import 'package:xpenc/features/settings/security_privacy_settings_screen.dart';
-import 'package:xpenc/features/settings/settings_screen.dart';
+import 'package:monman/core/platform/platform_features.dart';
+import 'package:monman/core/theme/app_theme.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/providers.dart';
+import 'package:monman/features/settings/notifications_settings_screen.dart';
+import 'package:monman/features/settings/quick_actions_settings_screen.dart';
+import 'package:monman/features/settings/security_privacy_settings_screen.dart';
+import 'package:monman/features/settings/settings_screen.dart';
 
 /// On iOS, Settings hides what has no native half there yet (see
 /// [PlatformFeatures]) instead of offering a switch that does nothing — and

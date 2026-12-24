@@ -3,12 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/permissions/app_permissions.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/providers.dart';
-import 'package:xpenc/features/settings/permissions_settings_screen.dart';
+import 'package:monman/core/permissions/app_permissions.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/providers.dart';
+import 'package:monman/features/settings/permissions_settings_screen.dart';
 
-const _channel = MethodChannel('xpenc/permissions');
+const _channel = MethodChannel('monman/permissions');
 
 void main() {
   late Map<String, String> granted;

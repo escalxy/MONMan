@@ -3,17 +3,17 @@ import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/routing/app_router.dart';
-import 'package:xpenc/core/theme/app_colors.dart';
-import 'package:xpenc/core/theme/app_theme.dart';
-import 'package:xpenc/core/theme/bar_page_transition.dart';
-import 'package:xpenc/core/theme/glass.dart';
-import 'package:xpenc/core/theme/theme_preset.dart';
-import 'package:xpenc/core/theme/theme_shape.dart';
-import 'package:xpenc/core/widgets/glass_sheet.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/providers.dart';
-import 'package:xpenc/features/accounts/accounts_screen.dart';
+import 'package:monman/core/routing/app_router.dart';
+import 'package:monman/core/theme/app_colors.dart';
+import 'package:monman/core/theme/app_theme.dart';
+import 'package:monman/core/theme/bar_page_transition.dart';
+import 'package:monman/core/theme/glass.dart';
+import 'package:monman/core/theme/theme_preset.dart';
+import 'package:monman/core/theme/theme_shape.dart';
+import 'package:monman/core/widgets/glass_sheet.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/providers.dart';
+import 'package:monman/features/accounts/accounts_screen.dart';
 
 /// The More hub's pages open as the tab bar transforming into them — the
 /// bar's capsule grows up into the page and folds back into the bar on Back

@@ -5,21 +5,21 @@ import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/routing/app_router.dart';
-import 'package:xpenc/core/theme/app_theme.dart';
-import 'package:xpenc/core/theme/bar_page_transition.dart';
-import 'package:xpenc/core/theme/glass.dart';
-import 'package:xpenc/core/theme/theme_preset.dart';
-import 'package:xpenc/core/widgets/glass_sheet.dart';
-import 'package:xpenc/core/widgets/morph_dialog.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/providers.dart';
-import 'package:xpenc/features/categories/categories_screen.dart';
-import 'package:xpenc/features/dashboard/total_money_screen.dart';
-import 'package:xpenc/features/persons/person_avatar.dart';
-import 'package:xpenc/features/persons/persons_screen.dart';
-import 'package:xpenc/features/settings/currency_settings_screen.dart';
-import 'package:xpenc/features/settings/dashboard_settings_screen.dart';
+import 'package:monman/core/routing/app_router.dart';
+import 'package:monman/core/theme/app_theme.dart';
+import 'package:monman/core/theme/bar_page_transition.dart';
+import 'package:monman/core/theme/glass.dart';
+import 'package:monman/core/theme/theme_preset.dart';
+import 'package:monman/core/widgets/glass_sheet.dart';
+import 'package:monman/core/widgets/morph_dialog.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/providers.dart';
+import 'package:monman/features/categories/categories_screen.dart';
+import 'package:monman/features/dashboard/total_money_screen.dart';
+import 'package:monman/features/persons/person_avatar.dart';
+import 'package:monman/features/persons/persons_screen.dart';
+import 'package:monman/features/settings/currency_settings_screen.dart';
+import 'package:monman/features/settings/dashboard_settings_screen.dart';
 
 /// The Glass motion brief of 2026-10-07: the top capsule resizes to each
 /// tab's buttons instead of jumping, pages opened from the top bar grow out

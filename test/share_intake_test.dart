@@ -1,9 +1,9 @@
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/tables.dart';
-import 'package:xpenc/features/message_capture/share_intake.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/tables.dart';
+import 'package:monman/features/message_capture/share_intake.dart';
 
 /// GitHub #26: a user can Share a bank SMS from any app straight into
 /// XPENC, without granting READ_SMS. [ShareIntakeService.ingest] is the

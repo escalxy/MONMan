@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/data/currency_conversion.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/tables.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/data/currency_conversion.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/tables.dart';
 
 void main() {
   group('convertUsingRate', () {

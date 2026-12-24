@@ -74,7 +74,7 @@ enum PermissionState {
 class AppPermissions {
   const AppPermissions._();
 
-  static const _channel = MethodChannel('xpenc/permissions');
+  static const _channel = MethodChannel('monman/permissions');
 
   static Future<PermissionState> status(AppPermission p) async =>
       (await statuses())[p] ?? PermissionState.unavailable;

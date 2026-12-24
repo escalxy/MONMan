@@ -2,16 +2,16 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/currency.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/core/routing/app_router.dart';
-import 'package:xpenc/core/theme/app_theme.dart';
-import 'package:xpenc/core/theme/theme_preset.dart';
-import 'package:xpenc/core/widgets/money_text.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/providers.dart';
-import 'package:xpenc/data/tables.dart';
-import 'package:xpenc/features/dashboard/pinned_total.dart';
+import 'package:monman/core/currency.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/core/routing/app_router.dart';
+import 'package:monman/core/theme/app_theme.dart';
+import 'package:monman/core/theme/theme_preset.dart';
+import 'package:monman/core/widgets/money_text.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/providers.dart';
+import 'package:monman/data/tables.dart';
+import 'package:monman/features/dashboard/pinned_total.dart';
 
 /// Once Total money scrolls up under the top bar, the bar shows its figure
 /// in place of the "Dashboard" title — paise smaller — and gives the title

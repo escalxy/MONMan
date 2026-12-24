@@ -4,10 +4,10 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:xpenc/core/l10n/language_pack.dart';
-import 'package:xpenc/core/routing/app_router.dart';
-import 'package:xpenc/data/category_template_file.dart';
-import 'package:xpenc/features/settings/language_pack_intake.dart';
+import 'package:monman/core/l10n/language_pack.dart';
+import 'package:monman/core/routing/app_router.dart';
+import 'package:monman/data/category_template_file.dart';
+import 'package:monman/features/settings/language_pack_intake.dart';
 
 /// "Open with XPENC" on a downloaded file (GitHub #191): a language pack is
 /// recognised; XPENC's other JSON files get pointed to their own screens.

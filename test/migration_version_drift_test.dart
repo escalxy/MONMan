@@ -3,9 +3,9 @@ import 'dart:io';
 import 'package:drift/drift.dart' show Variable;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/tables.dart'
+import 'package:monman/core/money.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/tables.dart'
     show AppMode, CategoryKind, RecurringFrequency, UnlockMethod;
 
 /// GitHub #49 / #50: some real devices ended up with a database whose

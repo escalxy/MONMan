@@ -4,13 +4,13 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/theme/app_colors.dart';
-import 'package:xpenc/core/theme/app_theme.dart';
-import 'package:xpenc/core/widgets/money_text.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/providers.dart';
-import 'package:xpenc/data/tables.dart';
-import 'package:xpenc/features/settings/colors_settings_screen.dart';
+import 'package:monman/core/theme/app_colors.dart';
+import 'package:monman/core/theme/app_theme.dart';
+import 'package:monman/core/widgets/money_text.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/providers.dart';
+import 'package:monman/data/tables.dart';
+import 'package:monman/features/settings/colors_settings_screen.dart';
 
 /// Settings → Colours (GitHub #156): each money direction's colour is the
 /// person's pick, and transaction icons can follow the category, the

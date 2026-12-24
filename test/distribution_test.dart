@@ -3,10 +3,10 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/platform/distribution.dart';
-import 'package:xpenc/core/theme/app_theme.dart';
-import 'package:xpenc/features/more/whats_new_data.dart';
-import 'package:xpenc/features/settings/settings_screen.dart';
+import 'package:monman/core/platform/distribution.dart';
+import 'package:monman/core/theme/app_theme.dart';
+import 'package:monman/features/more/whats_new_data.dart';
+import 'package:monman/features/settings/settings_screen.dart';
 
 /// F-Droid's build must never point people at CONECTR, which isn't open
 /// source (F-Droid's NonFreeAdd anti-feature). Its recipe passes no

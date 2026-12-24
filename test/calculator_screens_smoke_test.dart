@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/features/calculators/calculator_kind.dart';
-import 'package:xpenc/features/calculators/calculator_screen.dart';
-import 'package:xpenc/features/calculators/world_tax_bodies.dart';
+import 'package:monman/features/calculators/calculator_kind.dart';
+import 'package:monman/features/calculators/calculator_screen.dart';
+import 'package:monman/features/calculators/world_tax_bodies.dart';
 
 void main() {
   for (final kind in CalculatorKind.values) {

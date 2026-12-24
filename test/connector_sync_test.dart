@@ -2,12 +2,12 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/connector/connector_handoff.dart';
-import 'package:xpenc/core/connector/sync/backup_meta.dart';
-import 'package:xpenc/core/connector/sync/connector_engine.dart';
-import 'package:xpenc/core/connector/sync/connector_state.dart';
-import 'package:xpenc/core/connector/sync/github_backup_api.dart';
-import 'package:xpenc/core/connector/sync/ledger_summary.dart';
+import 'package:monman/core/connector/connector_handoff.dart';
+import 'package:monman/core/connector/sync/backup_meta.dart';
+import 'package:monman/core/connector/sync/connector_engine.dart';
+import 'package:monman/core/connector/sync/connector_state.dart';
+import 'package:monman/core/connector/sync/github_backup_api.dart';
+import 'package:monman/core/connector/sync/ledger_summary.dart';
 
 /// XPENC web's built-in Connector against a fake GitHub that keeps commits
 /// and refuses stale writes the way the Contents API does.

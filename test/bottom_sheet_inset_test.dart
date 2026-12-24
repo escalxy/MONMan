@@ -2,11 +2,11 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/theme/app_theme.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/providers.dart';
-import 'package:xpenc/features/accounts/add_account_sheet.dart';
-import 'package:xpenc/features/auto/recurring_rule_sheet.dart';
+import 'package:monman/core/theme/app_theme.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/providers.dart';
+import 'package:monman/features/accounts/add_account_sheet.dart';
+import 'package:monman/features/auto/recurring_rule_sheet.dart';
 
 /// GitHub #14: on a device with a 3-button navigation bar, several bottom
 /// sheets drew their primary button behind it, and the Add Account sheet's

@@ -5,12 +5,12 @@ import 'dart:typed_data';
 import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/connector/friends/connector_friend.dart';
-import 'package:xpenc/core/connector/friends/connector_friends_source.dart';
-import 'package:xpenc/core/connector/friends/supabase_friends_api.dart';
-import 'package:xpenc/core/connector/sync/connector_state.dart';
-import 'package:xpenc/core/connector/sync/github_backup_api.dart';
-import 'package:xpenc/data/database.dart';
+import 'package:monman/core/connector/friends/connector_friend.dart';
+import 'package:monman/core/connector/friends/connector_friends_source.dart';
+import 'package:monman/core/connector/friends/supabase_friends_api.dart';
+import 'package:monman/core/connector/sync/connector_state.dart';
+import 'package:monman/core/connector/sync/github_backup_api.dart';
+import 'package:monman/data/database.dart';
 
 void main() {
   group("the Connector app's shared list (Android)", () {

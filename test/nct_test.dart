@@ -4,19 +4,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/core/security/nct.dart';
-import 'package:xpenc/core/security/screen_security.dart';
-import 'package:xpenc/core/theme/app_theme.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/providers.dart';
-import 'package:xpenc/data/tables.dart';
-import 'package:xpenc/features/transactions/transaction_detail_screen.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/core/security/nct.dart';
+import 'package:monman/core/security/screen_security.dart';
+import 'package:monman/core/theme/app_theme.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/providers.dart';
+import 'package:monman/data/tables.dart';
+import 'package:monman/features/transactions/transaction_detail_screen.dart';
 
 /// GitHub #143 — NCT, "non-capturable transactions": frosted wherever
 /// they're listed until held, and captures blocked while one shows.
 void main() {
-  const channel = MethodChannel('xpenc/screen_security');
+  const channel = MethodChannel('monman/screen_security');
 
   /// Every `setSecure` the app sent, in order.
   late List<bool> sent;

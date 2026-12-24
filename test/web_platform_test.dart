@@ -2,11 +2,11 @@ import 'dart:convert';
 
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/platform/outgoing_file.dart';
-import 'package:xpenc/core/platform/platform_features.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/tables.dart';
-import 'package:xpenc/features/data_export/backup_service.dart';
+import 'package:monman/core/platform/outgoing_file.dart';
+import 'package:monman/core/platform/platform_features.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/tables.dart';
+import 'package:monman/features/data_export/backup_service.dart';
 
 /// XPENC web is the same app in a browser. These guard the places it has to
 /// behave differently — the phone-only features it hides, and backups,

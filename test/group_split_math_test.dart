@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/group_split_math.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/data/tables.dart' show GroupSplitMethod;
+import 'package:monman/core/group_split_math.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/data/tables.dart' show GroupSplitMethod;
 
 void main() {
   group('computeGroupShares — equal', () {

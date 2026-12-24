@@ -2,10 +2,10 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/connector/connector_handoff.dart' show gitBlobSha;
-import 'package:xpenc/core/connector/inbox/connector_inbox.dart';
-import 'package:xpenc/core/connector/inbox/sync_memory.dart';
-import 'package:xpenc/features/connector/connector_inbox_runner.dart';
+import 'package:monman/core/connector/connector_handoff.dart' show gitBlobSha;
+import 'package:monman/core/connector/inbox/connector_inbox.dart';
+import 'package:monman/core/connector/inbox/sync_memory.dart';
+import 'package:monman/features/connector/connector_inbox_runner.dart';
 
 /// Taking in a backup Connector pulled from another phone: by itself when
 /// nothing on this phone can be lost, after asking when something can.

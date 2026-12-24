@@ -16,7 +16,7 @@ import 'package:flutter/services.dart';
 class ScreenSecurity {
   const ScreenSecurity._();
 
-  static const _channel = MethodChannel('xpenc/screen_security');
+  static const _channel = MethodChannel('monman/screen_security');
 
   static bool _setting = false;
   static int _holds = 0;

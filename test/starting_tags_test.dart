@@ -5,15 +5,15 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/core/smart_tags.dart';
-import 'package:xpenc/core/theme/app_theme.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/modes_db.dart';
-import 'package:xpenc/data/providers.dart';
-import 'package:xpenc/data/tables.dart';
-import 'package:xpenc/features/add_transaction/add_transaction_screen.dart';
-import 'package:xpenc/features/categories/categories_screen.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/core/smart_tags.dart';
+import 'package:monman/core/theme/app_theme.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/modes_db.dart';
+import 'package:monman/data/providers.dart';
+import 'package:monman/data/tables.dart';
+import 'package:monman/features/add_transaction/add_transaction_screen.dart';
+import 'package:monman/features/categories/categories_screen.dart';
 
 /// GitHub #217: a tag switched to "Add to new transactions" — a smart
 /// "{month}" one most of all — comes pre-picked on every new transaction,

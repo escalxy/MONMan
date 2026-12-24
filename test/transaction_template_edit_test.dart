@@ -3,13 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/core/theme/app_theme.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/providers.dart';
-import 'package:xpenc/data/tables.dart';
-import 'package:xpenc/features/add_transaction/add_transaction_choice_sheet.dart';
-import 'package:xpenc/features/add_transaction/add_transaction_screen.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/core/theme/app_theme.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/providers.dart';
+import 'package:monman/data/tables.dart';
+import 'package:monman/features/add_transaction/add_transaction_choice_sheet.dart';
+import 'package:monman/features/add_transaction/add_transaction_screen.dart';
 
 /// GitHub #205: a saved transaction template can be edited in place,
 /// instead of deleted and saved again from a transaction.

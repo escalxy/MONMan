@@ -6,7 +6,7 @@ import 'package:share_plus/share_plus.dart';
 
 import 'outgoing_file.dart';
 
-const _channel = MethodChannel('xpenc/share_targets');
+const _channel = MethodChannel('monman/share_targets');
 
 /// Written to the app's cache (`<tmp>/shared/`) — a shared file only has to
 /// live until the share sheet has handed it on, and the OS reclaims cache
@@ -34,7 +34,7 @@ Future<void> deliver(
   );
 }
 
-/// Android's `xpenc/share_targets` (ShareTargetsChannel.kt). Elsewhere the
+/// Android's `monman/share_targets` (ShareTargetsChannel.kt). Elsewhere the
 /// system share sheet already leads with the apps used most.
 bool get canShareToApps => Platform.isAndroid;
 

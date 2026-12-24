@@ -10,9 +10,9 @@
 import 'dart:math';
 
 import 'package:drift/drift.dart' show Value;
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/tables.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/tables.dart';
 
 /// When the website's screenshots were taken. The ledger is three months
 /// ending at `now` — the two before it and its own month up to `now` — so

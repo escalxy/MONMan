@@ -3,14 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/core/routing/quick_actions.dart';
-import 'package:xpenc/core/theme/app_theme.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/providers.dart';
-import 'package:xpenc/data/tables.dart';
-import 'package:xpenc/features/search/global_search.dart';
-import 'package:xpenc/features/search/global_search_screen.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/core/routing/quick_actions.dart';
+import 'package:monman/core/theme/app_theme.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/providers.dart';
+import 'package:monman/data/tables.dart';
+import 'package:monman/features/search/global_search.dart';
+import 'package:monman/features/search/global_search_screen.dart';
 
 /// GitHub #209: one keyword search over every page and record.
 void main() {

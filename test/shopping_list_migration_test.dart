@@ -1,7 +1,7 @@
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/data/database.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/data/database.dart';
 
 /// Before v17, every shopping item sat on one flat, unnamed list —
 /// `listId` didn't exist. `backfillShoppingListIds()` repairs an item left

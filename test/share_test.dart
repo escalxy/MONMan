@@ -4,17 +4,17 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/currency.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/core/theme/app_theme.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/providers.dart';
-import 'package:xpenc/data/tables.dart';
-import 'package:xpenc/features/share/pdf_kit.dart';
-import 'package:xpenc/features/share/share_cards.dart';
-import 'package:xpenc/features/share/share_models.dart';
-import 'package:xpenc/features/share/share_pdfs.dart';
-import 'package:xpenc/features/transactions/transaction_detail_screen.dart';
+import 'package:monman/core/currency.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/core/theme/app_theme.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/providers.dart';
+import 'package:monman/data/tables.dart';
+import 'package:monman/features/share/pdf_kit.dart';
+import 'package:monman/features/share/share_cards.dart';
+import 'package:monman/features/share/share_models.dart';
+import 'package:monman/features/share/share_pdfs.dart';
+import 'package:monman/features/transactions/transaction_detail_screen.dart';
 
 /// Share → image or PDF, for a transaction, a person and a group.
 void main() {

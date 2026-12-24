@@ -2,11 +2,11 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/theme/app_theme.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/providers.dart';
-import 'package:xpenc/features/security/lock_screen.dart';
-import 'package:xpenc/features/settings/quick_actions_settings_screen.dart';
+import 'package:monman/core/theme/app_theme.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/providers.dart';
+import 'package:monman/features/security/lock_screen.dart';
+import 'package:monman/features/settings/quick_actions_settings_screen.dart';
 
 /// GitHub #138: a screenshot-blocking toggle right on the lock screen, so
 /// blocking can be switched on *before* typing the PIN (a screen recording

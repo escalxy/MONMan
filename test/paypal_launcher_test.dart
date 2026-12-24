@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/core/payments/paypal_launcher.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/core/payments/paypal_launcher.dart';
 
 void main() {
   group('PaypalLauncher.buildUri', () {

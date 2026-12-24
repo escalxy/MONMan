@@ -4,13 +4,13 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/connector/friends/connector_friend.dart';
-import 'package:xpenc/core/connector/shared/shared_bridge.dart';
-import 'package:xpenc/core/connector/shared/shared_snapshot.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/providers.dart';
-import 'package:xpenc/features/persons/connector_friends.dart';
-import 'package:xpenc/features/persons/shared_entries.dart';
+import 'package:monman/core/connector/friends/connector_friend.dart';
+import 'package:monman/core/connector/shared/shared_bridge.dart';
+import 'package:monman/core/connector/shared/shared_snapshot.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/providers.dart';
+import 'package:monman/features/persons/connector_friends.dart';
+import 'package:monman/features/persons/shared_entries.dart';
 
 /// Connector without the Connector app: hands back [snapshot], keeps every
 /// op XPENC queues.

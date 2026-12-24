@@ -2,13 +2,13 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/theme/app_theme.dart';
-import 'package:xpenc/core/widgets/money_text.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/providers.dart';
-import 'package:xpenc/data/tables.dart';
-import 'package:xpenc/features/add_transaction/add_transaction_screen.dart';
-import 'package:xpenc/features/dashboard/dashboard_screen.dart';
+import 'package:monman/core/theme/app_theme.dart';
+import 'package:monman/core/widgets/money_text.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/providers.dart';
+import 'package:monman/data/tables.dart';
+import 'package:monman/features/add_transaction/add_transaction_screen.dart';
+import 'package:monman/features/dashboard/dashboard_screen.dart';
 
 /// GitHub #159: money coming in and going out is labelled "Money in" /
 /// "Money out" — a refund or a meal voucher isn't income, and tax isn't an

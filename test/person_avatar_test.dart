@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/features/persons/person_avatar.dart';
+import 'package:monman/features/persons/person_avatar.dart';
 
 /// `personInitials` used to be duplicated (identically) between
 /// `persons_screen.dart` and `archived_persons_screen.dart`; this pins the

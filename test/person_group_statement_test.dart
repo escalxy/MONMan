@@ -5,15 +5,15 @@ import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/core/theme/app_theme.dart';
-import 'package:xpenc/data/database.dart';
-import 'package:xpenc/data/providers.dart';
-import 'package:xpenc/data/tables.dart';
-import 'package:xpenc/features/persons/group_detail_screen.dart';
-import 'package:xpenc/features/persons/person_detail_screen.dart';
-import 'package:xpenc/features/share/share_models.dart';
-import 'package:xpenc/features/share/share_pdfs.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/core/theme/app_theme.dart';
+import 'package:monman/data/database.dart';
+import 'package:monman/data/providers.dart';
+import 'package:monman/data/tables.dart';
+import 'package:monman/features/persons/group_detail_screen.dart';
+import 'package:monman/features/persons/person_detail_screen.dart';
+import 'package:monman/features/share/share_models.dart';
+import 'package:monman/features/share/share_pdfs.dart';
 
 /// GitHub #128 — "Share Data with Person or Generate PDF": a person's ledger
 /// and a group's expense history are each shareable — as a structured PDF

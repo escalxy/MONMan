@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xpenc/core/money.dart';
-import 'package:xpenc/data/tables.dart';
-import 'package:xpenc/features/message_capture/parser/bank_message.dart';
-import 'package:xpenc/features/message_capture/parser/bank_templates.dart';
-import 'package:xpenc/features/message_capture/parser/message_parser.dart';
+import 'package:monman/core/money.dart';
+import 'package:monman/data/tables.dart';
+import 'package:monman/features/message_capture/parser/bank_message.dart';
+import 'package:monman/features/message_capture/parser/bank_templates.dart';
+import 'package:monman/features/message_capture/parser/message_parser.dart';
 
 /// The bank formats people shared through GitHub's "Bank support" form,
 /// verbatim apart from their redaction placeholders (filled with made-up

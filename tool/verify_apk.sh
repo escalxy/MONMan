@@ -82,7 +82,7 @@ if command -v aapt2 >/dev/null 2>&1 || command -v aapt >/dev/null 2>&1; then
       bad "READ_SMS declared -- only the opt-in SMS beta APK may: Play Protect blocks sideloads of it and Play needs an SMS declaration"
     fi
   elif [ "$allow_read_sms" -eq 1 ]; then
-    bad "READ_SMS missing from the opt-in SMS build (was it built with XPENC_SMS=on?)"
+    bad "READ_SMS missing from the opt-in SMS build (was it built with MONMAN_SMS=on?)"
   else
     ok "READ_SMS absent (as designed since 1.1.0)"
   fi

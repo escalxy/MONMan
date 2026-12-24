@@ -45,9 +45,10 @@ class WhatsNewEntry {
   final bool smsBuildOnly;
 }
 
-/// Built with `--dart-define=XPENC_SMS=on`: the beta's opt-in SMS APK, the
-/// only shipped build that requests READ_SMS (android/app/build.gradle.kts).
-const _smsBuild = String.fromEnvironment('XPENC_SMS') == 'on';
+/// Built with `--dart-define=MONMAN_SMS=on`: the beta's opt-in SMS APK and
+/// MONMan's build-apk.yml artifact, the builds that request READ_SMS
+/// (android/app/build.gradle.kts).
+const _smsBuild = String.fromEnvironment('MONMAN_SMS') == 'on';
 
 /// This version's entries, as this build may show them.
 List<WhatsNewEntry> get whatsNewEntries => [

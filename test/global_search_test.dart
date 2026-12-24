@@ -52,18 +52,19 @@ void main() {
       expect(find('search'), isNot(contains('/search')));
     });
 
-    test('calculators find as "calculator"; India-only ones only in ₹', () {
-      List<String> find(String q, {required bool india}) => [
-        for (final p in searchPages(indiaTools: india))
+    test('calculators find as "calculator"; Indonesia-only ones only in Rp',
+        () {
+      List<String> find(String q, {required bool indonesia}) => [
+        for (final p in searchPages(indonesiaTools: indonesia))
           if (p.matches(searchTerms(q))) p.route,
       ];
       expect(
-        find('calculator', india: true),
+        find('calculator', indonesia: true),
         containsAll(['/more/calculations', '/more/calculators/gst']),
       );
-      expect(find('gst', india: false), isEmpty);
-      expect(find('ppf', india: false), isEmpty);
-      expect(find('loan emi', india: false), ['/more/calculators/loan']);
+      expect(find('gst', indonesia: false), isEmpty);
+      expect(find('ppf', indonesia: false), isEmpty);
+      expect(find('loan emi', indonesia: false), ['/more/calculators/loan']);
     });
 
     test('Search is a pickable quick action', () {

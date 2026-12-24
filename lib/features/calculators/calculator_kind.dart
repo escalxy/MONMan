@@ -51,14 +51,14 @@ enum CalculatorKind {
     'Deposito',
     'Deposito berjangka & tabungan',
     CalculatorSection.grow,
-    indiaOnly: true,
+    indonesiaOnly: true,
   ),
   gst(
     Icons.percent_rounded,
     'PPN',
     'Tambah atau kurangi PPN',
     CalculatorSection.tax,
-    indiaOnly: true,
+    indonesiaOnly: true,
   );
 
   const CalculatorKind(
@@ -66,7 +66,7 @@ enum CalculatorKind {
     String label,
     String subtitle,
     this.section, {
-    this.indiaOnly = false,
+    this.indonesiaOnly = false,
   }) : _label = label,
        _subtitle = subtitle;
 
@@ -77,8 +77,8 @@ enum CalculatorKind {
   String get subtitle => tr(_subtitle);
   final CalculatorSection section;
 
-  /// Shown only where [indiaToolsFor] holds.
-  final bool indiaOnly;
+  /// Shown only where [indonesiaToolsFor] holds.
+  final bool indonesiaOnly;
 
   /// [subtitle], minus Indonesia-only label where tools aren't offered.
   String subtitleFor({required bool indonesia}) =>
@@ -89,6 +89,6 @@ enum CalculatorKind {
   /// The calculators to offer, in order.
   static List<CalculatorKind> shownFor({required bool indonesia}) => [
     for (final k in values)
-      if (indonesia || !k.indiaOnly) k,
+      if (indonesia || !k.indonesiaOnly) k,
   ];
 }

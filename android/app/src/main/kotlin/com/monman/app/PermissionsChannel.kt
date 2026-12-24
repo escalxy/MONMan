@@ -79,7 +79,7 @@ class PermissionsChannel(private val activity: FragmentActivity) {
     /**
      * `granted`, `denied`, `blocked` (denied and Android won't ask again), or
      * `absent`: this build doesn't declare it at all (READ_SMS outside the
-     * builds made with XPENC_SMS=on), so no dialog could ever show.
+     * builds made with MONMAN_SMS=on), so no dialog could ever show.
      */
     private fun status(name: String): String {
         if (name != NOTIFICATIONS && !declares(activity, name)) return "absent"

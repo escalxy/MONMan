@@ -176,7 +176,7 @@ class MoreScreen extends ConsumerWidget {
           Icons.calculate_outlined,
           tr('Calculations'),
           route: '/more/calculations',
-          subtitle: ref.watch(indiaToolsProvider)
+          subtitle: ref.watch(indonesiaToolsProvider)
               ? tr('Cicilan, deposito, SIP, PPh 21, PPN')
               : tr('Cicilan, deposito, SIP'),
           module: 'calculators',

@@ -79,21 +79,21 @@ void main() {
       expect(res.maturity, const Money(31058482));
     });
 
-    test('PPF: 1.5L/year at 7.1% for 15 years', () {
-      final ppf = InvestmentCalculator.ppf(
+    test('deposito berjangka: 1.5L/year at 7.1% for 15 years', () {
+      final deposito = InvestmentCalculator.depositoBerjangka(
         yearlyDeposit: r(150000),
         annualRatePct: 7.1,
         years: 15,
       );
-      expect(ppf.yearEndBalances, hasLength(15));
-      expect(ppf.result.invested, r(2250000));
-      expect(ppf.result.maturity, const Money(406820922));
+      expect(deposito.yearEndBalances, hasLength(15));
+      expect(deposito.result.invested, r(2250000));
+      expect(deposito.result.maturity, const Money(406820922));
     });
   });
 
-  group('GstCalculator (PPN)', () {
+  group('PpnCalculator (PPN)', () {
     test('tambah PPN 11% ke Rp 1.000.000', () {
-      final g = GstCalculator.compute(
+      final g = PpnCalculator.compute(
         amount: r(1000000),
         ratePct: 11,
         inclusive: false,
@@ -104,7 +104,7 @@ void main() {
     });
 
     test('kurangi PPN 11% dari harga inklusif Rp 1.110.000', () {
-      final g = GstCalculator.compute(
+      final g = PpnCalculator.compute(
         amount: r(1110000),
         ratePct: 11,
         inclusive: true,
@@ -115,7 +115,7 @@ void main() {
     });
 
     test('tarif kustom 12%: tambah dan kurangi', () {
-      final add = GstCalculator.compute(
+      final add = PpnCalculator.compute(
         amount: r(1000000),
         ratePct: 12,
         inclusive: false,
@@ -123,7 +123,7 @@ void main() {
       expect(add.tax, r(120000));
       expect(add.total, r(1120000));
 
-      final extract = GstCalculator.compute(
+      final extract = PpnCalculator.compute(
         amount: r(1120000),
         ratePct: 12,
         inclusive: true,
@@ -133,14 +133,14 @@ void main() {
     });
 
     test('tarif lain (18%) tetap dihitung benar', () {
-      final g = GstCalculator.compute(
+      final g = PpnCalculator.compute(
         amount: r(1000),
         ratePct: 18,
         inclusive: false,
       );
       expect(g.tax, r(180));
       expect(g.total, r(1180));
-      final back = GstCalculator.compute(
+      final back = PpnCalculator.compute(
         amount: r(1180),
         ratePct: 18,
         inclusive: true,
@@ -150,14 +150,14 @@ void main() {
     });
 
     test('tarif 0% tidak menambah pajak', () {
-      final add = GstCalculator.compute(
+      final add = PpnCalculator.compute(
         amount: r(500000),
         ratePct: 0,
         inclusive: false,
       );
       expect(add.tax, const Money.zero());
       expect(add.total, r(500000));
-      final extract = GstCalculator.compute(
+      final extract = PpnCalculator.compute(
         amount: r(500000),
         ratePct: 0,
         inclusive: true,
@@ -168,7 +168,7 @@ void main() {
 
     test('pembulatan ke paise terdekat saat tambah PPN', () {
       // 1001 paise × 11% = 110,11 → 110; total 1111.
-      final g = GstCalculator.compute(
+      final g = PpnCalculator.compute(
         amount: const Money(1001),
         ratePct: 11,
         inclusive: false,
@@ -176,7 +176,7 @@ void main() {
       expect(g.tax, const Money(110));
       expect(g.total, const Money(1111));
       // 50 paise × 11% = 5,5 → dibulatkan ke atas menjadi 6.
-      final half = GstCalculator.compute(
+      final half = PpnCalculator.compute(
         amount: const Money(50),
         ratePct: 11,
         inclusive: false,
@@ -187,7 +187,7 @@ void main() {
 
     test('pembulatan saat kurangi PPN: dasar + pajak selalu = total', () {
       // 1111 × 100 / 111 = 1000,90 → dasar 1001; pajak 1111 − 1001 = 110.
-      final g = GstCalculator.compute(
+      final g = PpnCalculator.compute(
         amount: const Money(1111),
         ratePct: 11,
         inclusive: true,
@@ -199,7 +199,7 @@ void main() {
 
     test('jumlah nol menghasilkan nol', () {
       for (final inclusive in [false, true]) {
-        final g = GstCalculator.compute(
+        final g = PpnCalculator.compute(
           amount: const Money.zero(),
           ratePct: 11,
           inclusive: inclusive,
@@ -212,7 +212,7 @@ void main() {
 
     test('jumlah besar: Rp 1 triliun', () {
       // 1e12 rupiah = 1e14 paise; × 11% = 1,1e13 paise.
-      final g = GstCalculator.compute(
+      final g = PpnCalculator.compute(
         amount: r(1000000000000),
         ratePct: 11,
         inclusive: false,

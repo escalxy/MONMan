@@ -58,7 +58,7 @@ internal fun declares(context: Context, permission: String): Boolean {
  * their bank. Nothing leaves the phone: XPENC has no internet permission.
  *
  * Works only in builds whose manifest declares READ_SMS
- * (android/app/build.gradle.kts adds it for `XPENC_SMS=on`, and to debug
+ * (android/app/build.gradle.kts adds it for `MONMAN_SMS=on`, and to debug
  * builds); everywhere else each read answers "absent".
  */
 class SmsChannel(private val context: Context) {

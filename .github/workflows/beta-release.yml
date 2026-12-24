@@ -99,13 +99,13 @@ jobs:
       # tracking (Settings → Advanced Features). A separate file on purpose —
       # Play Protect blocks browser/file-manager installs of an APK that asks
       # for SMS (India and other regions), so the normal APKs above must never
-      # carry it. XPENC_SMS=on is what android/app/build.gradle.kts merges
+      # carry it. MONMAN_SMS=on is what android/app/build.gradle.kts merges
       # src/sms/AndroidManifest.xml on; test/native_channel_test.dart lists
       # this workflow as the one channel allowed to pass it. Same versionCode
       # as the normal arm64 APK, so either installs over the other.
       - name: Build the opt-in SMS APK (arm64)
         run: |
-          flutter build apk --release --split-per-abi --target-platform android-arm64 --build-number=${{ github.run_number }} --dart-define=XPENC_DIST=github --dart-define=XPENC_SMS=on
+          flutter build apk --release --split-per-abi --target-platform android-arm64 --build-number=${{ github.run_number }} --dart-define=XPENC_DIST=github --dart-define=MONMAN_SMS=on
           cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk release/xpenc-beta-sms-arm64-v8a.apk
 
       # Fails the run if READ_SMS leaked into a normal APK, or is missing

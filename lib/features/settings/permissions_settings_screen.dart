@@ -108,7 +108,7 @@ class _PermissionsSettingsScreenState
     final muted = theme.textTheme.bodySmall?.copyWith(
       color: cs.onSurfaceVariant,
     );
-    // SMS only in builds that ask for it (XPENC_SMS=on, debug); elsewhere
+    // SMS only in builds that ask for it (MONMAN_SMS=on, debug); elsewhere
     // it's "never requested" — and until the first status read, too.
     final smsAsked = states != null &&
         states[AppPermission.sms] != PermissionState.notDeclared &&

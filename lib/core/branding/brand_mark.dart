@@ -11,11 +11,12 @@ import 'app_info.dart';
 /// stem, down to the middle vertex, up and down the right stem — with round
 /// caps and round joins, mirror-symmetric about the vertical centre line.
 ///
-/// `tool/generate_icons.py` still rasterises the previous XPENC "X" into the
-/// launcher, splash and web icons; those raster assets have not been
-/// regenerated for the M yet. When they are, port these numbers there (they
-/// are duplicated, not shared, because one side is Python and the other Dart)
-/// so the in-app logo and the home-screen icon are the same shape again.
+/// `tool/generate_icons.py` rasterises this same M into the launcher, splash
+/// and web icons, and those assets have been regenerated from it. Its
+/// geometry is a copy of these numbers (duplicated, not shared, because one
+/// side is Python and the other Dart), so keep the two in sync: change one,
+/// change the other, then re-run the generator so the in-app logo and the
+/// home-screen icon stay the same shape.
 ///
 /// Vector, so it stays sharp at any size and picks up the theme's colours; an
 /// asset would need a light and a dark copy at five densities.

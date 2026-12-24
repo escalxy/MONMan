@@ -51,7 +51,7 @@ class QuickActionSpec {
     required this.route,
     String group = 'Modules',
     this.hiddenInBasic = false,
-    this.indiaOnly = false,
+    this.indonesiaOnly = false,
   }) : _label = label, _group = group;
 
   final String id;
@@ -73,10 +73,11 @@ class QuickActionSpec {
   /// restores it), mirroring `basicModeHiddenCatalogIds`.
   final bool hiddenInBasic;
 
-  /// India-only (GST, PPF): a slot pointing there resolves to empty where
-  /// India's tools aren't offered — see `indiaToolsFor`. The stored id is
-  /// kept, as with [hiddenInBasic].
-  final bool indiaOnly;
+  /// Indonesia-only (PPN, deposito berjangka): a slot pointing there
+  /// resolves to empty where Indonesia's tools aren't offered — see
+  /// `indonesiaToolsFor`. The stored id (`calc-gst`, `calc-ppf`) is kept, as
+  /// with [hiddenInBasic].
+  final bool indonesiaOnly;
 }
 
 /// The global search (GitHub #209) as a quick action — it is also what a
@@ -226,7 +227,7 @@ final List<QuickActionSpec> quickActionCatalog = [
       icon: kind.icon,
       route: kind.route,
       group: 'Calculations',
-      indiaOnly: kind.indiaOnly,
+      indonesiaOnly: kind.indonesiaOnly,
     ),
 ];
 
@@ -237,12 +238,12 @@ final Map<String, QuickActionSpec> _catalogById = {
 /// Resolves one stored slot id to what the menu should show, or `null` for
 /// an empty slot — including one whose id no longer resolves (a deleted
 /// template, an unknown id from a future/older build) or is hidden in the
-/// current [mode], or is India-only and [indiaTools] is off.
+/// current [mode], or is Indonesia-only and [indonesiaTools] is off.
 QuickActionSpec? resolveQuickAction(
   String id, {
   required List<TransactionTemplateRow> templates,
   required AppMode mode,
-  bool indiaTools = true,
+  bool indonesiaTools = true,
 }) {
   if (id.isEmpty) return null;
   if (id.startsWith(quickActionTemplatePrefix)) {
@@ -265,7 +266,7 @@ QuickActionSpec? resolveQuickAction(
   final spec = _catalogById[id];
   if (spec == null) return null;
   if (spec.hiddenInBasic && mode == AppMode.basic) return null;
-  if (spec.indiaOnly && !indiaTools) return null;
+  if (spec.indonesiaOnly && !indonesiaTools) return null;
   return spec;
 }
 

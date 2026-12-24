@@ -276,7 +276,7 @@ class _QuickActionPickerSheet extends ConsumerWidget {
     final templates =
         ref.watch(transactionTemplatesProvider).valueOrNull ?? const [];
     final basic = ref.watch(appModeProvider) == AppMode.basic;
-    final indonesia = ref.watch(indiaToolsProvider);
+    final indonesia = ref.watch(indonesiaToolsProvider);
     final current = slots[index];
 
     String? usedBy(String id) {
@@ -316,7 +316,7 @@ class _QuickActionPickerSheet extends ConsumerWidget {
     final groups = <String, List<QuickActionSpec>>{};
     for (final spec in quickActionCatalog) {
       if (basic && spec.hiddenInBasic) continue;
-      if (spec.indiaOnly && !indonesia) continue;
+      if (spec.indonesiaOnly && !indonesia) continue;
       (groups[spec.group] ??= []).add(spec);
     }
 

@@ -22,8 +22,8 @@ class CalculatorScreen extends StatelessWidget {
     CalculatorKind.loan => const LoanCalculatorScreen(),
     CalculatorKind.incomeTax => const TaxCalculatorScreen(),
     CalculatorKind.sip => const SipCalculatorScreen(),
-    CalculatorKind.ppf => const PpfCalculatorScreen(),
-    CalculatorKind.gst => const GstCalculatorScreen(),
+    CalculatorKind.ppf => const DepositoBerjangkaCalculatorScreen(),
+    CalculatorKind.gst => const PpnCalculatorScreen(),
   };
 }
 
@@ -287,14 +287,16 @@ class _SipCalculatorScreenState extends State<SipCalculatorScreen>
 
 // ── Deposito Berjangka (dahulu PPF) ─────────────────────────────────────────
 
-class PpfCalculatorScreen extends StatefulWidget {
-  const PpfCalculatorScreen({super.key});
+class DepositoBerjangkaCalculatorScreen extends StatefulWidget {
+  const DepositoBerjangkaCalculatorScreen({super.key});
 
   @override
-  State<PpfCalculatorScreen> createState() => _PpfCalculatorScreenState();
+  State<DepositoBerjangkaCalculatorScreen> createState() =>
+      _DepositoBerjangkaCalculatorScreenState();
 }
 
-class _PpfCalculatorScreenState extends State<PpfCalculatorScreen>
+class _DepositoBerjangkaCalculatorScreenState
+    extends State<DepositoBerjangkaCalculatorScreen>
     with CalculatorFormMixin {
   late final _deposit = field('1000000');
   late final _rate = field('5');
@@ -306,7 +308,7 @@ class _PpfCalculatorScreenState extends State<PpfCalculatorScreen>
     final cs = theme.colorScheme;
     final deposit = moneyOf(_deposit);
     final years = intOf(_years);
-    final ppf = InvestmentCalculator.ppf(
+    final deposito = InvestmentCalculator.depositoBerjangka(
       yearlyDeposit: deposit,
       annualRatePct: numOf(_rate),
       years: years,
@@ -335,15 +337,19 @@ class _PpfCalculatorScreenState extends State<PpfCalculatorScreen>
         const SizedBox(height: 4),
         CalcResultCard(
           label: tr('Nilai jatuh tempo'),
-          value: ppf.result.maturity,
+          value: deposito.result.maturity,
           format: formatInr,
           sub: tr('Bunga majemuk tahunan'),
           parts: [
-            CalcPart(tr('Total setoran'), ppf.result.invested, cs.primary),
-            CalcPart(tr('Bunga diperoleh'), ppf.result.returns, AppColors.income),
+            CalcPart(tr('Total setoran'), deposito.result.invested, cs.primary),
+            CalcPart(
+              tr('Bunga diperoleh'),
+              deposito.result.returns,
+              AppColors.income,
+            ),
           ],
         ),
-        if (ppf.yearEndBalances.isNotEmpty) ...[
+        if (deposito.yearEndBalances.isNotEmpty) ...[
           const SizedBox(height: 20),
           Tr(
             'Saldo akhir tahun',
@@ -354,10 +360,10 @@ class _PpfCalculatorScreenState extends State<PpfCalculatorScreen>
           const SizedBox(height: 8),
           CalcBreakdownCard(
             rows: [
-              for (var y = 0; y < ppf.yearEndBalances.length; y++)
+              for (var y = 0; y < deposito.yearEndBalances.length; y++)
                 CalcRow(
                   tr('Tahun {0}', [y + 1]),
-                  formatInr(ppf.yearEndBalances[y]),
+                  formatInr(deposito.yearEndBalances[y]),
                 ),
             ],
           ),
@@ -369,14 +375,14 @@ class _PpfCalculatorScreenState extends State<PpfCalculatorScreen>
 
 // ── PPN ──────────────────────────────────────────────────────────────────────
 
-class GstCalculatorScreen extends StatefulWidget {
-  const GstCalculatorScreen({super.key});
+class PpnCalculatorScreen extends StatefulWidget {
+  const PpnCalculatorScreen({super.key});
 
   @override
-  State<GstCalculatorScreen> createState() => _GstCalculatorScreenState();
+  State<PpnCalculatorScreen> createState() => _PpnCalculatorScreenState();
 }
 
-class _GstCalculatorScreenState extends State<GstCalculatorScreen>
+class _PpnCalculatorScreenState extends State<PpnCalculatorScreen>
     with CalculatorFormMixin {
   /// Rate PPN Indonesia yang umum: 11% (sebelum April 2025) dan 12%.
   /// User bisa mengetik rate kustom di field.
@@ -390,7 +396,7 @@ class _GstCalculatorScreenState extends State<GstCalculatorScreen>
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final rate = numOf(_rate);
-    final ppn = GstCalculator.compute(
+    final ppn = PpnCalculator.compute(
       amount: moneyOf(_amount),
       ratePct: rate,
       inclusive: _inclusive,

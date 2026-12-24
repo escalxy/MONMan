@@ -4,7 +4,7 @@
          Protect block APKs installed from a browser or file manager, and Play
          accepts it only with an approved SMS declaration. Auto money tracking
          (Settings → Advanced Features) gets it from src/sms/AndroidManifest.xml,
-         merged only into builds made with XPENC_SMS=on (and debug builds) —
+         merged only into builds made with MONMAN_SMS=on (and debug builds) —
          see android/app/build.gradle.kts. test/native_channel_test.dart
          fails the build if it lands here. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>

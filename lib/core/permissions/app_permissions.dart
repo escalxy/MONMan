@@ -64,7 +64,7 @@ enum PermissionState {
   unavailable,
 
   /// This build doesn't ask for it at all (READ_SMS outside builds made
-  /// with XPENC_SMS=on), so nothing can grant it.
+  /// with MONMAN_SMS=on), so nothing can grant it.
   notDeclared,
 }
 

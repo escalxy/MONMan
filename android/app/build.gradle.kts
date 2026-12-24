@@ -38,9 +38,9 @@ val dartDefines: Map<String, String> =
 // requests it (India and other regions), and Play only accepts it with an
 // approved SMS declaration. So it's a per-build decision, off by default:
 // a release build gets src/sms/AndroidManifest.xml only when built with
-// `--dart-define=XPENC_SMS=on`. Debug builds always have it (src/debug).
+// `--dart-define=MONMAN_SMS=on`. Debug builds always have it (src/debug).
 // test/native_channel_test.dart guards which release builds pass it.
-val smsCapture = dartDefines["XPENC_SMS"] == "on"
+val smsCapture = dartDefines["MONMAN_SMS"] == "on"
 
 val keystorePropertiesFile = rootProject.file("key.properties")
 val hasReleaseKeystore = keystorePropertiesFile.exists()

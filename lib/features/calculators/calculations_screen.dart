@@ -12,9 +12,9 @@ import '../../core/l10n/l10n.dart';
 
 /// More → Calculations: every calculator on one page, grouped by what it's
 /// for — saving and growing money, borrowing, tax. Each tile opens its own
-/// calculator. Indonesia-only ones (PPN, PPF, PPh 21) are left out
-/// unless the app is in Rp — see `indonesiaToolsFor` — and the page says
-/// so, so nobody wonders where they went.
+/// calculator. Indonesia-only ones (PPN, deposito berjangka, PPh 21) are
+/// left out unless the app is in Rp — see `indonesiaToolsFor` — and the
+/// page says so, so nobody wonders where they went.
 class CalculationsScreen extends ConsumerWidget {
   const CalculationsScreen({super.key});
 
@@ -22,7 +22,7 @@ class CalculationsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
-    final indonesia = ref.watch(indiaToolsProvider);
+    final indonesia = ref.watch(indonesiaToolsProvider);
     final shown = CalculatorKind.shownFor(indonesia: indonesia);
 
     return Scaffold(

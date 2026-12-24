@@ -91,17 +91,17 @@ void main() {
       await c.read(settingsProvider.future);
       await Future<void>.delayed(Duration.zero);
       expect(c.read(homeCountryProvider), 'ID');
-      expect(c.read(indiaToolsProvider), isTrue);
+      expect(c.read(indonesiaToolsProvider), isTrue);
 
       await db.setCurrencyCode('INR');
       await Future<void>.delayed(const Duration(milliseconds: 20));
       expect(c.read(homeCountryProvider), 'IN');
-      expect(c.read(indiaToolsProvider), isFalse);
+      expect(c.read(indonesiaToolsProvider), isFalse);
 
       await db.setCurrencyCode('USD');
       await Future<void>.delayed(const Duration(milliseconds: 20));
       expect(c.read(homeCountryProvider), isNull);
-      expect(c.read(indiaToolsProvider), isFalse);
+      expect(c.read(indonesiaToolsProvider), isFalse);
     });
 
     test('a stored country wins over the currency', () async {
@@ -112,7 +112,7 @@ void main() {
       await c.read(settingsProvider.future);
       await Future<void>.delayed(const Duration(milliseconds: 20));
       expect(c.read(homeCountryProvider), 'GB');
-      expect(c.read(indiaToolsProvider), isFalse);
+      expect(c.read(indonesiaToolsProvider), isFalse);
       expect(c.read(voiceAddAvailableProvider), isFalse);
     });
   });

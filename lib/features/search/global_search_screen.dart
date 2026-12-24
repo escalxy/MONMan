@@ -78,7 +78,7 @@ class _GlobalSearchScreenState extends ConsumerState<GlobalSearchScreen> {
     final txns = ref.watch(allTransactionsProvider).valueOrNull ?? const [];
 
     final pages = searchPages(
-      indiaTools: ref.watch(indiaToolsProvider),
+      indonesiaTools: ref.watch(indonesiaToolsProvider),
     ).where((p) => p.matches(terms)).toList();
     final transactions = searchTransactions(
       _query,

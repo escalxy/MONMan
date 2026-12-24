@@ -46,7 +46,7 @@ void main() {
       addTearDown(tester.view.reset);
       await tester.pumpWidget(
         ProviderScope(
-          overrides: [indiaToolsProvider.overrideWithValue(indonesia)],
+          overrides: [indonesiaToolsProvider.overrideWithValue(indonesia)],
           child: const MaterialApp(home: CalculationsScreen()),
         ),
       );
@@ -54,7 +54,7 @@ void main() {
       for (final kind in CalculatorKind.values) {
         expect(
           find.byKey(ValueKey('calculation:${kind.name}')),
-          indonesia || !kind.indiaOnly ? findsOneWidget : findsNothing,
+          indonesia || !kind.indonesiaOnly ? findsOneWidget : findsNothing,
           reason: kind.name,
         );
       }

@@ -162,10 +162,11 @@ class InvestmentCalculator {
     );
   }
 
-  /// PPF: one deposit at the start of each financial year, interest
-  /// compounded yearly. Returns the balance at the end of every year so the
-  /// screen can show the growth, plus the maturity summary.
-  static ({GrowthResult result, List<Money> yearEndBalances}) ppf({
+  /// Deposito berjangka (dahulu PPF): one deposit at the start of each year,
+  /// interest compounded yearly. Returns the balance at the end of every
+  /// year so the screen can show the growth, plus the maturity summary.
+  static ({GrowthResult result, List<Money> yearEndBalances})
+  depositoBerjangka({
     required Money yearlyDeposit,
     required double annualRatePct,
     required int years,
@@ -198,8 +199,8 @@ class InvestmentCalculator {
 /// PPF's statutory yearly deposit ceiling.
 const Money kPpfYearlyLimit = Money(15000000);
 
-class GstCalculator {
-  const GstCalculator._();
+class PpnCalculator {
+  const PpnCalculator._();
 
   /// Hitung PPN atau pajak konsumsi persentase lainnya.
   /// [inclusive] = [amount] sudah termasuk pajak; jika false, pajak

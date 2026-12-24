@@ -281,7 +281,7 @@ class CalcResultCard extends StatelessWidget {
   }
 }
 
-/// A plain card of label/value rows — tax breakdowns, GST splits.
+/// A plain card of label/value rows — tax breakdowns, PPN splits.
 class CalcBreakdownCard extends StatelessWidget {
   const CalcBreakdownCard({required this.rows, super.key});
 
@@ -331,7 +331,7 @@ class CalcRow extends StatelessWidget {
 }
 
 /// Full-width segmented toggle between two or more modes (FD/RD, SIP/Lumpsum,
-/// add/remove GST).
+/// add/remove PPN).
 class CalcModeToggle<T> extends StatelessWidget {
   const CalcModeToggle({
     required this.value,

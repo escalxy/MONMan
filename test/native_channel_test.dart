@@ -10,10 +10,12 @@ import 'package:flutter_test/flutter_test.dart';
 /// SMS capture), and Play accepts it only with an approved SMS declaration.
 /// So it never sits in the main manifest: android/app/build.gradle.kts merges
 /// src/sms/AndroidManifest.xml into a release build only with
-/// `--dart-define=XPENC_SMS=on`, and debug builds carry it for testing.
+/// `--dart-define=MONMAN_SMS=on`, and debug builds carry it for testing.
+/// (The flag was called XPENC_SMS before the MONMan rename; Gradle no longer
+/// reads that name, so a stale one must not linger in any workflow.)
 ///
 /// The Dart tests drive capture through fakes, so nothing else would fail if
-/// a release workflow quietly started passing XPENC_SMS=on. Whoever ships it
+/// a release workflow quietly started passing MONMAN_SMS=on. Whoever ships it
 /// to a channel adds it to `shipsSms` here *deliberately* — after deciding on
 /// the Play Protect block for that channel's installs and, for Play, filing
 /// the SMS declaration.
@@ -62,9 +64,10 @@ void main() {
     expect(permissions, ['android.permission.READ_SMS']);
   });
 
-  test('release builds get it only with XPENC_SMS=on', () {
+  test('release builds get it only with MONMAN_SMS=on', () {
     final gradle = read('android/app/build.gradle.kts');
-    expect(gradle, contains('dartDefines["XPENC_SMS"] == "on"'));
+    expect(gradle, contains('dartDefines["MONMAN_SMS"] == "on"'));
+    expect(gradle.contains('XPENC_SMS'), isFalse);
     expect(
       gradle,
       contains(
@@ -83,11 +86,19 @@ void main() {
       'Play AAB checklist': read('docs/playstore/release-checklist.md'),
     };
     for (final MapEntry(key: channel, value: text) in channels.entries) {
-      if (shipsSms.contains(channel)) continue;
+      // The old name no longer reaches Gradle: wherever it still appears, a
+      // build that meant to carry READ_SMS silently ships without it.
       expect(
         text.contains('XPENC_SMS'),
         isFalse,
-        reason: '$channel now builds with XPENC_SMS: its installs request '
+        reason: '$channel still passes the old XPENC_SMS flag, which '
+            'android/app/build.gradle.kts no longer reads: use MONMAN_SMS.',
+      );
+      if (shipsSms.contains(channel)) continue;
+      expect(
+        text.contains('MONMAN_SMS'),
+        isFalse,
+        reason: '$channel now builds with MONMAN_SMS: its installs request '
             'READ_SMS. Browser/file-manager installs get blocked by Play '
             'Protect, and Play needs an approved SMS declaration. If that is '
             'decided, add "$channel" to shipsSms in this test.',
@@ -95,9 +106,10 @@ void main() {
     }
   });
 
-  test('the MONMan build-apk artifact builds with XPENC_SMS=on on purpose', () {
+  test('the MONMan build-apk artifact builds with MONMAN_SMS=on on purpose',
+      () {
     final apk = read('.github/workflows/build-apk.yml');
-    expect(apk, contains('--dart-define=XPENC_SMS=on'));
+    expect(apk, contains('--dart-define=MONMAN_SMS=on'));
     // Still a downloadable workflow artifact, not a store release.
     expect(apk, contains('upload-artifact'));
   });
@@ -108,11 +120,11 @@ void main() {
         .split('\n')
         .where((l) => l.contains('flutter build apk'))
         .toList();
-    final sms = builds.where((l) => l.contains('XPENC_SMS=on')).toList();
+    final sms = builds.where((l) => l.contains('MONMAN_SMS=on')).toList();
     expect(sms, hasLength(1), reason: 'one opt-in SMS build, no more');
     expect(sms.single, contains('--target-platform android-arm64'));
     expect(
-      builds.where((l) => !l.contains('XPENC_SMS')),
+      builds.where((l) => !l.contains('MONMAN_SMS')),
       hasLength(1),
       reason: 'the normal APKs are built without the SMS permission',
     );
@@ -129,6 +141,7 @@ void main() {
     expect(read('tool/verify_apk.sh'), contains('READ_SMS declared -- only'));
     // Stable releases never carry it, nor let it through.
     final stable = read('.github/workflows/release.yml');
+    expect(stable.contains('MONMAN_SMS'), isFalse);
     expect(stable.contains('XPENC_SMS'), isFalse);
     expect(stable.contains('allow-read-sms'), isFalse);
   });

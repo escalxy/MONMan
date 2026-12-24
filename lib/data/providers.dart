@@ -1217,10 +1217,10 @@ final homeCountryProvider = Provider<String?>((ref) {
   };
 });
 
-/// Whether Indonesia-only tools (PPh 21, PPN, PPF) are offered —
-/// the user is in Indonesia. Before a country was stored, Rp stands for
-/// Indonesia (see [homeCountryProvider] and `indonesiaToolsFor`).
-final indiaToolsProvider = Provider<bool>((ref) {
+/// Whether Indonesia-only tools (PPh 21, PPN, deposito berjangka) are
+/// offered — the user is in Indonesia. Before a country was stored, Rp
+/// stands for Indonesia (see [homeCountryProvider] and `indonesiaToolsFor`).
+final indonesiaToolsProvider = Provider<bool>((ref) {
   final country = ref.watch(settingsProvider).valueOrNull?.countryCode;
   if (country != null && country.isNotEmpty) return country.toUpperCase() == 'ID';
   return indonesiaToolsFor(ref.watch(currencyProvider).code);
@@ -1490,14 +1490,14 @@ final holdMenuActionsProvider = Provider<List<QuickActionSpec?>>((ref) {
   final templates =
       ref.watch(transactionTemplatesProvider).valueOrNull ?? const [];
   final mode = ref.watch(appModeProvider);
-  final indonesia = ref.watch(indiaToolsProvider);
+  final indonesia = ref.watch(indonesiaToolsProvider);
   return [
     for (final id in ref.watch(holdMenuSlotsProvider))
       resolveQuickAction(
         id,
         templates: templates,
         mode: mode,
-        indiaTools: indonesia,
+        indonesiaTools: indonesia,
       ),
   ];
 });
@@ -1624,7 +1624,7 @@ final expenseReminderProvider = Provider<ExpenseReminderSettings>((ref) {
 final smsInboxProvider = Provider<SmsInbox>((ref) => const ChannelSmsInbox());
 
 /// Whether this build may read SMS at all — Android builds made with
-/// XPENC_SMS=on, and debug builds (android/app/build.gradle.kts).
+/// MONMAN_SMS=on, and debug builds (android/app/build.gradle.kts).
 final smsDeclaredProvider = FutureProvider<bool>(
   (ref) => ref.watch(smsInboxProvider).declared(),
 );

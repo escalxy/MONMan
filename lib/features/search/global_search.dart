@@ -111,11 +111,12 @@ class SearchPage {
 /// Every page the search knows: the quick-action catalogue (modules and
 /// calculators — one list, so a new module shows up in both) plus the
 /// settings pages, each with what it holds as keywords. Pages a platform
-/// doesn't have are left out, as in Settings — and India-only calculators
-/// unless [indiaTools].
-List<SearchPage> searchPages({bool indiaTools = true}) => [
+/// doesn't have are left out, as in Settings — and Indonesia-only
+/// calculators unless [indonesiaTools].
+List<SearchPage> searchPages({bool indonesiaTools = true}) => [
   for (final spec in quickActionCatalog)
-    if (spec.id != searchQuickActionId && (indiaTools || !spec.indiaOnly))
+    if (spec.id != searchQuickActionId &&
+        (indonesiaTools || !spec.indonesiaOnly))
       SearchPage(
         label: spec.englishLabel,
         icon: spec.icon,

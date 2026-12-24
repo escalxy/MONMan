@@ -36,7 +36,7 @@ void main() {
 
   test("What's new doesn't tell a build that can't read SMS about bank-SMS "
       'tracking', () {
-    // Tests build without XPENC_SMS, like stable, Play and F-Droid.
+    // Tests build without MONMAN_SMS, like stable, Play and F-Droid.
     final titles = [for (final e in whatsNewEntries) e.title];
     expect(titles, isNot(contains('Auto money tracking (BETA)')));
     expect(titles, contains('Sharing in, made smarter'));

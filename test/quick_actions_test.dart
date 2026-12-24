@@ -132,26 +132,29 @@ void main() {
     });
   });
 
-  group('India-only calculators', () {
-    QuickActionSpec? resolve(String id, {required bool india}) =>
+  group('Indonesia-only calculators', () {
+    QuickActionSpec? resolve(String id, {required bool indonesia}) =>
         resolveQuickAction(
           id,
           templates: const [],
           mode: AppMode.pro,
-          indiaTools: india,
+          indonesiaTools: indonesia,
         );
 
-    test('GST and PPF are empty slots outside ₹, the rest stay', () {
-      expect(resolve('calc-gst', india: false), isNull);
-      expect(resolve('calc-ppf', india: false), isNull);
-      expect(resolve('calc-gst', india: true)?.route, '/more/calculators/gst');
-      expect(resolve('calc-loan', india: false), isNotNull);
-      expect(resolve('calc-incomeTax', india: false), isNotNull);
+    test('PPN and deposito are empty slots outside Rp, the rest stay', () {
+      expect(resolve('calc-gst', indonesia: false), isNull);
+      expect(resolve('calc-ppf', indonesia: false), isNull);
+      expect(
+        resolve('calc-gst', indonesia: true)?.route,
+        '/more/calculators/gst',
+      );
+      expect(resolve('calc-loan', indonesia: false), isNotNull);
+      expect(resolve('calc-incomeTax', indonesia: false), isNotNull);
     });
 
     test('the Calculations hub is a quick action', () {
       expect(
-        resolve('calculations', india: false)?.route,
+        resolve('calculations', indonesia: false)?.route,
         '/more/calculations',
       );
     });

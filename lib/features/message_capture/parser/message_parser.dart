@@ -102,7 +102,8 @@ class MessageParser {
   /// `BAL-Rs.1050.95` (Federal Bank, GitHub #211).
   static final _availableBalance = RegExp(
     r'(?:avl\.?\s*bal|available\s*balance|a/?c\s*bal|bal(?:ance)?|saldo)'
-    r'[\s:.\-a-z]*?(?:(?<![a-z])(?:rp\.?|idr)|rs\.?|inr|₹)\s*' + _num,
+    r'[\s:.\-a-z]*?(?:(?<![a-z])(?:rp\.?|idr)|rs\.?|inr|₹)\s*'
+    '$_num',
     caseSensitive: false,
   );
 

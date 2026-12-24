@@ -22,36 +22,19 @@ void main() {
     });
   }
 
-  testWidgets('Income Tax switches between every country', (tester) async {
+  testWidgets('Income Tax renders Indonesian PPh 21', (tester) async {
     tester.view.physicalSize = const Size(1080, 2400);
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       const MaterialApp(home: CalculatorScreen(kind: CalculatorKind.incomeTax)),
     );
-    for (final c in TaxCountry.values) {
-      await tester.tap(find.byType(DropdownButtonFormField<TaxCountry>));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('${c.flag}  ${c.label}').last);
-      await tester.pumpAndSettle();
-      expect(tester.takeException(), isNull);
-      final body = switch (c) {
-        TaxCountry.india => find.textContaining('Old regime deductions'),
-        TaxCountry.us => find.byType(UsTaxBody),
-        TaxCountry.uk => find.byType(UkTaxBody),
-        TaxCountry.germany => find.byType(GermanyTaxBody),
-      };
-      expect(body, findsOneWidget);
-    }
-    await tester.scrollUntilVisible(
-      find.textContaining('More countries will be added'),
-      300,
-      scrollable: find
-          .descendant(
-            of: find.byType(ListView),
-            matching: find.byType(Scrollable),
-          )
-          .first,
-    );
-    expect(find.textContaining('More countries will be added'), findsOneWidget);
+
+    expect(TaxCountry.values, [TaxCountry.indonesia]);
+    expect(find.text('PPh 21'), findsWidgets);
+    expect(find.text('Status PTKP'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField).first, '10000000');
+    await tester.pump();
+    expect(tester.takeException(), isNull);
   });
 }

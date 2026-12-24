@@ -94,34 +94,3 @@ class TaxSummaryView extends StatelessWidget {
 }
 
 const _taxColors = [Color(0xFFDC2626), Color(0xFFF97316), Color(0xFFD97706)];
-
-class _Chips<T> extends StatelessWidget {
-  const _Chips({
-    required this.values,
-    required this.selected,
-    required this.label,
-    required this.onSelected,
-  });
-
-  final List<T> values;
-  final T selected;
-  final String Function(T) label;
-  final ValueChanged<T> onSelected;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: 8),
-    child: Wrap(
-      spacing: 8,
-      runSpacing: 8,
-      children: [
-        for (final v in values)
-          ChoiceChip(
-            label: Text(label(v)),
-            selected: v == selected,
-            onSelected: (_) => onSelected(v),
-          ),
-      ],
-    ),
-  );
-}

@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'l10n/l10n.dart';
 import 'money.dart';
 
@@ -47,23 +45,3 @@ class TaxSummary {
   double get effectiveRatePct =>
       gross.isPositive ? totalTax.paise / gross.paise * 100 : 0;
 }
-
-Money _m(double v) => Money.fromRupees(v.roundToDouble());
-
-double _slabTax(double income, List<(double, double)> slabs) {
-  var tax = 0.0;
-  var lower = 0.0;
-  for (final (upper, rate) in slabs) {
-    if (income <= lower) break;
-    tax += (math.min(income, upper) - lower) * rate / 100;
-    lower = upper;
-  }
-  return tax;
-}
-
-double _marginal(double Function(double) taxOf, double taxable) =>
-    ((taxOf(taxable + 100) - taxOf(taxable)) / 100 * 100)
-        .clamp(0, 100)
-        .toDouble();
-
-

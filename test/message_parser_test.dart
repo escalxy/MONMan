@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:xpenc/core/money.dart';
 import 'package:xpenc/data/tables.dart';
 import 'package:xpenc/features/message_capture/parser/bank_message.dart';
+import 'package:xpenc/features/message_capture/parser/bank_templates.dart';
 import 'package:xpenc/features/message_capture/parser/message_parser.dart';
 
 const parser = MessageParser();
@@ -171,6 +172,150 @@ void main() {
     test('a phone number is a person, not a bank', () {
       expect(MessageParser.looksLikeBankSender('9876543210'), isFalse);
       expect(MessageParser.looksLikeBankSender('+919876543210'), isFalse);
+    });
+  });
+
+  group('Indonesian bank & e-wallet messages', () {
+    ParsedMessage id(String body, String sender) => ok(body, sender: sender);
+
+    test('transfer masuk, Rp 1.500.000,00 → credit 1500000 IDR', () {
+      final p = id(
+        'BCA: Transfer masuk Rp 1.500.000,00 dari BUDI SANTOSO ke rek '
+        '1234567890 pada 24/12 10:15.',
+        'BCA',
+      );
+      expect(p.amount, Money.fromRupees(1500000));
+      expect(p.currency, 'IDR');
+      expect(p.direction, TxDirection.credit);
+      expect(p.accountHint, '7890');
+      expect(p.merchant, 'BUDI SANTOSO');
+    });
+
+    test('pembayaran Rp50.000, saldo is not the amount', () {
+      final p = id(
+        'Pembayaran Rp50.000 di INDOMARET berhasil. Saldo Rp 1.234.567',
+        'BCA',
+      );
+      expect(p.amount, Money.fromRupees(50000));
+      expect(p.direction, TxDirection.debit);
+      expect(p.merchant, 'INDOMARET');
+      expect(p.availableBalance, Money.fromRupees(1234567));
+    });
+
+    test('top up is an expense', () {
+      final p = id('DANA: Top up Rp100.000 berhasil', 'DANA');
+      expect(p.amount, Money.fromRupees(100000));
+      expect(p.direction, TxDirection.debit);
+    });
+
+    test('cashback is income', () {
+      final p = id('Cashback Rp5.000 dari GoPay', 'GoPay');
+      expect(p.amount, Money.fromRupees(5000));
+      expect(p.direction, TxDirection.credit);
+    });
+
+    test('tarik tunai with IDR and no separators', () {
+      final p = id('Livin by Mandiri: Tarik tunai IDR 250000 di ATM', 'LIVIN');
+      expect(p.amount, Money.fromRupees(250000));
+      expect(p.direction, TxDirection.debit);
+    });
+
+    test('transfer keluar to a payee', () {
+      final p = id(
+        'BRImo: Transfer keluar Rp 2.000.000,00 ke GOPAY pada 24/12.',
+        'BRImo',
+      );
+      expect(p.amount, Money.fromRupees(2000000));
+      expect(p.direction, TxDirection.debit);
+      expect(p.merchant, 'GOPAY');
+    });
+
+    test('IDR with comma thousands and dot decimals', () {
+      final p = id('IDR 1,500,000.00 diterima', 'BNI');
+      expect(p.amount, Money.fromRupees(1500000));
+      expect(p.currency, 'IDR');
+      expect(p.direction, TxDirection.credit);
+    });
+
+    test('Rp. with a dot and a space', () {
+      expect(id('Rp. 1.250.000 diterima', 'BCA').amount,
+          Money.fromRupees(1250000));
+    });
+
+    test('legacy Rs. stays INR and unchanged', () {
+      final p = ok('Rs.500.00 debited from A/c XXXX1234');
+      expect(p.amount, Money.fromRupees(500));
+      expect(p.currency, 'INR');
+    });
+
+    test('kartu kredit names a card, not a direction', () {
+      final p = id('Pembayaran kartu kredit Rp 300.000 berhasil', 'BCA');
+      expect(p.direction, TxDirection.debit);
+    });
+
+    test('a specific verb beats a bare "masuk"', () {
+      expect(id('Top up Rp50.000 berhasil, saldo masuk', 'OVO').direction,
+          TxDirection.debit);
+      expect(id('Rp 75.000 masuk ke rekening Anda', 'BCA').direction,
+          TxDirection.credit);
+    });
+
+    test('OTP, promo, balance-only and failed are not transactions', () {
+      expect(rejected('Kode OTP BCA Anda 123456. Jangan bagikan kepada siapapun.',
+              sender: 'BCA'),
+          RejectReason.otp);
+      expect(
+          rejected(
+              'Promo kartu kredit BCA cicilan 0% mulai Rp500.000. Ajukan sekarang!',
+              sender: 'BCA'),
+          RejectReason.promotional);
+      expect(rejected('Saldo rekening Anda Rp 1.234.567 per 24/12', sender: 'BCA'),
+          RejectReason.balanceOnly);
+      expect(rejected('Top up Rp100.000 gagal', sender: 'DANA'),
+          RejectReason.declined);
+    });
+
+    test('every Indonesian bank and e-wallet sender is recognised', () {
+      const senders = {
+        'BCA': 'BCA',
+        'BCAKartuKredit': 'BCA',
+        'BRI-INFO': 'BRI',
+        'BRImo': 'BRI',
+        'BNI-SMS': 'BNI',
+        'MANDIRI': 'Bank Mandiri',
+        'Livin': 'Livin by Mandiri',
+        'BSI': 'BSI',
+        'CIMB': 'CIMB Niaga',
+        'CIMBNIAGA': 'CIMB Niaga',
+        'PERMATA': 'Bank Permata',
+        'DANAMON': 'Bank Danamon',
+        'BTN': 'BTN',
+        'SEABANK': 'SeaBank',
+        'JAGO': 'Bank Jago',
+        'JENIUS': 'Jenius',
+        'BLU': 'blu by BCA Digital',
+        'SUPERBANK': 'Superbank',
+        'KROM': 'Krom Bank',
+        'GoPay': 'GoPay',
+        'OVO': 'OVO',
+        'DANA': 'DANA',
+        'ShopeePay': 'ShopeePay',
+        'LinkAja': 'LinkAja',
+      };
+      senders.forEach((sender, bank) {
+        expect(templateForSender(sender)?.bank, bank, reason: sender);
+        expect(MessageParser.looksLikeBankSender(sender), isTrue,
+            reason: sender);
+      });
+    });
+
+    test('short codes do not claim unrelated senders', () {
+      for (final s in ['LIBRIS', 'BNIAGA', 'BLUE', 'OVOMART', 'AX-SWIGGY-S']) {
+        expect(templateForSender(s), isNull, reason: s);
+      }
+      expect(tracksSender('BRI-INFO', ['BRI']), isTrue);
+      expect(tracksSender('LIBRIS', ['BRI']), isFalse);
+      expect(templateForSender('JD-HDFCBK-S')?.bank, 'HDFC Bank');
     });
   });
 }

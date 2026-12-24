@@ -10,7 +10,12 @@ library;
 
 /// One bank's SMS identity.
 class BankSmsTemplate {
-  const BankSmsTemplate(this.bank, this.senderCodes, {this.sharedIn});
+  const BankSmsTemplate(
+    this.bank,
+    this.senderCodes, {
+    this.sharedIn,
+    this.exactShortCodes = false,
+  });
 
   final String bank;
 
@@ -20,6 +25,11 @@ class BankSmsTemplate {
   /// The GitHub issue someone shared this bank's messages in (the "Bank
   /// support" form), when the format came from a user.
   final int? sharedIn;
+
+  /// Indonesian senders are short and unprefixed (`BCA`, `BRI-INFO`, `DANA`),
+  /// so a code under 6 characters only matches a whole word of the sender ID.
+  /// Without this `BRI` would claim `LIBRIS` and `BNI` would claim `BNIAGA`.
+  final bool exactShortCodes;
 }
 
 /// Banks XPENC tracks out of the box. Seeded into `sender_rules`, where the
@@ -28,6 +38,30 @@ class BankSmsTemplate {
 /// To add one, take it from a "Bank support" issue — never guess a sender
 /// code: a wrong one reads someone else's messages.
 const kBankSmsTemplates = <BankSmsTemplate>[
+  // Indonesia. Listed first so they win a tie with any other country.
+  // Banks.
+  BankSmsTemplate('BCA', ['BCA', 'BCAKARTU'], exactShortCodes: true),
+  BankSmsTemplate('BRI', ['BRI', 'BRIMO'], exactShortCodes: true),
+  BankSmsTemplate('BNI', ['BNI'], exactShortCodes: true),
+  BankSmsTemplate('Bank Mandiri', ['MANDIRI'], exactShortCodes: true),
+  BankSmsTemplate('Livin by Mandiri', ['LIVIN'], exactShortCodes: true),
+  BankSmsTemplate('BSI', ['BSI'], exactShortCodes: true),
+  BankSmsTemplate('CIMB Niaga', ['CIMB', 'CIMBNIAGA'], exactShortCodes: true),
+  BankSmsTemplate('Bank Permata', ['PERMATA'], exactShortCodes: true),
+  BankSmsTemplate('Bank Danamon', ['DANAMON'], exactShortCodes: true),
+  BankSmsTemplate('BTN', ['BTN'], exactShortCodes: true),
+  BankSmsTemplate('SeaBank', ['SEABANK'], exactShortCodes: true),
+  BankSmsTemplate('Bank Jago', ['JAGO'], exactShortCodes: true),
+  BankSmsTemplate('Jenius', ['JENIUS'], exactShortCodes: true),
+  BankSmsTemplate('blu by BCA Digital', ['BLU'], exactShortCodes: true),
+  BankSmsTemplate('Superbank', ['SUPERBANK'], exactShortCodes: true),
+  BankSmsTemplate('Krom Bank', ['KROM'], exactShortCodes: true),
+  // E-wallets.
+  BankSmsTemplate('GoPay', ['GOPAY'], exactShortCodes: true),
+  BankSmsTemplate('OVO', ['OVO'], exactShortCodes: true),
+  BankSmsTemplate('DANA', ['DANA'], exactShortCodes: true),
+  BankSmsTemplate('ShopeePay', ['SHOPEEPAY'], exactShortCodes: true),
+  BankSmsTemplate('LinkAja', ['LINKAJA'], exactShortCodes: true),
   // From people who shared redacted samples on GitHub.
   BankSmsTemplate('HDFC Bank', ['HDFCBK'], sharedIn: 165),
   BankSmsTemplate('Federal Bank', ['FEDBNK'], sharedIn: 211),
@@ -86,17 +120,36 @@ bool tracksSender(String sender, Iterable<String> patterns) {
   if (isPromotionalSender(sender)) return false;
   final s = sender.toUpperCase();
   for (final p in patterns) {
-    if (p.isNotEmpty && s.contains(p.toUpperCase())) return true;
+    if (p.isNotEmpty && _codeMatches(s, p.toUpperCase())) return true;
   }
   return false;
 }
+
+/// Codes of templates flagged [BankSmsTemplate.exactShortCodes] that are short
+/// enough to need a whole-word match.
+final _wholeWordCodes = <String>{
+  for (final t in kBankSmsTemplates)
+    if (t.exactShortCodes)
+      for (final c in t.senderCodes)
+        if (c.length < 6) c,
+};
+
+/// Whether upper-case [sender] carries [code]. Short Indonesian codes must be
+/// a whole word (`BRI-INFO`, `BNI-SMS`, `BRImo`), everything else is a
+/// substring as it always was.
+bool _codeMatches(String sender, String code) {
+  if (!_wholeWordCodes.contains(code)) return sender.contains(code);
+  return sender.split(_notCodeRun).contains(code);
+}
+
+final _notCodeRun = RegExp(r'[^A-Z0-9]+');
 
 /// The known bank [sender] belongs to, if any.
 BankSmsTemplate? templateForSender(String sender) {
   final s = sender.toUpperCase();
   for (final t in kBankSmsTemplates) {
     for (final code in t.senderCodes) {
-      if (s.contains(code)) return t;
+      if (_codeMatches(s, code)) return t;
     }
   }
   return null;

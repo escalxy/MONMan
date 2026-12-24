@@ -1,8 +1,9 @@
 import '../../../core/money.dart';
 import '../../../data/tables.dart';
 import 'bank_message.dart';
+import 'bank_templates.dart';
 
-/// Parses Indian bank SMS/notifications on-device. Nothing leaves the phone.
+/// Parses Indonesian (and legacy Indian) bank SMS/notifications on-device. Nothing leaves the phone.
 ///
 /// Deliberately conservative: when in doubt it returns a low confidence (so the
 /// card waits in the inbox) or rejects outright. A false *reject* costs one
@@ -13,19 +14,22 @@ class MessageParser {
   // ── Noise ────────────────────────────────────────────────────────────────
 
   static final _otp = RegExp(
-    r'\b(otp|one[\s-]?time[\s-]?password|verification code|do not share)\b',
+    r'\b(otp|one[\s-]?time[\s-]?password|verification code|do not share|'
+    r'kode\s+verifikasi|jangan\s+(?:bagikan|beritahukan|berikan)|rahasiakan)\b',
     caseSensitive: false,
   );
 
   /// A transaction that never happened. Booking these invents spending.
   static final _declined = RegExp(
-    r'\b(declined|failed|unsuccessful|not processed|could not be|rejected|reversal failed)\b',
+    r'\b(declined|failed|unsuccessful|not processed|could not be|rejected|reversal failed|'
+    r'gagal|ditolak|tidak\s+berhasil)\b',
     caseSensitive: false,
   );
 
   static final _promotional = RegExp(
     r'\b(offer|cashback offer|sale|win |congratulations|click here|apply now|'
-    r'lowest price|discount|loan offer|pre-?approved|t&c apply|unsubscribe)\b',
+    r'lowest price|discount|loan offer|pre-?approved|t&c apply|unsubscribe|'
+    r'promo|diskon|penawaran|ajukan sekarang)\b',
     caseSensitive: false,
   );
 
@@ -46,17 +50,50 @@ class MessageParser {
     caseSensitive: false,
   );
 
+  /// Indonesian money-out words (whole words/phrases). Generic `debit` is
+  /// already covered by [_debit].
+  static final _idDebit = RegExp(
+    r'\b(?:pembayaran(?:\s+berhasil)?|transfer\s+keluar|transfer\s+ke|didebet|'
+    r'pembelian|tarik\s+tunai|membayar|bayar|belanja|terpotong|dipotong|'
+    r'top\s?up|penarikan|pengeluaran|kirim\s+uang)\b',
+    caseSensitive: false,
+  );
+
+  /// Indonesian money-in words. Bare `masuk` is deliberately not here, see
+  /// [_idWeakCredit].
+  static final _idCredit = RegExp(
+    r'\b(?:transfer\s+masuk|dana\s+masuk|dikredit|kredit|diterima|menerima|'
+    r'setor\s+tunai|setoran|cashback|terima\s+uang|pemasukan)\b',
+    caseSensitive: false,
+  );
+
+  /// A bare `masuk` ("saldo ... masuk") only counts when nothing more specific
+  /// was found, because it also appears in unrelated phrases.
+  static final _idWeakCredit = RegExp(r'\bmasuk\b', caseSensitive: false);
+
+  /// `kartu kredit` / `kartu debit` name a product, not a direction.
+  static final _cardProduct = RegExp(
+    r'\bkartu\s+(?:kredit|debit)\b',
+    caseSensitive: false,
+  );
+
   // ── Fields ───────────────────────────────────────────────────────────────
 
-  /// `Rs.500`, `Rs 1,234.56`, `INR 1234.00`, `₹1,000`.
+  /// The digits of an amount with any `.`/`,` separators; see [_parseNumber].
+  static const _num = r'([0-9]+(?:[.,][0-9]+)*)';
+
+  /// `Rp50.000`, `Rp. 1.250.000`, `IDR 250000`, plus the legacy `Rs.500`,
+  /// `INR 1234.00`, `₹1,000`. Group 1 is Rp/IDR, group 2 Rs/INR/₹, group 3
+  /// the number.
   static final _amount = RegExp(
-    r'(?:rs\.?|inr|₹)\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)',
+    r'(?:(?<![a-z])(rp\.?|idr)|(rs\.?|inr|₹))\s*' + _num,
     caseSensitive: false,
   );
 
   /// `A/c XX1234`, `A/C no. XXXX1234`, `ac ***1234`, `Card ending 5678`.
   static final _accountHint = RegExp(
-    r'(?:a/?c(?:count)?(?:\s*no\.?)?|card(?:\s*(?:no\.?|ending|xx))?)'
+    r'(?:a/?c(?:count)?(?:\s*no\.?)?|card(?:\s*(?:no\.?|ending|xx))?|'
+    r'\brek(?:ening)?(?:\s*no\.?)?)'
     r'[\s:.]*[xX*\d]*?(\d{4})\b',
     caseSensitive: false,
   );
@@ -64,8 +101,8 @@ class MessageParser {
   /// `Avl Bal Rs.5000`, `Available Balance: INR 5,000.00`,
   /// `BAL-Rs.1050.95` (Federal Bank, GitHub #211).
   static final _availableBalance = RegExp(
-    r'(?:avl\.?\s*bal|available\s*balance|a/?c\s*bal|bal(?:ance)?)'
-    r'[\s:.\-a-z]*?(?:rs\.?|inr|₹)\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)',
+    r'(?:avl\.?\s*bal|available\s*balance|a/?c\s*bal|bal(?:ance)?|saldo)'
+    r'[\s:.\-a-z]*?(?:(?<![a-z])(?:rp\.?|idr)|rs\.?|inr|₹)\s*' + _num,
     caseSensitive: false,
   );
 
@@ -75,6 +112,10 @@ class MessageParser {
     r'[\s.:#no]*([A-Za-z0-9]{6,20})',
     caseSensitive: false,
   );
+
+  static const _idName = r'([A-Za-z][A-Za-z0-9 &._-]{2,40}?)'
+      r'(?:\s+(?:pada|tgl|tanggal|berhasil|dengan|ref|saldo|sisa|ke|via|no|jam|'
+      r'pukul|di)\b|[.,;]|\s*$)';
 
   /// Merchant / counterparty. Ordered: most specific pattern first.
   static final _merchantPatterns = <RegExp>[
@@ -88,6 +129,9 @@ class MessageParser {
         caseSensitive: false),
     RegExp(r'\bto\s+([A-Za-z0-9 &._-]{3,40}?)(?:\s+on|\.|,|$)',
         caseSensitive: false),
+    // Indonesian: `di INDOMARET berhasil`, `kepada BUDI`, `dari BUDI SANTOSO`,
+    // `ke GOPAY`. `ke rek 123…` is an account, not a name.
+    RegExp('\\b(?:di|kepada|dari|ke(?!\\s+rek))\\s+$_idName', caseSensitive: false),
     RegExp(r'\binfo[:\s]+([A-Za-z0-9 &._*-]{3,40})', caseSensitive: false),
   ];
 
@@ -99,7 +143,8 @@ class MessageParser {
     if (_otp.hasMatch(body)) return const Rejected(RejectReason.otp);
     if (_declined.hasMatch(body)) return const Rejected(RejectReason.declined);
 
-    final amount = _extractAmount(body);
+    final found = _extractAmount(body);
+    final amount = found?.amount;
     if (amount == null) {
       // The only figure present was a balance ("Your A/c bal is Rs.5,000") —
       // `_extractAmount` deliberately skips it, so say so precisely.
@@ -137,6 +182,7 @@ class MessageParser {
 
     return ParsedMessage(
       amount: amount,
+      currency: found!.currency,
       direction: direction,
       accountHint: hint,
       merchant: merchant,
@@ -161,10 +207,37 @@ class MessageParser {
     final s = sender.trim().toUpperCase();
     if (RegExp(r'^\+?\d{6,}$').hasMatch(s)) return false; // a person
     return RegExp(r'^[A-Z]{2}-[A-Z0-9]{4,10}(?:-[STPG])?$').hasMatch(s) ||
-        RegExp(r'^[A-Z]{4,12}$').hasMatch(s);
+        RegExp(r'^[A-Z]{4,12}$').hasMatch(s) ||
+        // Known Indonesian senders: `BCA`, `BRI-INFO`, `BCAKartuKredit`.
+        templateForSender(s) != null;
   }
 
-  Money? _extractAmount(String body) {
+  /// Turns `50.000`, `150.000,00`, `1,500,000.00`, `250000` or `500.00` into
+  /// money. Separators are told apart by shape: a lone separator followed by
+  /// exactly 3 digits is thousands (`50.000`, `1,500`); one followed by 1-2
+  /// digits is decimals (`500.00`, `12,5`); repeated separators are thousands;
+  /// with both kinds present the last one is the decimal mark.
+  static Money? _parseNumber(String raw) {
+    final seps = [for (final m in RegExp(r'[.,]').allMatches(raw)) m.group(0)!];
+    if (seps.isEmpty) return Money.tryParse(raw);
+    final last = raw.lastIndexOf('.') > raw.lastIndexOf(',')
+        ? raw.lastIndexOf('.')
+        : raw.lastIndexOf(',');
+    final tail = raw.substring(last + 1);
+    final head = raw.substring(0, last).replaceAll(RegExp(r'[.,]'), '');
+    final mixed = seps.contains('.') && seps.contains(',');
+    final bool decimal;
+    if (mixed) {
+      decimal = tail.length <= 2;
+    } else if (seps.length > 1) {
+      decimal = false;
+    } else {
+      decimal = tail.length != 3 || head == '0';
+    }
+    return Money.tryParse(decimal ? '$head.$tail' : '$head$tail');
+  }
+
+  ({Money amount, String currency})? _extractAmount(String body) {
     // Prefer the amount *not* attached to a balance phrase.
     final balanceMatch = _availableBalance.firstMatch(body);
     for (final m in _amount.allMatches(body)) {
@@ -173,8 +246,13 @@ class MessageParser {
           m.end <= balanceMatch.end) {
         continue; // that's the balance, not the txn amount
       }
-      final parsed = Money.tryParse(m.group(1)!);
-      if (parsed != null && parsed.isPositive) return parsed;
+      final parsed = _parseNumber(m.group(3)!);
+      if (parsed != null && parsed.isPositive) {
+        return (
+          amount: parsed,
+          currency: m.group(1) != null ? 'IDR' : 'INR',
+        );
+      }
     }
     return null;
   }
@@ -182,18 +260,36 @@ class MessageParser {
   Money? _extractBalance(String body) {
     final m = _availableBalance.firstMatch(body);
     if (m == null) return null;
-    return Money.tryParse(m.group(1)!);
+    return _parseNumber(m.group(1)!);
   }
 
   /// Whichever verb appears first wins. "Rs.100 debited ... Avl Bal credited"
   /// style messages are debits.
-  TxDirection? _extractDirection(String body) {
-    final d = _debit.firstMatch(body)?.start;
-    final c = _credit.firstMatch(body)?.start;
-    if (d == null && c == null) return null;
+  ///
+  /// Specific phrases (`transfer masuk`, `top up`) beat the bare word `masuk`,
+  /// which only decides when nothing else matched. `kartu kredit/debit` is
+  /// blanked out first: it names a card, not a direction.
+  TxDirection? _extractDirection(String raw) {
+    final body = raw.replaceAllMapped(
+      _cardProduct,
+      (m) => ' ' * m.group(0)!.length,
+    );
+    final d = _firstStart(body, _debit, _idDebit);
+    final c = _firstStart(body, _credit, _idCredit);
+    if (d == null && c == null) {
+      return _idWeakCredit.hasMatch(body) ? TxDirection.credit : null;
+    }
     if (d == null) return TxDirection.credit;
     if (c == null) return TxDirection.debit;
     return d < c ? TxDirection.debit : TxDirection.credit;
+  }
+
+  static int? _firstStart(String body, RegExp a, RegExp b) {
+    final x = a.firstMatch(body)?.start;
+    final y = b.firstMatch(body)?.start;
+    if (x == null) return y;
+    if (y == null) return x;
+    return x < y ? x : y;
   }
 
   String? _accountHintOf(String body) => _match(_accountHint, body);

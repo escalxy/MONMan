@@ -44,6 +44,7 @@ class ParsedMessage extends ParseResult {
     required this.amount,
     required this.direction,
     required this.confidence,
+    this.currency = 'IDR',
     this.accountHint,
     this.merchant,
     this.reference,
@@ -51,6 +52,10 @@ class ParsedMessage extends ParseResult {
   });
 
   final Money amount;
+
+  /// ISO code of the symbol the message used: `IDR` for Rp/IDR, `INR` for the
+  /// legacy Rs/INR/₹ formats.
+  final String currency;
   final TxDirection direction;
 
   /// 0–100. Anything below [kAutoApproveMinConfidence] never auto-posts.

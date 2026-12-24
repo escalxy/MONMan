@@ -98,15 +98,15 @@ class CategoryTemplateFile {
     try {
       json = jsonDecode(text);
     } on FormatException {
-      throw FormatException(tr("That isn't an XPENC category template."));
+      throw FormatException(tr("That isn't a MONMan category template."));
     }
     if (json is! Map || json['format'] != format) {
-      throw FormatException(tr("That isn't an XPENC category template."));
+      throw FormatException(tr("That isn't a MONMan category template."));
     }
     final v = json['version'];
     if (v is! int || v > version) {
       throw FormatException(
-        tr('That template was made by a newer XPENC — update the app to use it.'),
+        tr('That template was made by a newer MONMan — update the app to use it.'),
       );
     }
     final name = _string(json['name'], max: 60) ?? 'Shared template';

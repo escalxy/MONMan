@@ -307,9 +307,9 @@ Future<void> _shareTemplate(
       bytes: utf8.encode(file.encode()),
       mimeType: 'application/json',
     ).deliver(
-      subject: tr('XPENC categories: {0}', [template.name]),
+      subject: tr('MONMan categories: {0}', [template.name]),
       text:
-          tr('My "{0}" categories for XPENC. Import it from '
+          tr('My "{0}" categories for MONMan. Import it from '
           'Categories → Category templates.', [template.name]),
     );
   } catch (e) {

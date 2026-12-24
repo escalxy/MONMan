@@ -58,7 +58,7 @@ void main() {
         expect(opened, isA<OpenedOtherFile>(), reason: text);
         expect(
           (opened as OpenedOtherFile).message,
-          "That isn't an XPENC language pack.",
+          "That isn't a MONMan language pack.",
         );
       }
     });

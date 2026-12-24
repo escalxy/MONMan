@@ -77,7 +77,7 @@ class AdvancedFeaturesScreen extends ConsumerWidget {
 
   String _smsSubtitle(WidgetRef ref) {
     final declared = ref.watch(smsDeclaredProvider).valueOrNull;
-    if (declared == false) return tr('Not in this version of XPENC');
+    if (declared == false) return tr('Not in this version of MONMan');
     final on =
         ref.watch(settingsProvider).valueOrNull?.messageCaptureEnabled ?? false;
     if (!on) return tr('Reads bank SMS from the senders you pick · Off');

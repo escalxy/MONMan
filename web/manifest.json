@@ -1,6 +1,6 @@
 {
-    "name": "XPENC",
-    "short_name": "XPENC",
+    "name": "MONMan",
+    "short_name": "MONMan",
     "id": "/web",
     "start_url": "/web",
     "scope": "/web",

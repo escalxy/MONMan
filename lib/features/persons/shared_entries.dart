@@ -293,7 +293,7 @@ String? sharedLabel(PersonEntryRow entry, String? username) {
 String? sharedBlockedMessage(SharedBlocked? blocked) => switch (blocked) {
   null => null,
   SharedBlocked.refused => tr(
-    "Connector doesn't recognise this copy of XPENC yet, so entries your "
+    "Connector doesn't recognise this copy of MONMan yet, so entries your "
     "friends share can't be answered here.",
   ),
   SharedBlocked.outdated => tr(
@@ -591,7 +591,7 @@ Future<void> confirmShareOpening(
           const SizedBox(height: 12),
           Text(
             tr(
-              '{0} accepts or rejects it in their XPENC. Once accepted, you '
+              '{0} accepts or rejects it in their MONMan. Once accepted, you '
               'both start from this number, and entries you share from now on '
               'count on both sides. Your earlier entries stay on this phone.',
               [who],
@@ -806,7 +806,7 @@ Future<bool> _linkBeforeAccept(
         SnackBar(
           content: Text(
             tr(
-              'Open Connector once so XPENC can see who this is, then '
+              'Open Connector once so MONMan can see who this is, then '
               'accept.',
             ),
           ),

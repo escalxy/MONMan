@@ -14,11 +14,11 @@
 1183	लेन-देन (CSV)
 1184	Excel या Google Sheets में खुलता है। अकाउंटेंट के लिए सुविधाजनक।
 1185	CSV एक्सपोर्ट करें
-1186	XPENC लेन-देन
+1186	MONMan लेन-देन
 1187	सब कुछ (JSON)
 1188	हर खाते, लेन-देन, बजट और व्यक्ति की पूरी कॉपी।
 1189	JSON एक्सपोर्ट करें
-1190	XPENC डेटा
+1190	MONMan डेटा
 1191	इम्पोर्ट
 1192	JSON फ़ाइल से
 1193	"सब कुछ (JSON)" एक्सपोर्ट लाएँ — इस फ़ोन से या किसी दूसरे से। मौजूदा सारा डेटा बदल जाता है; पहले एक सुरक्षा कॉपी सहेजी जाती है।
@@ -164,11 +164,11 @@
 1183	Buchungen (CSV)
 1184	Öffnet in Excel oder Google Sheets. Gut für die Buchhaltung.
 1185	CSV exportieren
-1186	XPENC-Buchungen
+1186	MONMan-Buchungen
 1187	Alles (JSON)
 1188	Eine vollständige Kopie aller Konten, Buchungen, Budgets und Personen.
 1189	JSON exportieren
-1190	XPENC-Daten
+1190	MONMan-Daten
 1191	Importieren
 1192	Aus einer JSON-Datei
 1193	Übernimm einen „Alles (JSON)“-Export — von diesem oder einem anderen Telefon. Ersetzt alle aktuellen Daten; vorher wird eine Sicherheitskopie gespeichert.
@@ -314,11 +314,11 @@
 1183	取引 (CSV)
 1184	Excel や Google スプレッドシートで開けます。会計担当者にも便利です。
 1185	CSV を書き出す
-1186	XPENC 取引
+1186	MONMan 取引
 1187	すべて (JSON)
 1188	すべての口座、取引、予算、人の完全なコピー。
 1189	JSON を書き出す
-1190	XPENC データ
+1190	MONMan データ
 1191	読み込み
 1192	JSON ファイルから
 1193	「すべて (JSON)」の書き出しを取り込みます — このスマホでも別のスマホのものでも。現在のデータはすべて置き換わります。先に安全コピーを保存します。
@@ -464,11 +464,11 @@
 1183	Операции (CSV)
 1184	Открывается в Excel или Google Таблицах. Удобно бухгалтеру.
 1185	Экспорт CSV
-1186	Операции XPENC
+1186	Операции MONMan
 1187	Всё (JSON)
 1188	Полная копия всех счетов, операций, бюджетов и людей.
 1189	Экспорт JSON
-1190	Данные XPENC
+1190	Данные MONMan
 1191	Импорт
 1192	Из файла JSON
 1193	Перенесите экспорт «Всё (JSON)» — с этого или другого телефона. Заменяет все текущие данные; сначала сохраняется страховочная копия.

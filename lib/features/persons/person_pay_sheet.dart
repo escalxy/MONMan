@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/branding/app_info.dart';
 import '../../core/money.dart';
 import '../../core/payments/cashapp_launcher.dart';
 import '../../core/payments/paypal_launcher.dart';
@@ -100,7 +101,7 @@ class _PaySheet extends ConsumerWidget {
     final myUpiName = ref.watch(myUpiNameProvider);
     final myName = (myUpiName?.trim().isNotEmpty ?? false)
         ? myUpiName!.trim()
-        : tr('XPENC user');
+        : tr('MONMan user');
 
     // Requests go to *my* ids (they pay me); payments to *theirs*.
     final upi = request ? ref.watch(myUpiIdProvider) : person.upiId;
@@ -122,7 +123,9 @@ class _PaySheet extends ConsumerWidget {
               payeeUpiId: upi!,
               payeeName: request ? myName : person.name,
               amount: amount,
-              note: request ? 'Requested via XPENC' : 'Settlement via XPENC',
+              note: request
+                  ? 'Requested via ${AppInfo.name}'
+                  : 'Settlement via ${AppInfo.name}',
             ),
           ),
         ),
@@ -150,7 +153,9 @@ class _PaySheet extends ConsumerWidget {
             attempt: () => VenmoLauncher.launch(
               username: venmo!,
               amount: amount,
-              note: request ? 'Requested via XPENC' : 'Settlement via XPENC',
+              note: request
+                  ? 'Requested via ${AppInfo.name}'
+                  : 'Settlement via ${AppInfo.name}',
             ),
           ),
         ),

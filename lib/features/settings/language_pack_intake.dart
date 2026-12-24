@@ -68,7 +68,7 @@ OpenedFile classifyOpenedFile(String text, {bool truncated = false}) {
     }
   }
   return _elsewhere(text, truncated: true) ??
-      OpenedOtherFile(tr("That isn't an XPENC language pack."));
+      OpenedOtherFile(tr("That isn't a MONMan language pack."));
 }
 
 /// A backup or a category template opened by mistake — XPENC's own files,
@@ -80,7 +80,7 @@ OpenedOtherFile? _elsewhere(String text, {required bool truncated}) {
   if (head.contains('"schemaVersion"') && head.contains('"exportedAt"')) {
     return OpenedOtherFile(
       tr(
-        'That is an XPENC backup. To restore it, open Backup & Restore '
+        'That is a MONMan backup. To restore it, open Backup & Restore '
         'and tap Import from file.',
       ),
     );

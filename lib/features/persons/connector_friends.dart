@@ -325,7 +325,7 @@ class _FriendPickerSheet extends ConsumerWidget {
             Tr(
               'Linking remembers who they are on Connector. Nothing is sent '
               'unless you share an entry with them — then it goes through '
-              'the Connector app, and they accept it in their XPENC.',
+              'the Connector app, and they accept it in their MONMan.',
               style: theme.textTheme.bodySmall?.copyWith(
                 color: cs.onSurfaceVariant,
               ),

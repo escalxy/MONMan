@@ -204,7 +204,7 @@ class _SmsTrackingScreenState extends ConsumerState<SmsTrackingScreen>
         builder: (ctx) => AlertDialog(
           title: const Tr('Allow SMS in system settings'),
           content: const Tr(
-            "Android won't ask again. Open XPENC's settings page, then "
+            "Android won't ask again. Open MONMan's settings page, then "
             'Permissions → SMS → Allow.',
           ),
           actions: [
@@ -414,7 +414,7 @@ class _SmsTrackingScreenState extends ConsumerState<SmsTrackingScreen>
             subtitle: Text(
               on
                   ? tr('New messages from your banks are read each time you '
-                        'open XPENC')
+                        'open MONMan')
                   : enabled
                   ? tr('SMS permission is off — switch on to allow it again')
                   : tr('Asks to read SMS the first time'),
@@ -427,7 +427,7 @@ class _SmsTrackingScreenState extends ConsumerState<SmsTrackingScreen>
           AppSwitchListTile(
             contentPadding: const EdgeInsets.symmetric(horizontal: 16),
             secondary: const AppIcon(Icons.bolt_outlined),
-            title: const Tr('Auto-add payees you taught XPENC'),
+            title: const Tr('Auto-add payees you taught MONMan'),
             subtitle: Tr(
               'Only a payee you ticked "Remember" for, read with confidence '
               'into a known account. Everything else waits for you.',
@@ -687,7 +687,7 @@ class _Intro extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Tr(
-              'XPENC reads SMS from the banks below — no one else — on this '
+              'MONMan reads SMS from the banks below — no one else — on this '
               'phone, and turns each payment into a card in Review Inbox. '
               'Nothing is added until you approve it.',
               style: muted?.copyWith(height: 1.5),
@@ -724,7 +724,7 @@ class _NotInThisBuild extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               Tr(
-                'This copy of XPENC was built without the SMS permission. '
+                'This copy of MONMan was built without the SMS permission. '
                 'Google Play Protect blocks apps installed from a browser '
                 'that ask for it, so it only comes in builds made for '
                 'testing it.',
@@ -732,7 +732,7 @@ class _NotInThisBuild extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               Tr(
-                'Meanwhile, share a bank message to XPENC from your '
+                'Meanwhile, share a bank message to MONMan from your '
                 'messages app — it is read the same way.',
                 style: muted?.copyWith(height: 1.5),
               ),
@@ -772,7 +772,7 @@ class _Footer extends StatelessWidget {
             leading: const AppIcon(Icons.lock_outline_rounded),
             title: const Tr('Stays on this phone'),
             subtitle: Tr(
-              'XPENC cannot connect to the internet, so no message is ever '
+              'MONMan cannot connect to the internet, so no message is ever '
               'uploaded. Texts from people (phone numbers) are never read.',
               style: muted,
             ),

@@ -81,11 +81,11 @@ void main() {
           ),
         ),
       );
-      rejects('not json', "isn't an XPENC category template");
-      rejects('{"format":"xpenc-backup"}', "isn't an XPENC category template");
+      rejects('not json', "isn't a MONMan category template");
+      rejects('{"format":"xpenc-backup"}', "isn't a MONMan category template");
       rejects(
         '{"format":"xpenc-category-template","version":9,"expense":[]}',
-        'newer XPENC',
+        'newer MONMan',
       );
       rejects(
         '{"format":"xpenc-category-template","version":1}',

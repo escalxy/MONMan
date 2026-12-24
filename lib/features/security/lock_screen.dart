@@ -490,7 +490,7 @@ class _LockScreenState extends ConsumerState<LockScreen> {
             const SizedBox(height: 8),
           ],
           Tr(
-            'Enter your master recovery phrase to unlock XPENC.',
+            'Enter your master recovery phrase to unlock MONMan.',
             style: theme.textTheme.bodyMedium?.copyWith(
               color: cs.onSurfaceVariant,
             ),

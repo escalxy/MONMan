@@ -266,7 +266,7 @@ class SecurityPrivacySettingsScreen extends ConsumerWidget {
                     leading: const AppIcon(Icons.key_outlined),
                     title: const Tr('Set up master recovery phrase'),
                     subtitle: Tr(
-                      'A 10-word backup that can unlock XPENC if the active '
+                      'A 10-word backup that can unlock MONMan if the active '
                       'method is entered wrong too many times',
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: cs.onSurfaceVariant,
@@ -312,7 +312,7 @@ class SecurityPrivacySettingsScreen extends ConsumerWidget {
                     title: const Tr('Set up authenticator app'),
                     subtitle: Tr(
                       'Use Google Authenticator, Authy or similar to unlock '
-                      'XPENC with a 6-digit code',
+                      'MONMan with a 6-digit code',
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: cs.onSurfaceVariant,
                       ),
@@ -334,7 +334,7 @@ class SecurityPrivacySettingsScreen extends ConsumerWidget {
                     leading: const AppIcon(Icons.timer_outlined),
                     title: const Tr('Lock after'),
                     subtitle: Tr(
-                      'How long XPENC may sit in the background before it '
+                      'How long MONMan may sit in the background before it '
                       'locks again',
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: cs.onSurfaceVariant,
@@ -398,7 +398,7 @@ class SecurityPrivacySettingsScreen extends ConsumerWidget {
                     secondary: const AppIcon(Icons.screenshot_outlined),
                     title: const Tr('Block screenshots'),
                     subtitle: Tr(
-                      'Hides XPENC from screenshots, screen recording and the '
+                      'Hides MONMan from screenshots, screen recording and the '
                       'recent-apps thumbnail',
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: cs.onSurfaceVariant,

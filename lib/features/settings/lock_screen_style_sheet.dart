@@ -19,7 +19,7 @@ class LockScreenStyleSheet extends ConsumerWidget {
 
   static String _description(LockScreenStyle style) => switch (style) {
     LockScreenStyle.classic => tr('Plain digits, no button background — '
-        "XPENC's original look."),
+        "MONMan's original look."),
     LockScreenStyle.bigNumpad => tr('Large filled buttons in the usual '
         '1-9, 0 order — easier to hit and read.'),
     LockScreenStyle.scrambled => tr('Same big buttons, but the digits land in '

@@ -144,7 +144,7 @@ class CurrencySettingsScreen extends ConsumerWidget {
                   leading: const AppIcon(Icons.add_circle_outline_rounded),
                   title: const Tr('Create a custom currency'),
                   subtitle: Tr(
-                    'For a currency XPENC doesn’t list',
+                    'For a currency MONMan doesn’t list',
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: cs.onSurfaceVariant,
                     ),

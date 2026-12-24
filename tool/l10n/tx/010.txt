@@ -23,7 +23,7 @@
 1491	जैसे, shop@okhdfcbank
 1492	वैकल्पिक — बाद में दर्ज करते समय अपने-आप भर जाएगा
 1493	भुगतान कैसे करें
-1494	1. नीचे *99# डायल करें दबाएँ — यह ऊपर का ID कॉपी करके डायलर एक साथ खोल देता है।\n2. यहाँ से आपके फ़ोन का अपना USSD मेन्यू चलता है (XPENC इसे पढ़ या जवाब नहीं दे सकता)।\n3. Send Money चुनें → ID पेस्ट करें → राशि लिखें → अपना UPI PIN लिखें।\n4. यहाँ लौटकर लिखें कि आपने क्या भुगतान किया।
+1494	1. नीचे *99# डायल करें दबाएँ — यह ऊपर का ID कॉपी करके डायलर एक साथ खोल देता है।\n2. यहाँ से आपके फ़ोन का अपना USSD मेन्यू चलता है (MONMan इसे पढ़ या जवाब नहीं दे सकता)।\n3. Send Money चुनें → ID पेस्ट करें → राशि लिखें → अपना UPI PIN लिखें।\n4. यहाँ लौटकर लिखें कि आपने क्या भुगतान किया।
 1495	ID कॉपी करें
 1496	भुगतान दर्ज करें
 1497	*99# डायल करें
@@ -67,7 +67,7 @@
 1535	Connector दोस्त
 1536	{0} को इनसे जोड़ें…
 1537	ताज़ा करें
-1538	जोड़ने से याद रहता है कि वे Connector पर कौन हैं। कुछ नहीं भेजा जाता जब तक आप उनके साथ कोई एंट्री शेयर न करें — तब वह Connector ऐप से जाती है, और वे उसे अपने XPENC में स्वीकार करते हैं।
+1538	जोड़ने से याद रहता है कि वे Connector पर कौन हैं। कुछ नहीं भेजा जाता जब तक आप उनके साथ कोई एंट्री शेयर न करें — तब वह Connector ऐप से जाती है, और वे उसे अपने MONMan में स्वीकार करते हैं।
 1539	@{0} · पहले से {1}
 1540	@{0} · अब जुड़ा
 1541	यह व्यक्ति हमेशा के लिए हट जाएगा। इसे वापस नहीं लाया जा सकता।
@@ -172,7 +172,7 @@
 1491	z. B. shop@okhdfcbank
 1492	Optional — wird beim späteren Erfassen eingetragen
 1493	So bezahlst du
-1494	1. Tippe unten auf „*99# wählen“ — das kopiert die ID oben und öffnet die Telefon-App in einem Schritt.\n2. Ab hier übernimmt das eigene USSD-Menü deines Telefons (XPENC kann es weder lesen noch beantworten).\n3. Wähle Send Money → ID einfügen → Betrag eingeben → UPI-PIN eingeben.\n4. Komm zurück und erfasse, was du bezahlt hast.
+1494	1. Tippe unten auf „*99# wählen“ — das kopiert die ID oben und öffnet die Telefon-App in einem Schritt.\n2. Ab hier übernimmt das eigene USSD-Menü deines Telefons (MONMan kann es weder lesen noch beantworten).\n3. Wähle Send Money → ID einfügen → Betrag eingeben → UPI-PIN eingeben.\n4. Komm zurück und erfasse, was du bezahlt hast.
 1495	ID kopieren
 1496	Zahlung erfassen
 1497	*99# wählen
@@ -216,7 +216,7 @@
 1535	Connector-Freunde
 1536	{0} verknüpfen mit …
 1537	Aktualisieren
-1538	Das Verknüpfen merkt sich, wer sie auf Connector sind. Es wird nichts gesendet, außer du teilst einen Eintrag mit ihnen — dann geht er über die Connector-App, und sie nehmen ihn in ihrem XPENC an.
+1538	Das Verknüpfen merkt sich, wer sie auf Connector sind. Es wird nichts gesendet, außer du teilst einen Eintrag mit ihnen — dann geht er über die Connector-App, und sie nehmen ihn in ihrem MONMan an.
 1539	@{0} · schon {1}
 1540	@{0} · jetzt verknüpft
 1541	Das löscht die Person endgültig. Das lässt sich nicht rückgängig machen.
@@ -321,7 +321,7 @@
 1491	例: shop@okhdfcbank
 1492	任意 — あとで記録するときに入力されます
 1493	支払い方法
-1494	1. 下の「*99# にダイヤル」をタップ — 上の ID をコピーして電話アプリを一度に開きます。\n2. ここからはスマホ自身の USSD メニューです (XPENC は読み取りも応答もできません)。\n3. Send Money を選び → ID を貼り付け → 金額を入力 → UPI PIN を入力。\n4. ここに戻って支払った内容を記録します。
+1494	1. 下の「*99# にダイヤル」をタップ — 上の ID をコピーして電話アプリを一度に開きます。\n2. ここからはスマホ自身の USSD メニューです (MONMan は読み取りも応答もできません)。\n3. Send Money を選び → ID を貼り付け → 金額を入力 → UPI PIN を入力。\n4. ここに戻って支払った内容を記録します。
 1495	ID をコピー
 1496	支払いを記録
 1497	*99# にダイヤル
@@ -365,7 +365,7 @@
 1535	Connector の友だち
 1536	{0} のリンク先…
 1537	更新
-1538	リンクすると Connector 上の相手を覚えておきます。記録を共有しない限り何も送信されません — 共有すると Connector アプリ経由で届き、相手が自分の XPENC で受け入れます。
+1538	リンクすると Connector 上の相手を覚えておきます。記録を共有しない限り何も送信されません — 共有すると Connector アプリ経由で届き、相手が自分の MONMan で受け入れます。
 1539	@{0} · すでに {1}
 1540	@{0} · リンクしました
 1541	この人を完全に削除します。元に戻せません。
@@ -470,7 +470,7 @@
 1491	например, shop@okhdfcbank
 1492	Необязательно — подставится, когда будете записывать
 1493	Как оплатить
-1494	1. Нажмите «Набрать *99#» ниже — ID выше скопируется, и откроется набор номера.\n2. Дальше работает USSD-меню вашего телефона (XPENC не может его читать или отвечать).\n3. Выберите Send Money → вставьте ID → введите сумму → введите UPI PIN.\n4. Вернитесь сюда и запишите платёж.
+1494	1. Нажмите «Набрать *99#» ниже — ID выше скопируется, и откроется набор номера.\n2. Дальше работает USSD-меню вашего телефона (MONMan не может его читать или отвечать).\n3. Выберите Send Money → вставьте ID → введите сумму → введите UPI PIN.\n4. Вернитесь сюда и запишите платёж.
 1495	Копировать ID
 1496	Записать платёж
 1497	Набрать *99#
@@ -514,7 +514,7 @@
 1535	Друзья в Connector
 1536	Привязать {0} к…
 1537	Обновить
-1538	Привязка запоминает, кто это в Connector. Ничего не отправляется, пока вы не поделитесь записью — тогда она идёт через приложение Connector, и человек принимает её в своём XPENC.
+1538	Привязка запоминает, кто это в Connector. Ничего не отправляется, пока вы не поделитесь записью — тогда она идёт через приложение Connector, и человек принимает её в своём MONMan.
 1539	@{0} · уже {1}
 1540	@{0} · привязан
 1541	Человек будет удалён навсегда. Это нельзя отменить.

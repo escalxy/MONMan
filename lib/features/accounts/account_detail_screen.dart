@@ -474,7 +474,7 @@ class _HeaderCard extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  tr('XPENC shows {0}{1}. '
+                  tr('MONMan shows {0}{1}. '
                   'Enter what {2} '
                   'and the difference is recorded as a Correction.', [_fmt(shown), _entersAsOwed ? tr(' owed') : '', _entersAsOwed ? tr('you really owe') : tr('you really have')]),
                 ),
@@ -526,7 +526,7 @@ class _HeaderCard extends ConsumerWidget {
                 const SizedBox(height: 8),
                 Tr(
                   'Corrections are never counted as money in or out, but '
-                  'they lower your XPENC Score\'s Tracking habit — logging as '
+                  'they lower your MONMan Score\'s Tracking habit — logging as '
                   'you go keeps the balance right on its own.',
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,

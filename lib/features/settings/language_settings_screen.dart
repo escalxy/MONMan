@@ -138,9 +138,9 @@ class _LanguageSettingsScreenState
         ),
         content: Text(
           builtIn
-              ? tr('XPENC goes back to its built-in translation.')
+              ? tr('MONMan goes back to its built-in translation.')
               : tr(
-                  'If it is the language showing, XPENC switches to your '
+                  'If it is the language showing, MONMan switches to your '
                   "phone's language. You can import the pack again any time.",
                 ),
         ),
@@ -234,7 +234,7 @@ class _LanguageSettingsScreenState
               key: const Key('language-system'),
               title: tr("Phone's language"),
               subtitle: phone.code == 'en'
-                  ? tr("English — XPENC doesn't have your phone's language yet")
+                  ? tr("English — MONMan doesn't have your phone's language yet")
                   : '${phone.nativeName} · ${phone.englishName}',
               selected: followsPhone,
               code: null,
@@ -312,7 +312,7 @@ class _LanguageSettingsScreenState
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 4),
                 child: Tr(
-                  'Downloaded a pack? Open it and choose XPENC — the app '
+                  'Downloaded a pack? Open it and choose MONMan — the app '
                   'switches to that language straight away.',
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: cs.onSurfaceVariant,

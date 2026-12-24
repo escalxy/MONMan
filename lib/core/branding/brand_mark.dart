@@ -5,33 +5,44 @@ import 'package:flutter/material.dart';
 
 import 'app_info.dart';
 
-/// The XPENC mark, drawn rather than shipped as an asset.
+/// The MONMan mark, drawn rather than shipped as an asset.
 ///
-/// The geometry below is the same definition `tool/generate_icons.py` rasterises
-/// into the launcher icons — the numbers are duplicated, not shared, because one
-/// side is Python and the other Dart. If you change a constant here, change it
-/// there too and re-run the generator, or the in-app logo and the home-screen
-/// icon will quietly stop being the same shape.
+/// An "M" drawn as one monoline stroke through five points — up the left
+/// stem, down to the middle vertex, up and down the right stem — with round
+/// caps and round joins, mirror-symmetric about the vertical centre line.
+///
+/// `tool/generate_icons.py` still rasterises the previous XPENC "X" into the
+/// launcher, splash and web icons; those raster assets have not been
+/// regenerated for the M yet. When they are, port these numbers there (they
+/// are duplicated, not shared, because one side is Python and the other Dart)
+/// so the in-app logo and the home-screen icon are the same shape again.
 ///
 /// Vector, so it stays sharp at any size and picks up the theme's colours; an
 /// asset would need a light and a dark copy at five densities.
 class BrandGeometry {
   const BrandGeometry._();
 
-  /// Fractions of the canvas width.
-  static const barLength = 0.560;
-  static const thickness = 0.128;
+  /// Stroke width, as a fraction of the canvas width. Lighter than the old
+  /// X's 0.128 because an M has four strokes side by side: this keeps the
+  /// two counters about 2 px open at 24 dp.
+  static const thickness = 0.112;
 
-  /// The transparent gap where the ascending stroke crosses the descending one.
-  /// Without it the two bars merge into a blob below about 40 dp.
-  static const seam = 0.030;
+  /// Distance from the centre line to each stem's centre line.
+  static const halfWidth = 0.200;
+
+  /// Centre-line heights, as fractions of the canvas height: where the stems
+  /// start and end, and where the two diagonals meet. With the round caps
+  /// the M spans 0.274–0.726 vertically, centred on the tile.
+  static const top = 0.330;
+  static const bottom = 0.670;
+  static const vertex = 0.555;
 
   /// Superellipse exponent. 2 is an ellipse, ∞ is a square, 4.4 is the squircle.
   static const squircleN = 4.4;
   static const inset = 0.02;
 }
 
-/// A squircle tile with the X knocked into it.
+/// A squircle tile with the M knocked into it.
 ///
 /// Defaults invert with the theme — a black tile in light mode, a white tile in
 /// dark — so the mark always sits at full contrast against the page. Pass [tile]
@@ -45,7 +56,7 @@ class BrandMark extends StatelessWidget {
     this.radiusRim = true,
   });
 
-  /// The literal launcher icon: near-black tile, white X, hairline rim.
+  /// The brand colours: near-black tile, white M, hairline rim.
   const BrandMark.icon({super.key, this.size = 40})
       : tile = const Color(0xFF0E0E10),
         ink = Colors.white,
@@ -61,7 +72,7 @@ class BrandMark extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    // Glass's surface is see-through; an X knocked out in it would vanish
+    // Glass's surface is see-through; an M knocked out in it would vanish
     // into the tile, so it takes the solid opposite of the tile instead.
     final surfaceInk = cs.surface.a < 1
         ? (cs.brightness == Brightness.dark ? Colors.black : Colors.white)
@@ -127,34 +138,45 @@ class _MarkPainter extends CustomPainter {
   static double _copySignPow(double v, double e) =>
       math.pow(v.abs(), e).toDouble() * (v.isNegative ? -1 : 1);
 
-  /// `(descending − widenedAscending) ∪ ascending`, which is what carves the
-  /// seam and puts the ascending stroke visually on top.
+  /// The M as one filled outline: the union of one capsule per segment of
+  /// the stroke, which is exactly that stroke with round caps and joins.
   Path _mark(Size size) {
     final t = size.width * BrandGeometry.thickness;
-    final gap = size.width * BrandGeometry.seam;
+    final left = size.width * (0.5 - BrandGeometry.halfWidth);
+    final right = size.width * (0.5 + BrandGeometry.halfWidth);
+    final top = size.height * BrandGeometry.top;
+    final bottom = size.height * BrandGeometry.bottom;
+    final points = [
+      Offset(left, bottom),
+      Offset(left, top),
+      Offset(size.width / 2, size.height * BrandGeometry.vertex),
+      Offset(right, top),
+      Offset(right, bottom),
+    ];
 
-    final descending = _bar(size, math.pi / 4, t);
-    final ascending = _bar(size, -math.pi / 4, t);
-    final ascendingWide = _bar(size, -math.pi / 4, t + 2 * gap);
-
-    return Path.combine(
-      PathOperation.union,
-      Path.combine(PathOperation.difference, descending, ascendingWide),
-      ascending,
-    );
+    var mark = _capsule(points[0], points[1], t);
+    for (var i = 1; i < points.length - 1; i++) {
+      mark = Path.combine(
+        PathOperation.union,
+        mark,
+        _capsule(points[i], points[i + 1], t),
+      );
+    }
+    return mark;
   }
 
-  /// A stadium of the brand's bar length, rotated about the canvas centre.
-  Path _bar(Size size, double angle, double thickness) {
-    final c = Offset(size.width / 2, size.height / 2);
+  /// A stadium [thickness] wide whose centre line runs from [a] to [b].
+  Path _capsule(Offset a, Offset b, double thickness) {
+    final c = (a + b) / 2;
+    final d = b - a;
     final rect = Rect.fromCenter(
       center: c,
-      width: size.width * BrandGeometry.barLength,
+      width: d.distance + thickness,
       height: thickness,
     );
     final bar = Path()
       ..addRRect(RRect.fromRectAndRadius(rect, Radius.circular(thickness / 2)));
-    return bar.transform(_rotationAbout(angle, c));
+    return bar.transform(_rotationAbout(d.direction, c));
   }
 
   /// Column-major 4×4 rotation about [c]. Hand-rolled to keep this file free of
@@ -178,7 +200,7 @@ class _MarkPainter extends CustomPainter {
       old.tile != tile || old.ink != ink || old.rim != rim;
 }
 
-/// `XPENC`, set the way the brand sets it: heavy, tight, all caps.
+/// [AppInfo.name], set the way the brand sets it: heavy and tight.
 class BrandWordmark extends StatelessWidget {
   const BrandWordmark({super.key, this.fontSize = 26, this.color});
 

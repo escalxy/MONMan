@@ -59,8 +59,8 @@
 927	xpenc.in पर और टेम्पलेट
 928	स्टूडेंट, परिवार और समुदाय के बनाए टेम्पलेट। डाउनलोड करें, फिर फ़ाइल से इम्पोर्ट करें।
 929	"{0}" जुड़ा — इस पर जाने के लिए टैप करें
-930	XPENC श्रेणियाँ: {0}
-931	XPENC के लिए मेरी "{0}" श्रेणियाँ। इसे श्रेणियाँ → श्रेणी टेम्पलेट से इम्पोर्ट करें।
+930	MONMan श्रेणियाँ: {0}
+931	MONMan के लिए मेरी "{0}" श्रेणियाँ। इसे श्रेणियाँ → श्रेणी टेम्पलेट से इम्पोर्ट करें।
 932	शेयर नहीं हो सका: {0}
 933	फ़ाइल नहीं खुल सकी: {0}
 934	वह फ़ाइल पढ़ी नहीं जा सकी।
@@ -98,9 +98,9 @@
 966	अभी नहीं
 967	इस्तेमाल करें
 968	{0} के बैकअप से अपडेट हुआ ({1})। पिछले डेटा की कॉपी बैकअप और रीस्टोर में है।
-970	फ़ोन पर Connector ऐप XPENC को सिंक रखता है — XPENC ख़ुद कभी ऑनलाइन नहीं जाता।
+970	फ़ोन पर Connector ऐप MONMan को सिंक रखता है — MONMan ख़ुद कभी ऑनलाइन नहीं जाता।
 971	अपने फ़ोन से सिंक करें
-972	आपकी निजी GitHub रिपॉज़िटरी {0} के ज़रिए इस ब्राउज़र को आपके फ़ोन के XPENC (वहाँ Connector ऐप के साथ) से मिलाकर रखता है। हर डिवाइस अपना बैकअप भेजने से पहले सबसे नया ले लेता है, ताकि कोई किसी को न मिटाए।
+972	आपकी निजी GitHub रिपॉज़िटरी {0} के ज़रिए इस ब्राउज़र को आपके फ़ोन के MONMan (वहाँ Connector ऐप के साथ) से मिलाकर रखता है। हर डिवाइस अपना बैकअप भेजने से पहले सबसे नया ले लेता है, ताकि कोई किसी को न मिटाए।
 973	सिंक हो रहा है…
 974	अभी सिंक करें
 975	GitHub पर खोलें
@@ -113,8 +113,8 @@
 982	फिर भी अपलोड करें
 983	GitHub डिस्कनेक्ट करें?
 984	यह ब्राउज़र सिंक करना बंद करेगा और GitHub साइन-इन भूल जाएगा। यहाँ का डेटा और GitHub पर बैकअप, दोनों बने रहेंगे।
-985	अभी बंद: XPENC वेब xpenc.in के सिवा किसी से बात नहीं करता।
-986	जुड़ने के बाद आपका बैकअप — वही JSON फ़ाइल जो XPENC बनाता है — GitHub पर {0} में जाता है, सिर्फ़ आपके लिए निजी। वहाँ यह एन्क्रिप्टेड नहीं है।
+985	अभी बंद: MONMan वेब xpenc.in के सिवा किसी से बात नहीं करता।
+986	जुड़ने के बाद आपका बैकअप — वही JSON फ़ाइल जो MONMan बनाता है — GitHub पर {0} में जाता है, सिर्फ़ आपके लिए निजी। वहाँ यह एन्क्रिप्टेड नहीं है।
 987	साइन-इन GitHub का अपना है, उसी साइन-इन से जो Connector ऐप इस्तेमाल करता है। यह उस एक रिपॉज़िटरी को बनाने और अपडेट करने के लिए आपकी रिपॉज़िटरी तक पहुँच माँगता है।
 988	GitHub जोड़ें
 989	जुड़ा हुआ
@@ -209,8 +209,8 @@
 927	Weitere Vorlagen auf xpenc.in
 928	Student, Familienhaushalt und Vorlagen aus der Community. Lade eine herunter und nutze dann „Aus Datei importieren“.
 929	„{0}“ hinzugefügt — tippe darauf, um zu wechseln
-930	XPENC-Kategorien: {0}
-931	Meine „{0}“-Kategorien für XPENC. Importiere sie unter Kategorien → Kategorievorlagen.
+930	MONMan-Kategorien: {0}
+931	Meine „{0}“-Kategorien für MONMan. Importiere sie unter Kategorien → Kategorievorlagen.
 932	Teilen fehlgeschlagen: {0}
 933	Datei konnte nicht geöffnet werden: {0}
 934	Diese Datei konnte nicht gelesen werden.
@@ -248,9 +248,9 @@
 966	Nicht jetzt
 967	Verwenden
 968	Mit dem Backup von {0} aktualisiert ({1}). Eine Kopie der vorherigen Daten liegt unter Sichern & Wiederherstellen.
-970	Auf einem Telefon hält die Connector-App XPENC synchron — XPENC selbst geht nie online.
+970	Auf einem Telefon hält die Connector-App MONMan synchron — MONMan selbst geht nie online.
 971	Mit deinen Telefonen synchronisieren
-972	Hält diesen Browser über dein privates GitHub-Repository {0} im Gleichstand mit XPENC auf deinen Telefonen (mit der Connector-App dort). Jedes Gerät übernimmt das neueste Backup, bevor es sein eigenes sendet, sodass keines ein anderes überschreibt.
+972	Hält diesen Browser über dein privates GitHub-Repository {0} im Gleichstand mit MONMan auf deinen Telefonen (mit der Connector-App dort). Jedes Gerät übernimmt das neueste Backup, bevor es sein eigenes sendet, sodass keines ein anderes überschreibt.
 973	Synchronisiere …
 974	Jetzt synchronisieren
 975	Auf GitHub öffnen
@@ -263,8 +263,8 @@
 982	Trotzdem hochladen
 983	GitHub trennen?
 984	Dieser Browser hört auf zu synchronisieren und vergisst die GitHub-Anmeldung. Deine Daten hier und deine Backups auf GitHub bleiben erhalten.
-985	Jetzt aus: XPENC Web spricht mit nichts außer xpenc.in.
-986	Nach dem Verbinden geht dein Backup — dieselbe JSON-Datei, die XPENC erstellt — nach {0} auf GitHub, privat für dich. Dort ist es nicht verschlüsselt.
+985	Jetzt aus: MONMan Web spricht mit nichts außer xpenc.in.
+986	Nach dem Verbinden geht dein Backup — dieselbe JSON-Datei, die MONMan erstellt — nach {0} auf GitHub, privat für dich. Dort ist es nicht verschlüsselt.
 987	Die Anmeldung ist die von GitHub selbst, dieselbe, die die Connector-App nutzt. Sie fragt nach Zugriff auf deine Repositorys, um dieses eine anzulegen und zu aktualisieren.
 988	GitHub verbinden
 989	Verbunden
@@ -359,8 +359,8 @@
 927	xpenc.in のその他のテンプレート
 928	学生、家族の家計、コミュニティが共有したものなど。ダウンロードして「ファイルから読み込む」を使ってください。
 929	「{0}」を追加しました — タップして切り替え
-930	XPENC カテゴリ: {0}
-931	XPENC 用の私の「{0}」カテゴリです。カテゴリ → カテゴリテンプレート から読み込んでください。
+930	MONMan カテゴリ: {0}
+931	MONMan 用の私の「{0}」カテゴリです。カテゴリ → カテゴリテンプレート から読み込んでください。
 932	共有できませんでした: {0}
 933	ファイルを開けませんでした: {0}
 934	そのファイルを読み取れませんでした。
@@ -398,9 +398,9 @@
 966	今はしない
 967	使う
 968	{0} のバックアップで更新しました ({1})。以前のデータのコピーは バックアップと復元 にあります。
-970	スマホでは Connector アプリが XPENC を同期します — XPENC 自体がオンラインになることはありません。
+970	スマホでは Connector アプリが MONMan を同期します — MONMan 自体がオンラインになることはありません。
 971	スマホと同期
-972	あなたの非公開 GitHub リポジトリ {0} を通じて、このブラウザーとスマホの XPENC (Connector アプリ使用) を揃えます。各端末は自分のバックアップを送る前に最新のものを取り込むので、互いに上書きしません。
+972	あなたの非公開 GitHub リポジトリ {0} を通じて、このブラウザーとスマホの MONMan (Connector アプリ使用) を揃えます。各端末は自分のバックアップを送る前に最新のものを取り込むので、互いに上書きしません。
 973	同期中…
 974	今すぐ同期
 975	GitHub で開く
@@ -413,8 +413,8 @@
 982	それでもアップロード
 983	GitHub を切断しますか？
 984	このブラウザーは同期をやめ、GitHub のサインインを忘れます。ここのデータと GitHub のバックアップはどちらも残ります。
-985	現在オフ: XPENC Web は xpenc.in 以外と通信しません。
-986	接続すると、バックアップ (XPENC が作るのと同じ JSON ファイル) が GitHub の {0} に、あなただけの非公開で送られます。そこでは暗号化されません。
+985	現在オフ: MONMan Web は xpenc.in 以外と通信しません。
+986	接続すると、バックアップ (MONMan が作るのと同じ JSON ファイル) が GitHub の {0} に、あなただけの非公開で送られます。そこでは暗号化されません。
 987	サインインは GitHub 自身のもので、Connector アプリと同じです。そのリポジトリを作成・更新するため、リポジトリへのアクセスを求めます。
 988	GitHub に接続
 989	接続済み
@@ -509,8 +509,8 @@
 927	Больше шаблонов на xpenc.in
 928	Студент, семейный бюджет и шаблоны от сообщества. Скачайте и выберите «Импорт из файла».
 929	«{0}» добавлен — нажмите, чтобы переключиться
-930	Категории XPENC: {0}
-931	Мои категории «{0}» для XPENC. Импортируйте в Категории → Шаблоны категорий.
+930	Категории MONMan: {0}
+931	Мои категории «{0}» для MONMan. Импортируйте в Категории → Шаблоны категорий.
 932	Не удалось поделиться: {0}
 933	Не удалось открыть файл: {0}
 934	Не удалось прочитать файл.
@@ -548,9 +548,9 @@
 966	Не сейчас
 967	Использовать
 968	Обновлено из копии от {0} ({1}). Копия прежних данных — в разделе «Резервное копирование».
-970	На телефоне синхронизацию XPENC ведёт приложение Connector — сам XPENC никогда не выходит в сеть.
+970	На телефоне синхронизацию MONMan ведёт приложение Connector — сам MONMan никогда не выходит в сеть.
 971	Синхронизация с телефонами
-972	Держит этот браузер в одном состоянии с XPENC на ваших телефонах (там — с приложением Connector) через ваш приватный репозиторий GitHub {0}. Каждое устройство берёт самую новую копию перед отправкой своей, так что никто никого не перезаписывает.
+972	Держит этот браузер в одном состоянии с MONMan на ваших телефонах (там — с приложением Connector) через ваш приватный репозиторий GitHub {0}. Каждое устройство берёт самую новую копию перед отправкой своей, так что никто никого не перезаписывает.
 973	Синхронизация…
 974	Синхронизировать
 975	Открыть в GitHub
@@ -563,8 +563,8 @@
 982	Всё равно загрузить
 983	Отключить GitHub?
 984	Браузер перестанет синхронизироваться и забудет вход в GitHub. Данные здесь и копии в GitHub останутся.
-985	Сейчас выкл.: XPENC Web не связывается ни с чем, кроме xpenc.in.
-986	После подключения ваша копия — тот же JSON-файл, что делает XPENC, — отправляется в {0} на GitHub, приватно для вас. Там она не зашифрована.
+985	Сейчас выкл.: MONMan Web не связывается ни с чем, кроме xpenc.in.
+986	После подключения ваша копия — тот же JSON-файл, что делает MONMan, — отправляется в {0} на GitHub, приватно для вас. Там она не зашифрована.
 987	Вход выполняется через сам GitHub, так же как в приложении Connector. Запрашивается доступ к вашим репозиториям, чтобы создать и обновлять этот один.
 988	Подключить GitHub
 989	Подключено

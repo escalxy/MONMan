@@ -196,7 +196,7 @@ class NotificationsSettingsScreen extends ConsumerWidget {
       const SnackBar(
         content: Tr(
           'Install or update the Connector app — it carries your dues to '
-          'PLANR. XPENC sends them as soon as it can.',
+          'PLANR. MONMan sends them as soon as it can.',
         ),
       ),
     );

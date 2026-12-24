@@ -50,7 +50,7 @@
 2119	बहुत बार ग़लत PIN
 2120	बहुत बार ग़लत कोड
 2121	बहुत बार ग़लत कोशिश
-2122	XPENC खोलने के लिए अपना मास्टर रिकवरी वाक्यांश लिखें।
+2122	MONMan खोलने के लिए अपना मास्टर रिकवरी वाक्यांश लिखें।
 2123	ग़लत कोड
 2124	अपना ऑथेंटिकेटर कोड लिखें
 2125	खुलने के बाद अनुमति
@@ -61,8 +61,8 @@
 2130	मास्टर रिकवरी वाक्यांश सेट हुआ
 2131	रिकवरी वाक्यांश
 2132	वाक्यांश की पुष्टि करें
-2133	ये {0} शब्द क्रम से लिख लें और कहीं सुरक्षित रखें। अगर बहुत बार ग़लत PIN के बाद XPENC आपको बाहर कर दे, तो यही वाक्यांश वापस आने का एकमात्र तरीक़ा है।
-2134	इसे बदला नहीं जा सकता और यह कहीं भी वापस पाने लायक रूप में नहीं रखा जाता — न बैकअप में, न XPENC के पास। इसे और अपना PIN दोनों खो दिए, तो इस डिवाइस पर आपके डेटा तक वापस पहुँचने का कोई रास्ता नहीं।
+2133	ये {0} शब्द क्रम से लिख लें और कहीं सुरक्षित रखें। अगर बहुत बार ग़लत PIN के बाद MONMan आपको बाहर कर दे, तो यही वाक्यांश वापस आने का एकमात्र तरीक़ा है।
+2134	इसे बदला नहीं जा सकता और यह कहीं भी वापस पाने लायक रूप में नहीं रखा जाता — न बैकअप में, न MONMan के पास। इसे और अपना PIN दोनों खो दिए, तो इस डिवाइस पर आपके डेटा तक वापस पहुँचने का कोई रास्ता नहीं।
 2135	दूसरे शब्द बनाएँ
 2136	मैंने लिख लिया है
 2137	शब्दों को उसी क्रम में टैप करें जिसमें आपने लिखे थे।
@@ -143,7 +143,7 @@
 2212	मुद्रा जोड़ें
 2213	विनिमय दरें लोड नहीं हो सकीं।
 2214	अपनी मुद्राएँ
-2215	उस मुद्रा के लिए जो XPENC में नहीं है
+2215	उस मुद्रा के लिए जो MONMan में नहीं है
 2216	{0} को अपडेट हुआ
 2217	{0} दर
 2218	दर
@@ -200,7 +200,7 @@
 2119	Zu viele falsche PINs
 2120	Zu viele falsche Codes
 2121	Zu viele Fehlversuche
-2122	Gib deine Master-Wiederherstellungsphrase ein, um XPENC zu entsperren.
+2122	Gib deine Master-Wiederherstellungsphrase ein, um MONMan zu entsperren.
 2123	Falscher Code
 2124	Gib deinen Authenticator-Code ein
 2125	Nach dem Entsperren erlaubt
@@ -211,8 +211,8 @@
 2130	Master-Wiederherstellungsphrase festgelegt
 2131	Wiederherstellungsphrase
 2132	Phrase bestätigen
-2133	Schreib diese {0} Wörter der Reihe nach auf und bewahre sie sicher auf. Sperrt dich XPENC nach zu vielen falschen PINs aus, ist diese Phrase der einzige Weg zurück.
-2134	Sie lässt sich nicht ändern und wird nirgends wiederherstellbar gespeichert — nicht im Backup, nicht bei XPENC. Verlierst du sie zusammen mit deiner PIN, kommst du auf diesem Gerät nicht mehr an deine Daten.
+2133	Schreib diese {0} Wörter der Reihe nach auf und bewahre sie sicher auf. Sperrt dich MONMan nach zu vielen falschen PINs aus, ist diese Phrase der einzige Weg zurück.
+2134	Sie lässt sich nicht ändern und wird nirgends wiederherstellbar gespeichert — nicht im Backup, nicht bei MONMan. Verlierst du sie zusammen mit deiner PIN, kommst du auf diesem Gerät nicht mehr an deine Daten.
 2135	Andere Wörter erzeugen
 2136	Ich habe sie aufgeschrieben
 2137	Tippe die Wörter in der Reihenfolge an, in der du sie aufgeschrieben hast.
@@ -293,7 +293,7 @@
 2212	Währung hinzufügen
 2213	Wechselkurse konnten nicht geladen werden.
 2214	Eigene Währungen
-2215	Für eine Währung, die XPENC nicht kennt
+2215	Für eine Währung, die MONMan nicht kennt
 2216	Aktualisiert {0}
 2217	Kurs {0}
 2218	Kurs
@@ -350,7 +350,7 @@
 2119	PIN の入力ミスが多すぎます
 2120	コードの入力ミスが多すぎます
 2121	入力ミスが多すぎます
-2122	XPENC のロックを解除するにはマスター復旧フレーズを入力してください。
+2122	MONMan のロックを解除するにはマスター復旧フレーズを入力してください。
 2123	コードが違います
 2124	認証コードを入力
 2125	ロック解除後に許可
@@ -361,8 +361,8 @@
 2130	マスター復旧フレーズを設定しました
 2131	復旧フレーズ
 2132	フレーズを確認
-2133	この {0} 個の単語を順番どおりに書き留め、安全な場所に保管してください。PIN の入力ミスが多すぎて XPENC から締め出されたとき、このフレーズが唯一の戻る方法です。
-2134	変更できず、復元できる形ではどこにも保存されません — バックアップにも XPENC にも。PIN と一緒に失うと、この端末のデータには戻れません。
+2133	この {0} 個の単語を順番どおりに書き留め、安全な場所に保管してください。PIN の入力ミスが多すぎて MONMan から締め出されたとき、このフレーズが唯一の戻る方法です。
+2134	変更できず、復元できる形ではどこにも保存されません — バックアップにも MONMan にも。PIN と一緒に失うと、この端末のデータには戻れません。
 2135	別の単語を生成
 2136	書き留めました
 2137	書き留めた順に単語をタップしてください。
@@ -443,7 +443,7 @@
 2212	通貨を追加
 2213	為替レートを読み込めませんでした。
 2214	独自の通貨
-2215	XPENC にない通貨用
+2215	MONMan にない通貨用
 2216	{0} に更新
 2217	{0} のレート
 2218	レート
@@ -500,7 +500,7 @@
 2119	Слишком много неверных PIN
 2120	Слишком много неверных кодов
 2121	Слишком много неверных попыток
-2122	Введите мастер-фразу восстановления, чтобы разблокировать XPENC.
+2122	Введите мастер-фразу восстановления, чтобы разблокировать MONMan.
 2123	Неверный код
 2124	Введите код аутентификатора
 2125	Разрешены после разблокировки
@@ -511,8 +511,8 @@
 2130	Мастер-фраза восстановления задана
 2131	Фраза восстановления
 2132	Подтвердите фразу
-2133	Запишите эти {0} слов по порядку и храните в надёжном месте. Если XPENC заблокирует вас после слишком многих неверных PIN, только эта фраза вернёт доступ.
-2134	Её нельзя изменить, и она нигде не хранится в восстановимом виде — ни в копии, ни у XPENC. Потеряете её вместе с PIN — к данным на этом устройстве не вернуться.
+2133	Запишите эти {0} слов по порядку и храните в надёжном месте. Если MONMan заблокирует вас после слишком многих неверных PIN, только эта фраза вернёт доступ.
+2134	Её нельзя изменить, и она нигде не хранится в восстановимом виде — ни в копии, ни у MONMan. Потеряете её вместе с PIN — к данным на этом устройстве не вернуться.
 2135	Другие слова
 2136	Я записал(а)
 2137	Нажимайте слова в том порядке, в котором записали.
@@ -593,7 +593,7 @@
 2212	Добавить валюту
 2213	Не удалось загрузить курсы.
 2214	Свои валюты
-2215	Для валюты, которой нет в XPENC
+2215	Для валюты, которой нет в MONMan
 2216	Обновлено {0}
 2217	Курс {0}
 2218	Курс

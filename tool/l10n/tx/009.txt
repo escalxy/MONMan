@@ -56,7 +56,7 @@
 1374	{0} में नया क्या है
 1375	"{0}" से कोई देश मेल नहीं खाता।
 1376	आप कहाँ रहते हैं?
-1377	आपका देश आपकी मुख्य मुद्रा तय करता है — XPENC का हर कुल उसी में दिखता है। बाद में सेटिंग्स में बदल सकते हैं।
+1377	आपका देश आपकी मुख्य मुद्रा तय करता है — MONMan का हर कुल उसी में दिखता है। बाद में सेटिंग्स में बदल सकते हैं।
 1378	अपना देश चुनें
 1379	नीचे की सूची में खोजें या स्क्रॉल करें।
 1380	सीधे चुना गया · {0}
@@ -75,11 +75,11 @@
 1393	ओपन-सोर्स और निजी — सब कुछ इसी फ़ोन पर रहता है।
 1394	पूरी तरह ऑफ़लाइन चलता है। न खाता, न सर्वर, न विज्ञापन।
 1395	Yash Patil (PATILYASHH) द्वारा बनाया और संभाला गया।
-1396	क्या आप XPENC पर नए हैं?
+1396	क्या आप MONMan पर नए हैं?
 1397	आपके जवाब के हिसाब से हम अगली कुछ स्क्रीन बनाएँगे।
 1398	मैं नया हूँ
-1399	मुझे दिखाएँ कि XPENC कैसे काम करता है।
-1400	मैं XPENC जानता हूँ
+1399	मुझे दिखाएँ कि MONMan कैसे काम करता है।
+1400	मैं MONMan जानता हूँ
 1401	टूर छोड़ें, और अगर बैकअप है तो रीस्टोर करें।
 1402	आप पैसा कैसे ट्रैक करना चाहते हैं?
 1403	आप इसे सेटिंग्स में कभी भी बदल सकते हैं।
@@ -110,10 +110,10 @@
 1428	बजट हर श्रेणी पर मासिक ख़र्च सीमा तय करते हैं।
 1429	PIN, बायोमेट्रिक लॉक और मास्टर-फ़्रेज़ रिकवरी आपके डेटा को निजी रखते हैं, पहुँच खोने पर भी।
 1430	सब तैयार है
-1431	खाते टैब से खाता जोड़ें, या बस अपना पहला लेन-देन लिखें — XPENC तैयार है जब आप हों।
+1431	खाते टैब से खाता जोड़ें, या बस अपना पहला लेन-देन लिखें — MONMan तैयार है जब आप हों।
 1432	अपना डेटा रीस्टोर करें?
-1433	अगर आपके पास XPENC बैकअप फ़ाइल है तो अभी रीस्टोर करें — या छोड़कर नए सिरे से शुरू करें।
-1434	अगर इस फ़ोन पर XPENC बैकअप है तो अभी रीस्टोर करें — या छोड़कर नए सिरे से शुरू करें।
+1433	अगर आपके पास MONMan बैकअप फ़ाइल है तो अभी रीस्टोर करें — या छोड़कर नए सिरे से शुरू करें।
+1434	अगर इस फ़ोन पर MONMan बैकअप है तो अभी रीस्टोर करें — या छोड़कर नए सिरे से शुरू करें।
 1435	आपके फ़ोन की बनाई बैकअप फ़ाइल चुनें, या वह जो इस ब्राउज़र ने पहले डाउनलोड की थी।
 1436	आपके पहले बनाए बैकअप के लिए Download/{0} में देखता है।
 1437	आपके पहले बनाए बैकअप के लिए इस iPhone पर देखता है।
@@ -207,7 +207,7 @@
 1374	Neu in {0}
 1375	Kein Land passt zu „{0}“.
 1376	Wo wohnst du?
-1377	Dein Land legt deine Hauptwährung fest — jede Summe in XPENC wird darin angezeigt. Du kannst das später in den Einstellungen ändern.
+1377	Dein Land legt deine Hauptwährung fest — jede Summe in MONMan wird darin angezeigt. Du kannst das später in den Einstellungen ändern.
 1378	Wähle dein Land
 1379	Suche oder scrolle durch die Liste unten.
 1380	Direkt gewählt · {0}
@@ -226,11 +226,11 @@
 1393	Open Source und privat — alles bleibt auf diesem Telefon.
 1394	Funktioniert komplett offline. Kein Konto, kein Server, keine Werbung.
 1395	Entwickelt und gepflegt von Yash Patil (PATILYASHH).
-1396	Bist du neu bei XPENC?
+1396	Bist du neu bei MONMan?
 1397	Wir passen die nächsten Bildschirme an deine Antwort an.
 1398	Ich bin neu hier
-1399	Zeig mir kurz, wie XPENC funktioniert.
-1400	Ich kenne XPENC schon
+1399	Zeig mir kurz, wie MONMan funktioniert.
+1400	Ich kenne MONMan schon
 1401	Tour überspringen und ein Backup wiederherstellen, falls vorhanden.
 1402	Wie möchtest du Geld erfassen?
 1403	Du kannst das jederzeit in den Einstellungen ändern.
@@ -261,10 +261,10 @@
 1428	Budgets legen pro Kategorie eine monatliche Ausgabengrenze fest.
 1429	PIN, biometrische Sperre und Wiederherstellung per Master-Phrase halten deine Daten privat, auch wenn du den Zugang verlierst.
 1430	Alles bereit
-1431	Füge im Tab „Konten“ ein Konto hinzu oder erfasse einfach deine erste Buchung — XPENC ist bereit, wann immer du es bist.
+1431	Füge im Tab „Konten“ ein Konto hinzu oder erfasse einfach deine erste Buchung — MONMan ist bereit, wann immer du es bist.
 1432	Deine Daten wiederherstellen?
-1433	Wenn du eine XPENC-Backup-Datei hast, stelle sie jetzt wieder her — oder überspringe und fang neu an.
-1434	Wenn auf diesem Telefon ein XPENC-Backup liegt, stelle es jetzt wieder her — oder überspringe und fang neu an.
+1433	Wenn du eine MONMan-Backup-Datei hast, stelle sie jetzt wieder her — oder überspringe und fang neu an.
+1434	Wenn auf diesem Telefon ein MONMan-Backup liegt, stelle es jetzt wieder her — oder überspringe und fang neu an.
 1435	Wähle die Backup-Datei, die dein Telefon erstellt hat, oder eine, die dieser Browser früher heruntergeladen hat.
 1436	Sucht in Download/{0} nach einem früheren Backup.
 1437	Sucht auf diesem iPhone nach einem früheren Backup.
@@ -358,7 +358,7 @@
 1374	{0} の新機能
 1375	「{0}」に一致する国はありません。
 1376	どこにお住まいですか？
-1377	国によって基本通貨が決まります — XPENC の合計はすべてこの通貨で表示されます。あとで設定から変更できます。
+1377	国によって基本通貨が決まります — MONMan の合計はすべてこの通貨で表示されます。あとで設定から変更できます。
 1378	国を選択
 1379	下の一覧から検索またはスクロールしてください。
 1380	直接選択 · {0}
@@ -377,11 +377,11 @@
 1393	オープンソースでプライベート — すべてこのスマホに保存されます。
 1394	完全にオフラインで動きます。アカウントもサーバーも広告もありません。
 1395	Yash Patil (PATILYASHH) が開発・保守しています。
-1396	XPENC は初めてですか？
+1396	MONMan は初めてですか？
 1397	回答に合わせて次の画面を調整します。
 1398	初めて使います
-1399	XPENC の使い方を簡単に見せてください。
-1400	XPENC を知っています
+1399	MONMan の使い方を簡単に見せてください。
+1400	MONMan を知っています
 1401	ツアーはスキップして、バックアップがあれば復元します。
 1402	どのようにお金を管理しますか？
 1403	これは設定からいつでも変更できます。
@@ -412,10 +412,10 @@
 1428	予算はカテゴリごとに毎月の支出上限を決めます。
 1429	PIN、生体認証ロック、マスターフレーズによる復旧で、アクセスを失ってもデータを守ります。
 1430	準備完了
-1431	口座タブで口座を追加するか、最初の取引を記録してください — XPENC はいつでも使えます。
+1431	口座タブで口座を追加するか、最初の取引を記録してください — MONMan はいつでも使えます。
 1432	データを復元しますか？
-1433	XPENC のバックアップファイルがあれば今すぐ復元するか、スキップして新しく始めましょう。
-1434	このスマホに XPENC のバックアップがあれば今すぐ復元するか、スキップして新しく始めましょう。
+1433	MONMan のバックアップファイルがあれば今すぐ復元するか、スキップして新しく始めましょう。
+1434	このスマホに MONMan のバックアップがあれば今すぐ復元するか、スキップして新しく始めましょう。
 1435	スマホが作ったバックアップファイルか、このブラウザーで以前ダウンロードしたものを選んでください。
 1436	以前作ったバックアップを Download/{0} で探します。
 1437	以前作ったバックアップをこの iPhone で探します。
@@ -509,7 +509,7 @@
 1374	Что нового в {0}
 1375	Нет страны по запросу «{0}».
 1376	Где вы живёте?
-1377	Страна задаёт основную валюту — все итоги в XPENC показываются в ней. Позже можно изменить в настройках.
+1377	Страна задаёт основную валюту — все итоги в MONMan показываются в ней. Позже можно изменить в настройках.
 1378	Выберите страну
 1379	Найдите или пролистайте список ниже.
 1380	Выбрано напрямую · {0}
@@ -528,11 +528,11 @@
 1393	Открытый код и приватность — всё остаётся на этом телефоне.
 1394	Работает полностью офлайн. Без аккаунта, сервера и рекламы.
 1395	Создано и поддерживается Yash Patil (PATILYASHH).
-1396	Вы впервые в XPENC?
+1396	Вы впервые в MONMan?
 1397	Подстроим следующие экраны под ваш ответ.
 1398	Я здесь впервые
-1399	Покажите коротко, как работает XPENC.
-1400	Я уже знаю XPENC
+1399	Покажите коротко, как работает MONMan.
+1400	Я уже знаю MONMan
 1401	Пропустить обзор и восстановить копию, если она есть.
 1402	Как вы хотите вести учёт?
 1403	Это можно изменить в настройках в любой момент.
@@ -563,10 +563,10 @@
 1428	Бюджеты задают месячный лимит трат по категории.
 1429	PIN, биометрия и восстановление по мастер-фразе сохраняют данные приватными, даже если вы потеряете доступ.
 1430	Всё готово
-1431	Добавьте счёт на вкладке «Счета» или просто запишите первую операцию — XPENC готов, когда готовы вы.
+1431	Добавьте счёт на вкладке «Счета» или просто запишите первую операцию — MONMan готов, когда готовы вы.
 1432	Восстановить данные?
-1433	Если у вас есть файл резервной копии XPENC, восстановите его сейчас — или пропустите и начните заново.
-1434	Если на этом телефоне есть копия XPENC, восстановите её сейчас — или пропустите и начните заново.
+1433	Если у вас есть файл резервной копии MONMan, восстановите его сейчас — или пропустите и начните заново.
+1434	Если на этом телефоне есть копия MONMan, восстановите её сейчас — или пропустите и начните заново.
 1435	Выберите файл копии, сделанный телефоном, или скачанный ранее этим браузером.
 1436	Ищет в Download/{0} сделанную ранее копию.
 1437	Ищет на этом iPhone сделанную ранее копию.

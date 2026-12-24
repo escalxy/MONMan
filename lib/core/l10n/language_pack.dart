@@ -60,14 +60,14 @@ class LanguagePack {
     try {
       json = jsonDecode(text);
     } on FormatException {
-      throw FormatException(tr("That isn't an XPENC language pack."));
+      throw FormatException(tr("That isn't a MONMan language pack."));
     }
     if (json is! Map || json['xpencLanguagePack'] is! int) {
-      throw FormatException(tr("That isn't an XPENC language pack."));
+      throw FormatException(tr("That isn't a MONMan language pack."));
     }
     if ((json['xpencLanguagePack'] as int) > formatVersion) {
       throw FormatException(
-        tr('This pack needs a newer XPENC. Update the app, then try again.'),
+        tr('This pack needs a newer MONMan. Update the app, then try again.'),
       );
     }
     final code = json['code'];

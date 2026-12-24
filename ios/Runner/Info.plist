@@ -29,7 +29,7 @@
 	<key>NSContactsUsageDescription</key>
 	<string>Import a phone number and photo when you pick a person from your contacts.</string>
 	<key>NSFaceIDUsageDescription</key>
-	<string>Unlock XPENC with Face ID.</string>
+	<string>Unlock MONMan with Face ID.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Attach a receipt photo, or choose a person's profile photo, from your library.</string>
 	<key>UILaunchStoryboardName</key>

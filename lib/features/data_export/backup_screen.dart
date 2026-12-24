@@ -121,13 +121,13 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
               ? tr(
                   'New backups are saved as plain files again — anyone with '
                   'one can read it. Encrypted backups you already have stay '
-                  'encrypted: XPENC on this phone still opens them, anywhere '
+                  'encrypted: MONMan on this phone still opens them, anywhere '
                   'else they need the password.',
                 )
               : tr(
                   'New backups are saved as plain files again — anyone with '
                   'one can read it. Encrypted backups you already have stay '
-                  'encrypted: XPENC on this phone still opens them, anywhere '
+                  'encrypted: MONMan on this phone still opens them, anywhere '
                   'else they need the recovery phrase.',
                 ),
         ),
@@ -262,7 +262,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
                     const SizedBox(height: 6),
                     Tr(
                       'Pick a folder inside Download — or make a new one '
-                      'there. Android lets XPENC keep backups in Download '
+                      'there. Android lets MONMan keep backups in Download '
                       'without any storage permission.',
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: theme.colorScheme.onSurfaceVariant,
@@ -312,7 +312,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
           SnackBar(
             content: Tr(
               'Pick a folder inside Download, not Download itself — that is '
-              'where Android lets XPENC keep backups.',
+              'where Android lets MONMan keep backups.',
             ),
           ),
         );
@@ -588,10 +588,10 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
                         : PlatformFeatures.durableBackupFolder
                         ? tr('Backups live in Download/{0} on this '
                               'phone — visible in any file manager, and kept '
-                              'even if XPENC itself is uninstalled. Moving to a '
+                              'even if MONMan itself is uninstalled. Moving to a '
                               'new phone? Send that folder across, or export a '
                               'file here and use Import on the new phone.', [BackupFolder.current])
-                        : tr('Backups are kept inside XPENC on this iPhone, so '
+                        : tr('Backups are kept inside MONMan on this iPhone, so '
                               'deleting the app deletes them too. Keep a copy '
                               'somewhere safe — Share one to Files or iCloud '
                               'Drive — and use Import on a new phone.'),

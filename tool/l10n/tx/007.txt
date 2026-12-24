@@ -83,8 +83,8 @@
 1103	शेयर नहीं हो सका: {0}
 1104	अभी बैकअप लें
 1105	"अभी बैकअप लें" बैकअप फ़ाइल डाउनलोड करता है। आपका डेटा इस ब्राउज़र में रहता है, और इसका साइट डेटा साफ़ करने से वह मिट जाता है — डाउनलोड हुई फ़ाइलें कहीं सुरक्षित रखें। किसी को रीस्टोर करने या फ़ोन का बैकअप लाने के लिए फ़ाइल से इम्पोर्ट करें।
-1106	बैकअप इस फ़ोन में Download/{0} में रहते हैं — किसी भी फ़ाइल मैनेजर में दिखते हैं, और XPENC हटाने पर भी बने रहते हैं। नए फ़ोन पर जा रहे हैं? वह फ़ोल्डर भेज दें, या यहाँ फ़ाइल एक्सपोर्ट करके नए फ़ोन पर इम्पोर्ट करें।
-1107	बैकअप इस iPhone पर XPENC के अंदर रहते हैं, इसलिए ऐप हटाने से वे भी हट जाते हैं। एक कॉपी सुरक्षित रखें — Files या iCloud Drive पर शेयर करें — और नए फ़ोन पर इम्पोर्ट करें।
+1106	बैकअप इस फ़ोन में Download/{0} में रहते हैं — किसी भी फ़ाइल मैनेजर में दिखते हैं, और MONMan हटाने पर भी बने रहते हैं। नए फ़ोन पर जा रहे हैं? वह फ़ोल्डर भेज दें, या यहाँ फ़ाइल एक्सपोर्ट करके नए फ़ोन पर इम्पोर्ट करें।
+1107	बैकअप इस iPhone पर MONMan के अंदर रहते हैं, इसलिए ऐप हटाने से वे भी हट जाते हैं। एक कॉपी सुरक्षित रखें — Files या iCloud Drive पर शेयर करें — और नए फ़ोन पर इम्पोर्ट करें।
 1108	अपने-आप बैकअप
 1109	{0} चुने गए
 1110	डाउनलोड हुए बैकअप
@@ -130,11 +130,11 @@
 1150	कितने बैकअप रखें
 1151	ज़्यादा होने पर हर नया अपने-आप बैकअप सबसे पुराना हटा देता है। आपके हाथ से हटाए बैकअप पर असर नहीं।
 1152	कितने बैकअप रखें, लिखें (कम से कम 1)।
-1154	XPENC बैकअप
+1154	MONMan बैकअप
 1155	वह बैकअप अब इस डिवाइस पर नहीं है।
 1156	वह फ़ाइल सही JSON नहीं है।
-1157	वह फ़ाइल XPENC बैकअप नहीं है।
-1158	XPENC एक्सपोर्ट
+1157	वह फ़ाइल MONMan बैकअप नहीं है।
+1158	MONMan एक्सपोर्ट
 1159	कुछ नहीं चुना
 1160	उस फ़ाइल में हेडर के नीचे कोई डेटा पंक्ति नहीं है।
 1161	CSV इम्पोर्ट करें
@@ -231,8 +231,8 @@
 1103	Teilen fehlgeschlagen: {0}
 1104	Jetzt sichern
 1105	„Jetzt sichern“ lädt die Backup-Datei herunter. Deine Daten liegen in diesem Browser, und das Löschen seiner Websitedaten löscht sie — bewahre die heruntergeladenen Dateien sicher auf. Zum Wiederherstellen oder um ein Telefon-Backup zu übernehmen, nutze „Aus Datei importieren“.
-1106	Backups liegen auf diesem Telefon in Download/{0} — in jedem Dateimanager sichtbar und erhalten, selbst wenn XPENC deinstalliert wird. Neues Telefon? Schick den Ordner hinüber oder exportiere hier eine Datei und importiere sie auf dem neuen Telefon.
-1107	Backups liegen in XPENC auf diesem iPhone, beim Löschen der App verschwinden sie also mit. Bewahre eine Kopie sicher auf — teile sie in Dateien oder iCloud Drive — und importiere sie auf einem neuen Telefon.
+1106	Backups liegen auf diesem Telefon in Download/{0} — in jedem Dateimanager sichtbar und erhalten, selbst wenn MONMan deinstalliert wird. Neues Telefon? Schick den Ordner hinüber oder exportiere hier eine Datei und importiere sie auf dem neuen Telefon.
+1107	Backups liegen in MONMan auf diesem iPhone, beim Löschen der App verschwinden sie also mit. Bewahre eine Kopie sicher auf — teile sie in Dateien oder iCloud Drive — und importiere sie auf einem neuen Telefon.
 1108	Automatische Backups
 1109	{0} ausgewählt
 1110	Heruntergeladene Backups
@@ -278,11 +278,11 @@
 1150	Anzahl zu behaltender Backups
 1151	Jedes neue automatische Backup löscht das älteste, sobald es mehr als so viele gibt. Betrifft keine manuellen Backups, die du selbst löschst.
 1152	Gib ein, wie viele Backups behalten werden (mindestens 1).
-1154	XPENC-Backup
+1154	MONMan-Backup
 1155	Dieses Backup gibt es auf diesem Gerät nicht mehr.
 1156	Diese Datei ist kein gültiges JSON.
-1157	Diese Datei ist kein XPENC-Backup.
-1158	XPENC-Export
+1157	Diese Datei ist kein MONMan-Backup.
+1158	MONMan-Export
 1159	leere Auswahl
 1160	Diese Datei hat unter der Kopfzeile keine Datenzeilen.
 1161	CSV importieren
@@ -379,8 +379,8 @@
 1103	共有できませんでした: {0}
 1104	今すぐバックアップ
 1105	「今すぐバックアップ」はバックアップファイルをダウンロードします。データはこのブラウザー内にあり、サイトデータを消すと消えます — ダウンロードしたファイルは安全な場所に保管してください。復元やスマホのバックアップの取り込みには「ファイルから読み込む」を使います。
-1106	バックアップはこのスマホの Download/{0} に保存されます — どのファイルマネージャーでも見え、XPENC をアンインストールしても残ります。新しいスマホに移るときは、そのフォルダを送るか、ここでファイルを書き出して新しいスマホで読み込んでください。
-1107	バックアップはこの iPhone の XPENC 内に保存されるため、アプリを削除すると一緒に消えます。コピーを安全な場所 (ファイル や iCloud Drive) に共有し、新しいスマホで読み込んでください。
+1106	バックアップはこのスマホの Download/{0} に保存されます — どのファイルマネージャーでも見え、MONMan をアンインストールしても残ります。新しいスマホに移るときは、そのフォルダを送るか、ここでファイルを書き出して新しいスマホで読み込んでください。
+1107	バックアップはこの iPhone の MONMan 内に保存されるため、アプリを削除すると一緒に消えます。コピーを安全な場所 (ファイル や iCloud Drive) に共有し、新しいスマホで読み込んでください。
 1108	自動バックアップ
 1109	{0} 件選択中
 1110	ダウンロードしたバックアップ
@@ -426,11 +426,11 @@
 1150	保持するバックアップ数
 1151	この数を超えると、新しい自動バックアップのたびに最も古いものを削除します。自分で削除する手動バックアップには影響しません。
 1152	保持するバックアップ数を入力してください (1 以上)。
-1154	XPENC バックアップ
+1154	MONMan バックアップ
 1155	そのバックアップはもうこの端末にありません。
 1156	そのファイルは正しい JSON ではありません。
-1157	そのファイルは XPENC のバックアップではありません。
-1158	XPENC 書き出し
+1157	そのファイルは MONMan のバックアップではありません。
+1158	MONMan 書き出し
 1159	選択なし
 1160	そのファイルにはヘッダーの下にデータ行がありません。
 1161	CSV を読み込む
@@ -529,8 +529,8 @@
 1103	Не удалось поделиться: {0}
 1104	Создать копию
 1105	«Создать копию» скачивает файл резервной копии. Данные хранятся в этом браузере, и очистка данных сайта их удалит — храните скачанные файлы в надёжном месте. Чтобы восстановить или перенести копию с телефона, используйте «Импорт из файла».
-1106	Копии хранятся на телефоне в Download/{0} — видны в любом файловом менеджере и сохраняются даже после удаления XPENC. Переходите на новый телефон? Перенесите эту папку или экспортируйте файл здесь и импортируйте на новом телефоне.
-1107	Копии хранятся внутри XPENC на этом iPhone, поэтому удаление приложения удалит и их. Держите копию в надёжном месте — поделитесь в «Файлы» или iCloud Drive — и импортируйте на новом телефоне.
+1106	Копии хранятся на телефоне в Download/{0} — видны в любом файловом менеджере и сохраняются даже после удаления MONMan. Переходите на новый телефон? Перенесите эту папку или экспортируйте файл здесь и импортируйте на новом телефоне.
+1107	Копии хранятся внутри MONMan на этом iPhone, поэтому удаление приложения удалит и их. Держите копию в надёжном месте — поделитесь в «Файлы» или iCloud Drive — и импортируйте на новом телефоне.
 1108	Автоматические копии
 1109	Выбрано: {0}
 1110	Скачанные копии
@@ -576,11 +576,11 @@
 1150	Сколько копий хранить
 1151	Каждая новая автокопия удаляет самую старую, когда их становится больше этого числа. Не влияет на ручные копии, которые вы удаляете сами.
 1152	Введите, сколько копий хранить (не меньше 1).
-1154	Резервная копия XPENC
+1154	Резервная копия MONMan
 1155	Этой копии больше нет на устройстве.
 1156	Файл не является корректным JSON.
-1157	Файл не является резервной копией XPENC.
-1158	Экспорт XPENC
+1157	Файл не является резервной копией MONMan.
+1158	Экспорт MONMan
 1159	ничего не выбрано
 1160	В файле нет строк данных под заголовком.
 1161	Импорт CSV

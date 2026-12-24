@@ -1,5 +1,5 @@
 @hi
-2680	खाता खोलें और उसके बैलेंस के बगल की पेंसिल दबाएँ। सुधार कभी आमदनी या ख़र्च नहीं गिने जाते, पर पिछले 30 दिनों का हर सुधार XPENC स्कोर की लिखने की आदत घटाता है — साथ-साथ लिखते रहने से बैलेंस अपने-आप सही रहते हैं। पलटने के लिए सुधार हटाएँ।
+2680	खाता खोलें और उसके बैलेंस के बगल की पेंसिल दबाएँ। सुधार कभी आमदनी या ख़र्च नहीं गिने जाते, पर पिछले 30 दिनों का हर सुधार MONMan स्कोर की लिखने की आदत घटाता है — साथ-साथ लिखते रहने से बैलेंस अपने-आप सही रहते हैं। पलटने के लिए सुधार हटाएँ।
 2681	आपकी लिखी हर आमदनी, ख़र्च, ट्रांसफ़र और उधार की हलचल, तारीख़, ISO हफ़्ते, खाते या "जुड़ा" स्थिति से खोजने और छाँटने लायक।
 2682	किसी भी मुख्य स्क्रीन के ➕ से लिखें। कॉपी / बदलें / हटाएँ के लिए किसी मौजूदा को दबाकर रखें, या उसे खोलकर रीफ़्रेश आइकन दबाएँ ताकि उसके ब्योरों से भरा बार-बार का ऑटो नियम बन जाए।
 2683	कोई ट्रिप, शादी, त्योहार — एक आयोजन जिसे आप चालू करते हैं। चालू रहने तक आप जो भी जोड़ें वह उसमें जुड़ता है, आपकी तय टैग और सीमाओं के साथ, और ऐप सिर्फ़ ज़रूरी मॉड्यूल दिखाता है। उसके बाहर वह लेन-देन में एक कार्ड और आँकड़ों में एक हिस्सा है, और बजट उसे बाहर रखते हैं।
@@ -10,7 +10,7 @@
 2688	एक साझा ख़र्च को एक साथ कई लोगों में बाँटें। हर समूह अपना कुल बैलेंस, हर सदस्य का शुद्ध हिस्सा, और सबका हिसाब चुकाने वाले सबसे कम भुगतान दिखाता है।
 2689	समूह टैब पर समूह का नाम देने और सदस्य चुनने के लिए + दबाएँ। ख़र्च जोड़ने और किसका किस पर बकाया देखने के लिए इसे खोलें। चुकाने, संग्रहित करने या हटाने के लिए समूह को दबाकर रखें।
 2690	वे लोग और समूह जिनका बैलेंस शून्य है और जिन्हें आपने किनारे कर दिया है। वे पूरी, चालू पंक्तियाँ रहते हैं — वही इतिहास — और फिर से बकाया होने पर अपने-आप अपनी सूची में लौट आते हैं।
-2691	बैलेंस शून्य होने पर XPENC पूछता है: चुकता में ले जाएँ, संग्रहित करें, या यहीं रखें। आप शून्य बैलेंस वाली पंक्ति को दबाकर रखें → चुकता में ले जाएँ, और चुकता पंक्ति को दबाकर रखें → चुकता से बाहर ले जाएँ भी कर सकते हैं।
+2691	बैलेंस शून्य होने पर MONMan पूछता है: चुकता में ले जाएँ, संग्रहित करें, या यहीं रखें। आप शून्य बैलेंस वाली पंक्ति को दबाकर रखें → चुकता में ले जाएँ, और चुकता पंक्ति को दबाकर रखें → चुकता से बाहर ले जाएँ भी कर सकते हैं।
 2692	हर श्रेणी की ख़र्च सीमा, इस अवधि के असल ख़र्च के मुक़ाबले — सिर्फ़ मीडियम और प्रो में, बेसिक में बजट होता ही नहीं।
 2693	श्रेणी के बजट वाले फ़ील्ड से तय करें। प्रो हर बजट के लिए वैकल्पिक सेटिंग जोड़ता है: आगे ले जाना (बचा बजट अगली अवधि में) और ओवरफ़्लो (एक श्रेणी का ज़्यादा ख़र्च दूसरी में)।
 2694	सिर्फ़ प्रो की लिफ़ाफ़ा बजटिंग: हर श्रेणी पर अलग सीमा की जगह, बजट वाले हर खाते का पैसा एक "बाँटने के लिए तैयार" आँकड़े में जुड़ता है, जिसे आप ख़र्च से पहले श्रेणियों में बाँटते हैं।
@@ -20,7 +20,7 @@
 2698	नया नियम → ख़र्च, आमदनी या ट्रांसफ़र, बारंबारता (रोज़/हफ़्ते/दो हफ़्ते/महीने/साल) के साथ, पहली कुछ बार के लिए वैकल्पिक प्रोमो क़ीमत, और देय होने से पहले रिमाइंडर। "पहले चुकाएँ" इसे देय तारीख़ का इंतज़ार किए बिना आज दर्ज करता है।
 2699	लेन-देन के प्राप्तकर्ता फ़ील्ड में लिखा हर नाम, अपने-आप समूहित — अलग से प्राप्तकर्ता सूची रखने की ज़रूरत नहीं।
 2700	आमदनी या ख़र्च लिखते समय प्राप्तकर्ता लिखें और वह अपने-आप यहाँ दिखेगा, अपने शुद्ध प्रवाह (दिया बनाम मिला) और पूरे लेन-देन इतिहास के लिंक के साथ।
-2701	बचत लक्ष्य किसी लक्ष्य राशि की ओर प्रगति ट्रैक करते हैं, चाहें तो किसी खाते से अपने-आप भरे जाते हैं। लोन ट्रैक करते हैं कि आप पर कितना बकाया है — और ब्याज दर, अवधि और शुरुआती तारीख़ बताने पर XPENC ख़ुद EMI निकालता है, हर भुगतान को अपने-आप ब्याज और मूलधन में बाँटता है (सादा भुगतान हो या बार-बार की EMI), और दिखाता है कि ज़्यादा चुकाने से असल में कितना ब्याज बचता है। लक्ष्य आपके बैंक खाते की एक जेब की तरह भी काम कर सकता है: सीधे उससे भुगतान करने या पैसे लेने के लिए उसके पेज पर "आमदनी / ख़र्च में दिखाएँ" चालू करें।
+2701	बचत लक्ष्य किसी लक्ष्य राशि की ओर प्रगति ट्रैक करते हैं, चाहें तो किसी खाते से अपने-आप भरे जाते हैं। लोन ट्रैक करते हैं कि आप पर कितना बकाया है — और ब्याज दर, अवधि और शुरुआती तारीख़ बताने पर MONMan ख़ुद EMI निकालता है, हर भुगतान को अपने-आप ब्याज और मूलधन में बाँटता है (सादा भुगतान हो या बार-बार की EMI), और दिखाता है कि ज़्यादा चुकाने से असल में कितना ब्याज बचता है। लक्ष्य आपके बैंक खाते की एक जेब की तरह भी काम कर सकता है: सीधे उससे भुगतान करने या पैसे लेने के लिए उसके पेज पर "आमदनी / ख़र्च में दिखाएँ" चालू करें।
 2702	लक्ष्य और लोन टैब के + से लक्ष्य या लोन जोड़ें। लोन के लिए पूरी ट्रैकिंग खोलने के लिए दर/अवधि/शुरुआती तारीख़ भरें — सिर्फ़ बैलेंस वाले सादे लोन के लिए ख़ाली छोड़ें। "भुगतान करें" पिछली तारीख़/समय डालने देता है और लिखते समय ब्याज/मूलधन/अतिरिक्त का ब्योरा दिखाता है।
 2703	ख़रीदने से पहले योजना बनाएँ — नाम वाली सूचियाँ (जैसे "किराना") जिनकी चीज़ें आप टिक करते हैं, आपके असली लेन-देन से अलग, जब तक आप उन्हें दर्ज करने का फ़ैसला न करें।
 2704	सूची बनाएँ, चीज़ें जोड़ें, ख़रीदते हुए उन्हें टिक करें।
@@ -83,13 +83,13 @@
 2761	कैलेंडर से पैसा जोड़ें
 2762	आमदनी, ख़र्च या रिमाइंडर, आपके चुने दिन की तारीख़ के साथ। किसी और दिन पर चले गए? "आज" सीधे वापस लाता है।
 2763	"लोग" में Connector दोस्त
-2764	अपने Connector दोस्तों से सीधे व्यक्ति जोड़ें, या यहाँ पहले से मौजूद को जोड़ने के लिए दबाकर रखें। वे @username के रूप में दिखते हैं। फ़ोन पर यह Connector ऐप की शेयर की हुई सूची पढ़ता है — XPENC फिर भी कभी ऑनलाइन नहीं जाता।
+2764	अपने Connector दोस्तों से सीधे व्यक्ति जोड़ें, या यहाँ पहले से मौजूद को जोड़ने के लिए दबाकर रखें। वे @username के रूप में दिखते हैं। फ़ोन पर यह Connector ऐप की शेयर की हुई सूची पढ़ता है — MONMan फिर भी कभी ऑनलाइन नहीं जाता।
 2765	Connector के बैकअप अपने-आप आते हैं
-2766	Connector ने आपके दूसरे फ़ोन से नया बैकअप लिया? XPENC खुलते ही उसे ले लेता है — अपने-आप जब यहाँ कुछ न खोए, और पूछकर जब इस फ़ोन में अपने बदलाव हों। पहले एक कॉपी सहेजी जाती है। XPENC फिर भी कभी इंटरनेट नहीं छूता।
+2766	Connector ने आपके दूसरे फ़ोन से नया बैकअप लिया? MONMan खुलते ही उसे ले लेता है — अपने-आप जब यहाँ कुछ न खोए, और पूछकर जब इस फ़ोन में अपने बदलाव हों। पहले एक कॉपी सहेजी जाती है। MONMan फिर भी कभी इंटरनेट नहीं छूता।
 2767	आपका लॉक आपका ही रहता है
 2768	बैकअप में अब आपका PIN, रिकवरी वाक्यांश या ऑथेंटिकेटर सीक्रेट नहीं होता, और दूसरे फ़ोन का बैकअप इम्पोर्ट करने पर इस फ़ोन की अपनी PIN लंबाई बनी रहती है — ताकि आपका PIN हमेशा लिखा जा सके।
-2769	कंप्यूटर पर XPENC
-2770	आपके ब्राउज़र में XPENC की झलक — ऑफ़लाइन, आपका डेटा उसी ब्राउज़र में रहता है। फ़ाइल से इम्पोर्ट करके फ़ोन का बैकअप लाएँ, या अपने फ़ोन से सिंक रखने के लिए वहाँ Connector चालू करें (सेटिंग्स → Connector)।
+2769	कंप्यूटर पर MONMan
+2770	आपके ब्राउज़र में MONMan की झलक — ऑफ़लाइन, आपका डेटा उसी ब्राउज़र में रहता है। फ़ाइल से इम्पोर्ट करके फ़ोन का बैकअप लाएँ, या अपने फ़ोन से सिंक रखने के लिए वहाँ Connector चालू करें (सेटिंग्स → Connector)।
 2771	मोड अब अपना एक छोटा ऐप है
 2772	ट्रिप चालू करें और ऐप ट्रिप बन जाता है: होम पर ख़र्च के लिए बचा पैसा और प्रति दिन कितना, "लोग" में सिर्फ़ आपके साथ के लोग (शून्य से), हर खाते में उतना जितना आपने ट्रिप को दिया, और सीमा पार करने से पहले पूछा जाता है। लोगों के साथ बिल बाँटें, पहले से ख़र्च तय करें, ट्रिप वॉलेट भरें — और अंत में सारांश शेयर करें।
 2773	मोड: ट्रिप, पूरे ध्यान में
@@ -100,7 +100,7 @@
 2778	चालू करें और लक्ष्य आपके बैंक खाते की जेब की तरह काम करता है: आमदनी या ख़र्च के लिए इसे चुनें, और इसका बैलेंस साथ में बदलता है। डिफ़ॉल्ट रूप से बंद — जब तक आप न कहें, लक्ष्य सिर्फ़ ट्रांसफ़र से चलता है।
 2779	खाते से ट्रांसफ़र इन / आउट
 @de
-2680	Öffne das Konto und tippe auf den Stift neben dem Saldo. Korrekturen zählen nie als Einnahme oder Ausgabe, aber jede aus den letzten 30 Tagen senkt die Erfassungsgewohnheit im XPENC-Score — wer laufend erfasst, hält die Salden von selbst richtig. Lösche eine Korrektur, um sie rückgängig zu machen.
+2680	Öffne das Konto und tippe auf den Stift neben dem Saldo. Korrekturen zählen nie als Einnahme oder Ausgabe, aber jede aus den letzten 30 Tagen senkt die Erfassungsgewohnheit im MONMan-Score — wer laufend erfasst, hält die Salden von selbst richtig. Lösche eine Korrektur, um sie rückgängig zu machen.
 2681	Jede Einnahme, Ausgabe, Umbuchung und Leihbewegung, die du erfasst hast — durchsuchbar und filterbar nach Datum, ISO-Woche, Konto oder Status „verknüpft“.
 2682	Erfasse eine über das ➕ auf jedem Hauptbildschirm. Halte eine vorhandene gedrückt für Duplizieren / Bearbeiten / Löschen, oder öffne sie und tippe auf das Aktualisieren-Symbol, um daraus eine wiederkehrende Auto-Regel mit ihren Angaben zu machen.
 2683	Eine Reise, eine Hochzeit, ein Fest — ein Ereignis, das du AN schaltest. Solange es AN ist, zählt alles, was du hinzufügst, dazu, getaggt und begrenzt wie eingestellt, und die App zeigt nur die nötigen Module. Außerhalb ist es eine Karte bei den Buchungen und ein Stück in der Statistik, und Budgets lassen es außen vor.
@@ -111,7 +111,7 @@
 2688	Teile eine gemeinsame Ausgabe auf mehrere Personen auf einmal auf. Jede Gruppe zeigt ihren Gesamtsaldo, den Netto-Anteil jedes Mitglieds und die wenigsten Zahlungen, die alle ausgleichen.
 2689	Tippe im Tab „Gruppe“ auf +, um eine Gruppe zu benennen und Mitglieder zu wählen. Öffne sie, um Ausgaben hinzuzufügen und „Wer schuldet wem“ zu sehen. Halte eine Gruppe gedrückt, um sie auszugleichen, zu archivieren oder zu löschen.
 2690	Personen und Gruppen mit Saldo null, die du beiseitegeschoben hast. Sie bleiben vollständige, aktive Zeilen — gleicher Verlauf — und kehren von selbst in ihre Liste zurück, sobald wieder Geld geschuldet wird.
-2691	Erreicht ein Saldo null, fragt XPENC: Nach „Beglichen“ verschieben, Archivieren oder Hier lassen. Du kannst auch eine Zeile mit Saldo null gedrückt halten → Nach „Beglichen“ verschieben, und eine beglichene Zeile gedrückt halten → Aus „Beglichen“ holen.
+2691	Erreicht ein Saldo null, fragt MONMan: Nach „Beglichen“ verschieben, Archivieren oder Hier lassen. Du kannst auch eine Zeile mit Saldo null gedrückt halten → Nach „Beglichen“ verschieben, und eine beglichene Zeile gedrückt halten → Aus „Beglichen“ holen.
 2692	Eine Ausgabengrenze pro Kategorie, gemessen an dem, was in diesem Zeitraum tatsächlich ausgegeben wurde — nur in Mittel und Pro, Basis kennt gar keine Budgets.
 2693	Lege eines im Budgetfeld einer Kategorie fest. Pro fügt Übertrag (nicht Ausgegebenes in den nächsten Zeitraum) und Überlauf (Mehrausgaben einer Kategorie in eine andere umleiten) als optionale Einstellungen pro Budget hinzu.
 2694	Umschlagbudgetierung nur in Pro: Statt einer Grenze pro Kategorie fließt das Geld aller Budgetkonten in eine Zahl „Zuzuweisen“, die du vor dem Ausgeben auf Kategorien verteilst.
@@ -121,7 +121,7 @@
 2698	Neue Regel → Ausgabe, Einnahme oder Umbuchung, mit Häufigkeit (täglich/wöchentlich/zweiwöchentlich/monatlich/jährlich), optionalem Aktionspreis für die ersten Male und Erinnerungen vor der Fälligkeit. „Früher zahlen“ bucht sie heute, statt auf die Fälligkeit zu warten.
 2699	Jeder Name, der in das Empfängerfeld einer Buchung getippt wurde, automatisch gruppiert — keine separate Empfängerliste zu pflegen.
 2700	Gib beim Erfassen einer Einnahme oder Ausgabe einen Empfänger ein, und er erscheint hier von selbst, mit seinem Nettofluss (gezahlt gegen erhalten) und einem Link zu seinem ganzen Buchungsverlauf.
-2701	Sparziele verfolgen den Fortschritt zu einem Zielbetrag, optional automatisch von einem Konto gespeist. Kredite verfolgen, was du schuldest — und mit Zinssatz, Laufzeit und Startdatum berechnet XPENC die Rate selbst, teilt jede Zahlung automatisch in Zinsen und Tilgung (einfache Zahlung oder wiederkehrende Rate) und zeigt, wie viel Zinsen eine Sondertilgung wirklich spart. Ein Ziel kann auch wie ein Fach deines Bankkontos funktionieren: Schalte auf seiner Seite „In Einnahmen / Ausgaben zeigen“ ein, um direkt daraus zu zahlen oder darauf zu empfangen.
+2701	Sparziele verfolgen den Fortschritt zu einem Zielbetrag, optional automatisch von einem Konto gespeist. Kredite verfolgen, was du schuldest — und mit Zinssatz, Laufzeit und Startdatum berechnet MONMan die Rate selbst, teilt jede Zahlung automatisch in Zinsen und Tilgung (einfache Zahlung oder wiederkehrende Rate) und zeigt, wie viel Zinsen eine Sondertilgung wirklich spart. Ein Ziel kann auch wie ein Fach deines Bankkontos funktionieren: Schalte auf seiner Seite „In Einnahmen / Ausgaben zeigen“ ein, um direkt daraus zu zahlen oder darauf zu empfangen.
 2702	Füge ein Ziel oder einen Kredit über das + im Tab „Ziele & Kredite“ hinzu. Für einen Kredit Zinssatz/Laufzeit/Startdatum ausfüllen, um die volle Verfolgung freizuschalten — für einen einfachen Kredit nur mit Saldo leer lassen. „Zahlung leisten“ erlaubt ein früheres Datum/Uhrzeit und zeigt beim Tippen die Aufteilung in Zinsen/Tilgung/Extra.
 2703	Plane Einkäufe, bevor du sie tätigst — benannte Listen (z. B. „Lebensmittel“) mit Einträgen zum Abhaken, getrennt von deinen echten Buchungen, bis du sie erfassen willst.
 2704	Lege eine Liste an, füge Einträge hinzu und hake sie beim Einkaufen ab.
@@ -184,13 +184,13 @@
 2761	Geld aus dem Kalender hinzufügen
 2762	Einnahme, Ausgabe oder Erinnerung, schon auf den gewählten Tag datiert. Zu einem anderen Tag gewandert? „Heute“ bringt dich direkt zurück.
 2763	Connector-Freunde bei Personen
-2764	Füge eine Person direkt aus deinen Connector-Freunden hinzu oder halte jemanden, der schon hier ist, gedrückt, um ihn zu verknüpfen. Sie erscheinen als @Nutzername. Auf dem Telefon liest es die Liste, die die Connector-App teilt — XPENC geht trotzdem nie online.
+2764	Füge eine Person direkt aus deinen Connector-Freunden hinzu oder halte jemanden, der schon hier ist, gedrückt, um ihn zu verknüpfen. Sie erscheinen als @Nutzername. Auf dem Telefon liest es die Liste, die die Connector-App teilt — MONMan geht trotzdem nie online.
 2765	Backups von Connector kommen von selbst
-2766	Connector hat ein neueres Backup von deinem anderen Telefon geholt? XPENC übernimmt es beim Öffnen — von selbst, wenn hier nichts verloren ginge, nach Rückfrage, wenn dieses Telefon eigene Änderungen hat. Vorher wird eine Kopie gespeichert. XPENC geht trotzdem nie ins Internet.
+2766	Connector hat ein neueres Backup von deinem anderen Telefon geholt? MONMan übernimmt es beim Öffnen — von selbst, wenn hier nichts verloren ginge, nach Rückfrage, wenn dieses Telefon eigene Änderungen hat. Vorher wird eine Kopie gespeichert. MONMan geht trotzdem nie ins Internet.
 2767	Deine Sperre bleibt deine
 2768	Backups enthalten deine PIN, Wiederherstellungsphrase und das Authenticator-Geheimnis nicht mehr, und das Importieren eines fremden Backups behält die PIN-Länge dieses Telefons — deine PIN lässt sich also immer eingeben.
-2769	XPENC auf dem Computer
-2770	Eine Vorschau von XPENC in deinem Browser — offline, deine Daten bleiben in diesem Browser. Übernimm ein Telefon-Backup mit „Aus Datei importieren“ oder schalte dort Connector ein (Einstellungen → Connector), um es mit deinen Telefonen synchron zu halten.
+2769	MONMan auf dem Computer
+2770	Eine Vorschau von MONMan in deinem Browser — offline, deine Daten bleiben in diesem Browser. Übernimm ein Telefon-Backup mit „Aus Datei importieren“ oder schalte dort Connector ein (Einstellungen → Connector), um es mit deinen Telefonen synchron zu halten.
 2771	Ein Modus ist jetzt eine eigene kleine App
 2772	Schalte eine Reise AN, und die App ist die Reise: Die Startseite zeigt, was noch ausgegeben werden kann und wie viel pro Tag, „Personen“ zeigt nur die Mitreisenden (ab null), jedes Konto das, was du der Reise gegeben hast, und Grenzen fragen, bevor du sie überschreitest. Teile Rechnungen mit deinen Leuten, plane Kosten im Voraus, fülle eine Reisekasse — und teile am Ende die Zusammenfassung.
 2773	Modi: eine Reise im Fokus

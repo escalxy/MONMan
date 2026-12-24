@@ -1,5 +1,7 @@
 import 'package:otp/otp.dart';
 
+import '../branding/app_info.dart';
+
 /// RFC 6238 TOTP generation/verification for the authenticator-app unlock
 /// method (GitHub #104). A thin wrapper around the `otp` package that pins
 /// down the choices that make codes match what Google Authenticator/Authy/
@@ -19,10 +21,10 @@ class Totp {
   /// carries no `algorithm` param: mainstream authenticator apps ignore it
   /// and always compute SHA1 regardless, so omitting it can't cause a
   /// mismatch with an app that doesn't honor it.
-  static String provisioningUri(String secret, {String label = 'XPENC'}) {
+  static String provisioningUri(String secret, {String label = AppInfo.name}) {
     final query = {
       'secret': secret,
-      'issuer': 'XPENC',
+      'issuer': AppInfo.name,
       'digits': '6',
       'period': '$_stepSeconds',
     }.entries.map((e) => '${e.key}=${Uri.encodeComponent(e.value)}').join('&');

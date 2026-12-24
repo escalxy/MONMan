@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
+import '../../core/branding/app_info.dart';
 import '../../core/branding/brand_mark.dart';
 import '../../core/money.dart';
 import '../../core/platform/outgoing_file.dart';
@@ -1275,7 +1276,7 @@ class _PdfPreview extends StatelessWidget {
                 ),
                 const SizedBox(width: 5),
                 const Text(
-                  'XPENC',
+                  AppInfo.name,
                   style: TextStyle(
                     fontSize: 8.5,
                     fontWeight: FontWeight.w800,

@@ -20,7 +20,7 @@ enum AppPermission {
     title: 'Contacts',
     reason:
         'Pick a person from your contacts, with their phone number and '
-        'photo. Without it, XPENC never opens your contacts',
+        'photo. Without it, MONMan never opens your contacts',
   ),
   microphone(
     androidName: 'android.permission.RECORD_AUDIO',

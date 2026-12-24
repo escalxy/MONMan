@@ -164,7 +164,7 @@ class _CustomCurrencySheetState extends ConsumerState<CustomCurrencySheet> {
             ),
             const SizedBox(height: 6),
             Tr(
-              'For a currency XPENC doesn’t list. It works like any other — '
+              'For a currency MONMan doesn’t list. It works like any other — '
               'as your parent currency, an account’s own, or with an '
               'exchange rate.',
               style: theme.textTheme.bodySmall?.copyWith(

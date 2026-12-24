@@ -154,7 +154,7 @@ List<SearchPage> searchPages({bool indiaTools = true}) => [
       label: 'Permissions',
       icon: Icons.verified_user_rounded,
       route: '/more/settings/permissions',
-      keywords: ['Settings', 'What XPENC can access — turn each on or off'],
+      keywords: ['Settings', 'What MONMan can access — turn each on or off'],
     ),
   if (PlatformFeatures.notifications)
     const SearchPage(

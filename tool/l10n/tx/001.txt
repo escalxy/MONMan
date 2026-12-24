@@ -40,8 +40,8 @@
 158	इतिहास लोड नहीं हो सका
 159	चालू बैलेंस
 160	कल
-161	यह XPENC श्रेणी टेम्पलेट नहीं है।
-162	यह टेम्पलेट नए XPENC से बना है — इसे इस्तेमाल करने के लिए ऐप अपडेट करें।
+161	यह MONMan श्रेणी टेम्पलेट नहीं है।
+162	यह टेम्पलेट नए MONMan से बना है — इसे इस्तेमाल करने के लिए ऐप अपडेट करें।
 163	यह टेम्पलेट ख़राब है।
 164	इस टेम्पलेट में कोई श्रेणी नहीं है।
 165	इस टेम्पलेट में बहुत ज़्यादा श्रेणियाँ हैं।
@@ -191,8 +191,8 @@
 158	Verlauf konnte nicht geladen werden
 159	Laufender Saldo
 160	Gestern
-161	Das ist keine XPENC-Kategorievorlage.
-162	Diese Vorlage stammt aus einer neueren XPENC-Version — aktualisiere die App, um sie zu nutzen.
+161	Das ist keine MONMan-Kategorievorlage.
+162	Diese Vorlage stammt aus einer neueren MONMan-Version — aktualisiere die App, um sie zu nutzen.
 163	Diese Vorlage ist beschädigt.
 164	Diese Vorlage enthält keine Kategorien.
 165	Diese Vorlage hat zu viele Kategorien.
@@ -342,8 +342,8 @@
 158	履歴を読み込めませんでした
 159	残高推移
 160	昨日
-161	XPENC のカテゴリテンプレートではありません。
-162	このテンプレートは新しい XPENC で作られています — 使うにはアプリを更新してください。
+161	MONMan のカテゴリテンプレートではありません。
+162	このテンプレートは新しい MONMan で作られています — 使うにはアプリを更新してください。
 163	このテンプレートは壊れています。
 164	このテンプレートにはカテゴリがありません。
 165	このテンプレートはカテゴリが多すぎます。
@@ -493,8 +493,8 @@
 158	Не удалось загрузить историю
 159	Текущий остаток
 160	Вчера
-161	Это не шаблон категорий XPENC.
-162	Шаблон создан в более новой версии XPENC — обновите приложение, чтобы его использовать.
+161	Это не шаблон категорий MONMan.
+162	Шаблон создан в более новой версии MONMan — обновите приложение, чтобы его использовать.
 163	Шаблон повреждён.
 164	В шаблоне нет категорий.
 165	В шаблоне слишком много категорий.

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import '../../core/branding/app_info.dart';
 import '../../core/currency.dart';
 import '../../core/group_split_math.dart';
 import '../../core/money.dart';
@@ -107,7 +108,7 @@ class PaymentQr {
             payeeUpiId: upi,
             payeeName: name ?? '',
             amount: owed,
-            note: 'Settlement via XPENC',
+            note: 'Settlement via ${AppInfo.name}',
           ).toString(),
           amount: owed,
           hint: tr('Scan with any UPI app'),

@@ -86,7 +86,7 @@ const _whatsNewEntries = <WhatsNewEntry>[
     smsBuildOnly: true,
     location: 'Settings → Advanced Features',
     description:
-        'XPENC can read bank SMS again — only from the bank senders you '
+        'MONMan can read bank SMS again — only from the bank senders you '
         'pick, only on this phone. Each payment waits in Review Inbox for '
         'you to approve. Sender IDs and formats come from the bank '
         'templates people shared on GitHub.',
@@ -95,7 +95,7 @@ const _whatsNewEntries = <WhatsNewEntry>[
     icon: Icons.ios_share_rounded,
     title: 'Sharing in, made smarter',
     androidOnly: true,
-    location: 'Share a bank message or screenshot → XPENC',
+    location: 'Share a bank message or screenshot → MONMan',
     description:
         'Categorise now starts on the category you used for that payee '
         'before. You still check and tap Add.',
@@ -139,7 +139,7 @@ const _whatsNewEntries = <WhatsNewEntry>[
   ),
   WhatsNewEntry(
     icon: Icons.translate_rounded,
-    title: 'XPENC in your language',
+    title: 'MONMan in your language',
     location: 'Settings → Language',
     description:
         'English, Hindi, German, Japanese and Russian are built in, and it '
@@ -278,19 +278,19 @@ const _whatsNewEntries = <WhatsNewEntry>[
     description:
         'Add a person straight from your Connector friends, or hold someone '
         'already here to link them. They show as @username. On a phone it '
-        'reads the list the Connector app shares — XPENC still never goes '
+        'reads the list the Connector app shares — MONMan still never goes '
         'online.',
     aboutConectr: true,
   ),
   WhatsNewEntry(
     icon: Icons.sync_alt_rounded,
     title: 'Backups from Connector come in by themselves',
-    location: 'Just open XPENC',
+    location: 'Just open MONMan',
     description:
-        'Connector pulled a newer backup from your other phone? XPENC takes '
+        'Connector pulled a newer backup from your other phone? MONMan takes '
         'it in as it opens — on its own when nothing here would be lost, '
         'after asking when this phone has changes of its own. A copy is '
-        'saved first. XPENC still never touches the internet.',
+        'saved first. MONMan still never touches the internet.',
     aboutConectr: true,
   ),
   WhatsNewEntry(
@@ -304,10 +304,10 @@ const _whatsNewEntries = <WhatsNewEntry>[
   ),
   WhatsNewEntry(
     icon: Icons.laptop_outlined,
-    title: 'XPENC on a computer',
+    title: 'MONMan on a computer',
     location: 'xpenc.in/web',
     description:
-        'A preview of XPENC in your browser — offline, your data stays in '
+        'A preview of MONMan in your browser — offline, your data stays in '
         'that browser. Bring a phone backup over with Import from file, or '
         'turn on Connector there (Settings → Connector) to keep it in sync '
         'with your phones.',
@@ -392,7 +392,7 @@ const _whatsNewEntries = <WhatsNewEntry>[
     title: 'Make your own currency',
     location: 'Settings → General → Currency → Create a custom currency',
     description:
-        'For a currency XPENC doesn’t list: a three-letter code, a symbol, a '
+        'For a currency MONMan doesn’t list: a three-letter code, a symbol, a '
         'name and its decimal places. It works like any other — as your '
         'parent currency, an account’s own, or with an exchange rate.',
   ),
@@ -410,7 +410,7 @@ const _whatsNewEntries = <WhatsNewEntry>[
     location: 'Settings → Permissions → Contacts',
     description:
         'Say no to contacts access, or turn it off, and every “from '
-        'contacts” button goes away — XPENC never opens your address book '
+        'contacts” button goes away — MONMan never opens your address book '
         'without it. Turn it back on here and they return.',
   ),
   WhatsNewEntry(
@@ -474,7 +474,7 @@ const _whatsNewEntries = <WhatsNewEntry>[
   ),
   WhatsNewEntry(
     icon: Icons.phone_iphone_outlined,
-    title: 'XPENC on iPhone',
+    title: 'MONMan on iPhone',
     location: 'xpenc.in/ios',
     description:
         'The same app, now on iPhone through SideStore or AltStore. A '
@@ -561,7 +561,7 @@ const _whatsNewEntries = <WhatsNewEntry>[
     description:
         'Hold the ➕ and your quick actions spring out onto two arcs in the '
         'corner — slide your thumb to one and let go, and the ➕ swells '
-        'into its page. XPENC also runs at your screen’s full refresh '
+        'into its page. MONMan also runs at your screen’s full refresh '
         'rate now (90/120 Hz where the phone supports it), with calmer, '
         'smoother motion throughout Glass. The top bar is now a floating '
         'glass capsule too: tabs scroll under it to the top of the screen, '
@@ -611,7 +611,7 @@ const _whatsNewEntries = <WhatsNewEntry>[
     title: 'Settled, instead of vanishing',
     location: 'Persons → ✓ in the top bar',
     description:
-        'When someone\'s balance reaches zero, XPENC now asks: Move to '
+        'When someone\'s balance reaches zero, MONMan now asks: Move to '
         'Settled, Archive, or Keep here — nothing disappears on its own. '
         'Settled people and groups keep their history and move back by '
         'themselves the moment money is owed again.',
@@ -644,7 +644,7 @@ const _whatsNewEntries = <WhatsNewEntry>[
         'App says ₹100 in cash but your wallet has ₹75? Enter what you '
         'really have and the difference is saved as one "Correction" — no '
         'made-up payment, and your history stays as it was. Corrections never '
-        'count as money in or out, but they lower the XPENC Score\'s '
+        'count as money in or out, but they lower the MONMan Score\'s '
         'Tracking habit, so logging as you go still pays off.',
   ),
   WhatsNewEntry(

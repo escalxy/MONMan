@@ -107,7 +107,7 @@ class _DownloadDataScreenState extends ConsumerState<DownloadDataScreen> {
             onPressed: () => _export(
               tag: 'csv',
               write: () => ref.read(backupServiceProvider).writeCsv(),
-              subject: tr('XPENC transactions'),
+              subject: tr('MONMan transactions'),
             ),
           ),
           const SizedBox(height: 12),
@@ -123,7 +123,7 @@ class _DownloadDataScreenState extends ConsumerState<DownloadDataScreen> {
             onPressed: () => _export(
               tag: 'json',
               write: () => ref.read(backupServiceProvider).writeJson(),
-              subject: tr('XPENC data'),
+              subject: tr('MONMan data'),
             ),
           ),
           const SizedBox(height: 28),

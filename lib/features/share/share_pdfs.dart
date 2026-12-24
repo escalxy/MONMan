@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
+import '../../core/branding/app_info.dart';
 import '../../core/currency.dart';
 import '../../core/money.dart';
 import '../../core/platform/stored_images.dart';
@@ -44,7 +45,7 @@ Future<Uint8List> buildTransactionPdf(TransactionShare s) async {
   final color = _pdfColor(s.color.toARGB32());
   final doc = pw.Document(
     title: '${s.typeLabel} · ${PdfKit.date(t.date)}',
-    author: 'XPENC',
+    author: AppInfo.name,
   );
 
   final amount = kit.money(s.signedAmount, s.currency, signed: !s.isTransfer);
@@ -218,7 +219,10 @@ Future<Uint8List> buildPersonStatementPdf(
   final ledger = s.ledger(period);
   final currency = MoneyFormat.currency;
   final owner = s.owner;
-  final doc = pw.Document(title: '${p.name} · statement', author: 'XPENC');
+  final doc = pw.Document(
+    title: '${p.name} · statement',
+    author: AppInfo.name,
+  );
   String m(Money v) => kit.money(v, currency);
 
   PdfCell balanceCell(Money b) => PdfCell(
@@ -361,7 +365,7 @@ Future<Uint8List> buildGroupStatementPdf(
   final owner = s.owner;
   final doc = pw.Document(
     title: '${g.name} · group statement',
-    author: 'XPENC',
+    author: AppInfo.name,
   );
   String m(Money v) => kit.money(v, currency);
 
@@ -494,7 +498,10 @@ Future<Uint8List> buildGroupStatementPdf(
 Future<Uint8List> buildModeSummaryPdf(ModeShare s) async {
   final kit = await PdfKit.load();
   final currency = MoneyFormat.currency;
-  final doc = pw.Document(title: '${s.name} · summary', author: 'XPENC');
+  final doc = pw.Document(
+    title: '${s.name} · summary',
+    author: AppInfo.name,
+  );
   String m(Money v, {bool signed = false}) =>
       kit.money(v, currency, signed: signed);
   String pct(Money part, Money whole) => whole.isZero
@@ -650,7 +657,7 @@ Future<Uint8List> buildPersonEntryPdf(PersonEntryShare s) async {
   final color = s.gave ? PdfKit.expense : PdfKit.income;
   final doc = pw.Document(
     title: '${s.typeLabel} · ${PdfKit.date(e.date)}',
-    author: 'XPENC',
+    author: AppInfo.name,
   );
   final when = DateFormat('EEEE, d MMMM yyyy').format(e.date);
   final after = s.balanceAfter;

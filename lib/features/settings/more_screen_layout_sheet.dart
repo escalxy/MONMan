@@ -18,7 +18,7 @@ class MoreScreenLayoutSheet extends ConsumerWidget {
 
   static String _description(MoreScreenViewMode mode) => switch (mode) {
     MoreScreenViewMode.list => tr('One row per item, with its subtitle — '
-        "XPENC's original look."),
+        "MONMan's original look."),
     MoreScreenViewMode.cards => tr('Two cards per row, more compact and '
         'visual.'),
   };

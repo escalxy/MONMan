@@ -37,7 +37,7 @@ class ConnectorScreen extends ConsumerWidget {
         children: [
           if (!view.available)
             Tr(
-              'On a phone, the Connector app keeps XPENC in sync — XPENC '
+              'On a phone, the Connector app keeps MONMan in sync — MONMan '
               'itself never goes online.',
               style: muted,
             )
@@ -62,7 +62,7 @@ class ConnectorScreen extends ConsumerWidget {
                     ),
                     const SizedBox(height: 10),
                     Text(
-                      tr('Keeps this browser in step with XPENC on your phones '
+                      tr('Keeps this browser in step with MONMan on your phones '
                       '(with the Connector app there) through a private '
                       'GitHub repository of yours, {0}. Each '
                       'device takes in the newest backup before it sends its '
@@ -289,11 +289,11 @@ class _Disconnected extends StatelessWidget {
       children: [
         point(
           Icons.wifi_off_rounded,
-          tr('Off now: XPENC web talks to nothing but xpenc.in.'),
+          tr('Off now: MONMan web talks to nothing but xpenc.in.'),
         ),
         point(
           Icons.cloud_upload_outlined,
-          tr('Once connected, your backup — the same JSON file XPENC makes — '
+          tr('Once connected, your backup — the same JSON file MONMan makes — '
           'goes to {0} on GitHub, private to you. If your phones encrypt '
           'their backups, this browser locks its uploads the same way; '
           'otherwise they aren\'t encrypted there.', [connectorRepo]),

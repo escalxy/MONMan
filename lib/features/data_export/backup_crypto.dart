@@ -249,7 +249,7 @@ class EncryptedBackup {
     final version = decoded['version'];
     if (version is! int || version > BackupCrypto.version) {
       throw const FormatException(
-        'That backup was encrypted by a newer XPENC. Update XPENC to '
+        'That backup was encrypted by a newer MONMan. Update MONMan to '
         'restore it.',
       );
     }

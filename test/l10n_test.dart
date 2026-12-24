@@ -87,7 +87,7 @@ void main() {
         throwsA(isA<FormatException>().having(
           (e) => e.message,
           'message',
-          contains('newer XPENC'),
+          contains('newer MONMan'),
         )),
       );
       expect(

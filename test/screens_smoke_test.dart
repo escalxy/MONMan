@@ -489,7 +489,7 @@ void main() {
     await tester.runAsync(seed);
     await pump(tester, const StatsScreen());
     expect(tester.takeException(), isNull);
-    expect(find.text('XPENC SCORE'), findsOneWidget);
+    expect(find.text('MONMAN SCORE'), findsOneWidget);
     // One seeded income + two expenses is under the 5-entry minimum.
     expect(find.text('Not enough data yet'), findsOneWidget);
     await tester.scrollUntilVisible(

@@ -249,7 +249,7 @@ void main() {
         isA<ArgumentError>().having(
           (e) => '${e.message}',
           'message',
-          contains('newer XPENC'),
+          contains('newer MONMan'),
         ),
       ),
     );

@@ -9285,7 +9285,7 @@ class AppDatabase extends _$AppDatabase {
       );
     }
     if (data['accounts'] is! List || data['transactions'] is! List) {
-      throw ArgumentError(tr('This file is not an XPENC backup.'));
+      throw ArgumentError(tr('This file is not a MONMan backup.'));
     }
 
     List<Map<String, Object?>> rows(String key) =>

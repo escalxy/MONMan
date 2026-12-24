@@ -401,7 +401,7 @@ class _BackupPasswordSheetState extends State<BackupPasswordSheet> {
                         ? tr(
                             'New backups are locked with your 10-word '
                             'recovery phrase. Backups made before keep what '
-                            'they were locked with — XPENC on this phone '
+                            'they were locked with — MONMan on this phone '
                             'still opens them.',
                           )
                         : tr(
@@ -415,7 +415,7 @@ class _BackupPasswordSheetState extends State<BackupPasswordSheet> {
                   : widget.changing
                   ? tr(
                       'New backups use the new password. Backups made before '
-                      'keep the old one — XPENC on this phone still opens '
+                      'keep the old one — MONMan on this phone still opens '
                       'them, anywhere else they need the old password.',
                     )
                   : tr(

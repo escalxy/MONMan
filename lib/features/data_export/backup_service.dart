@@ -232,7 +232,7 @@ class BackupService {
         name: fileName,
         bytes: bytes,
         mimeType: 'application/json',
-      ).deliver(subject: tr('XPENC backup'));
+      ).deliver(subject: tr('MONMan backup'));
       // The record is all "Last backup" needs; there's no file to point at.
       await _db.upsertBackupRecord(
         fileName: fileName,
@@ -555,7 +555,7 @@ class BackupService {
       key = opener;
     }
     if (decoded is! Map<String, dynamic>) {
-      throw ArgumentError(tr('That file is not an XPENC backup.'));
+      throw ArgumentError(tr('That file is not a MONMan backup.'));
     }
     return (dump: decoded, key: key);
   }
@@ -584,7 +584,7 @@ class BackupService {
           bytes: await tempFile.readAsBytes(),
           mimeType: 'application/json',
         ),
-        subject: tr('XPENC backup'),
+        subject: tr('MONMan backup'),
       );
     } finally {
       await tempFile.delete().catchError((_) => tempFile);
@@ -883,5 +883,5 @@ class BackupService {
   /// Hands the file to the system share sheet so it can leave the app only
   /// when the user explicitly chooses to send it — on the web, downloads it.
   Future<void> share(OutgoingFile file, {String? subject}) =>
-      file.deliver(subject: subject ?? tr('XPENC export'));
+      file.deliver(subject: subject ?? tr('MONMan export'));
 }

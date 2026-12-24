@@ -62,7 +62,7 @@ class _PermissionsSettingsScreenState
           title: tr('Allow in system settings'),
           body:
               tr('Android won\'t ask again for {0}. '
-              'Open XPENC\'s settings page to allow it there.', [p.title.toLowerCase()]),
+              'Open MONMan\'s settings page to allow it there.', [p.title.toLowerCase()]),
         );
         if (go) await AppPermissions.openSettings(p);
       }
@@ -71,7 +71,7 @@ class _PermissionsSettingsScreenState
         title: tr('Turn off in system settings'),
         body:
             tr('Android only lets you remove a permission from system '
-            'settings. Turning one off there restarts XPENC — your data '
+            'settings. Turning one off there restarts MONMan — your data '
             'is not affected.'),
       );
       if (go) await AppPermissions.openSettings(p);
@@ -177,7 +177,7 @@ class _PermissionsSettingsScreenState
                 _InfoTile(
                   icon: Icons.wifi_off_rounded,
                   title: tr('Internet'),
-                  subtitle: tr('XPENC cannot connect to the internet — your '
+                  subtitle: tr('MONMan cannot connect to the internet — your '
                       'data never leaves this device'),
                 ),
                 if (!smsAsked) ...[
@@ -186,7 +186,7 @@ class _PermissionsSettingsScreenState
                     icon: Icons.sms_outlined,
                     title: 'SMS',
                     subtitle: tr('Bank messages come in only when you share '
-                        'one to XPENC'),
+                        'one to MONMan'),
                   ),
                 ],
                 Divider(height: 1),

@@ -124,7 +124,7 @@ class SettingsScreen extends ConsumerWidget {
               _ModuleTile(
                 icon: Icons.verified_user_outlined,
                 title: tr('Permissions'),
-                subtitle: tr('What XPENC can access — turn each on or off'),
+                subtitle: tr('What MONMan can access — turn each on or off'),
                 onTap: () => context.push('/more/settings/permissions'),
               ),
           ]),

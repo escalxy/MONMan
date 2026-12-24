@@ -40,7 +40,7 @@ FriendsLookup readAndroidReply(Map<String, Object?> reply) {
   if (reply['installed'] != true) return const FriendsHidden();
   if (reply['refused'] == true) {
     return const FriendsNotReady(
-      "Connector didn't recognise this copy of XPENC. Install both apps "
+      "Connector didn't recognise this copy of MONMan. Install both apps "
       'from the same place (GitHub, Play or F-Droid) and try again.',
     );
   }
@@ -52,7 +52,7 @@ FriendsLookup readAndroidReply(Map<String, Object?> reply) {
   final raw = reply['json'];
   if (raw is! String) {
     return const FriendsNotReady(
-      'Open the Connector app once so it can share your friends with XPENC.',
+      'Open the Connector app once so it can share your friends with MONMan.',
     );
   }
   final shared = jsonDecode(raw) as Map<String, dynamic>;

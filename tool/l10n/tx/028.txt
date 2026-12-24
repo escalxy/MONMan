@@ -10,10 +10,10 @@
 3088	{0} में
 3089	लोन {0}
 3090	बैकअप फ़ोल्डर
-3091	Download के अंदर कोई फ़ोल्डर चुनें — या वहाँ नया बनाएँ। Android, XPENC को बिना किसी स्टोरेज अनुमति के Download में बैकअप रखने देता है।
+3091	Download के अंदर कोई फ़ोल्डर चुनें — या वहाँ नया बनाएँ। Android, MONMan को बिना किसी स्टोरेज अनुमति के Download में बैकअप रखने देता है।
 3092	Download में फ़ोल्डर चुनें
 3093	डिफ़ॉल्ट इस्तेमाल करें
-3094	Download के अंदर का कोई फ़ोल्डर चुनें, ख़ुद Download नहीं — Android वहीं XPENC को बैकअप रखने देता है।
+3094	Download के अंदर का कोई फ़ोल्डर चुनें, ख़ुद Download नहीं — Android वहीं MONMan को बैकअप रखने देता है।
 3095	नए बैकअप {0} में जाएँगे। जो पहले से हैं, वे जहाँ हैं वहीं रहेंगे।
 3096	कुल पैसा हमेशा हर खाता गिनता है। जो ख़र्च के लिए नहीं हैं — कोई लक्ष्य, किराए की पॉकेट — उन्हें बंद करें, और डैशबोर्ड बचा हुआ पैसा उपलब्ध बैलेंस के रूप में दिखाएगा।
 @de
@@ -28,10 +28,10 @@
 3088	im {0}
 3089	Kredite {0}
 3090	Backup-Ordner
-3091	Wähle einen Ordner in Download — oder lege dort einen neuen an. Android lässt XPENC Backups in Download ohne Speicherberechtigung ablegen.
+3091	Wähle einen Ordner in Download — oder lege dort einen neuen an. Android lässt MONMan Backups in Download ohne Speicherberechtigung ablegen.
 3092	Ordner in Download wählen
 3093	Standard verwenden
-3094	Wähle einen Ordner in Download, nicht Download selbst — nur dort darf XPENC Backups ablegen.
+3094	Wähle einen Ordner in Download, nicht Download selbst — nur dort darf MONMan Backups ablegen.
 3095	Neue Backups landen in {0}. Die vorhandenen bleiben, wo sie sind.
 3096	Gesamtgeld zählt immer jedes Konto. Schalte die aus, die nicht zum Ausgeben gedacht sind — ein Ziel, eine Miet-Tasche — und die Übersicht zeigt den Rest als verfügbaren Saldo.
 @ja
@@ -49,7 +49,7 @@
 3091	Download 内のフォルダを選ぶか、そこに新しく作ってください。Android ではストレージ権限なしで Download にバックアップを保存できます。
 3092	Download 内のフォルダを選ぶ
 3093	既定に戻す
-3094	Download そのものではなく、その中のフォルダを選んでください — XPENC がバックアップを保存できるのはそこだけです。
+3094	Download そのものではなく、その中のフォルダを選んでください — MONMan がバックアップを保存できるのはそこだけです。
 3095	新しいバックアップは {0} に保存されます。今あるバックアップはそのままです。
 3096	総資金は常にすべての口座を数えます。使う予定のない口座（目標、家賃用のポケットなど）をオフにすると、ダッシュボードに残りが利用可能残高として表示されます。
 @ru
@@ -64,10 +64,10 @@
 3088	в {0}
 3089	Кредиты {0}
 3090	Папка для копий
-3091	Выберите папку внутри Download — или создайте там новую. Android позволяет XPENC хранить копии в Download без доступа к памяти.
+3091	Выберите папку внутри Download — или создайте там новую. Android позволяет MONMan хранить копии в Download без доступа к памяти.
 3092	Выбрать папку в Download
 3093	По умолчанию
-3094	Выберите папку внутри Download, а не саму Download — только там XPENC может хранить копии.
+3094	Выберите папку внутри Download, а не саму Download — только там MONMan может хранить копии.
 3095	Новые копии будут сохраняться в {0}. Уже сделанные остаются на месте.
 3096	«Всего денег» всегда учитывает каждый счёт. Отключите те, что не для трат — цель, «карман» на аренду, — и на обзоре останется «Доступный остаток».
 @bn
@@ -82,9 +82,9 @@
 3088	{0}-এ
 3089	ঋণ {0}
 3090	ব্যাকআপ ফোল্ডার
-3091	Download-এর ভেতরে একটি ফোল্ডার বাছুন — বা সেখানে নতুন একটি বানান। Android কোনো স্টোরেজ অনুমতি ছাড়াই XPENC-কে Download-এ ব্যাকআপ রাখতে দেয়।
+3091	Download-এর ভেতরে একটি ফোল্ডার বাছুন — বা সেখানে নতুন একটি বানান। Android কোনো স্টোরেজ অনুমতি ছাড়াই MONMan-কে Download-এ ব্যাকআপ রাখতে দেয়।
 3092	Download-এ একটি ফোল্ডার বাছুন
 3093	ডিফল্ট ব্যবহার করুন
-3094	Download-এর ভেতরের একটি ফোল্ডার বাছুন, Download নিজে নয় — Android সেখানেই XPENC-কে ব্যাকআপ রাখতে দেয়।
+3094	Download-এর ভেতরের একটি ফোল্ডার বাছুন, Download নিজে নয় — Android সেখানেই MONMan-কে ব্যাকআপ রাখতে দেয়।
 3095	নতুন ব্যাকআপ {0}-এ যাবে। আগেরগুলো যেখানে আছে সেখানেই থাকবে।
 3096	মোট টাকা সবসময় প্রতিটি অ্যাকাউন্ট গোনে। যেগুলো খরচের জন্য নয় — একটি লক্ষ্য, ভাড়ার পকেট — সেগুলো বন্ধ করুন, আর ড্যাশবোর্ড বাকিটা ব্যবহারযোগ্য ব্যালান্স হিসেবে দেখাবে।

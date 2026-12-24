@@ -437,7 +437,7 @@ class _XpencAppState extends ConsumerState<XpencApp>
     // language. Under the lock screen it waits there until the user unlocks.
     final rootContext = appRootContext;
     if (rootContext == null || !rootContext.mounted) {
-      showAppSnackBar(tr('XPENC is now in {0}.', [pack.nativeName]));
+      showAppSnackBar(tr('MONMan is now in {0}.', [pack.nativeName]));
       return;
     }
     final coverage = pack.coverage;
@@ -446,13 +446,13 @@ class _XpencAppState extends ConsumerState<XpencApp>
       builder: (dialogContext) => AlertDialog(
         key: const Key('language-pack-installed'),
         icon: const Icon(Icons.check_circle_rounded, size: 40),
-        title: Text(tr('XPENC is now in {0}.', [pack.nativeName])),
+        title: Text(tr('MONMan is now in {0}.', [pack.nativeName])),
         content: Text(
           [
             tr('{0} translated strings.', [pack.strings.length]),
             if (coverage != null && coverage < 95)
               tr(
-                'This pack translates about {0}% of XPENC so far — the rest '
+                'This pack translates about {0}% of MONMan so far — the rest '
                 'stays in English.',
                 [coverage],
               ),

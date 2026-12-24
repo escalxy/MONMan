@@ -1220,7 +1220,7 @@ class _EntrySheetState extends ConsumerState<_EntrySheet> {
         subtitle: Text(
           _share
               ? tr(
-                  'They accept it in their XPENC, and it counts the same on '
+                  'They accept it in their MONMan, and it counts the same on '
                   'both sides. Sent through Connector.',
                 )
               : tr('Only on this phone.'),

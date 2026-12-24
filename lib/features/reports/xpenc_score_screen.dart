@@ -170,7 +170,7 @@ class XpencScoreCard extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Tr(
-                      'XPENC SCORE',
+                      'MONMAN SCORE',
                       style: theme.textTheme.labelSmall?.copyWith(
                         color: cs.onSurfaceVariant,
                         letterSpacing: 0.8,
@@ -247,7 +247,7 @@ class XpencScoreScreen extends ConsumerWidget {
     final grade = result.grade;
 
     return Scaffold(
-      appBar: AppTopBar(title: const Tr('XPENC Score')),
+      appBar: AppTopBar(title: const Tr('MONMan Score')),
       body: ledger.isLoading
           ? const StatsSectionLoader(height: 240)
           : ListView(

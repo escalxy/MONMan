@@ -118,7 +118,7 @@ const guideSections = <GuideSection>[
       howToUse:
           'Open the account and tap the pencil next to its balance. '
           'Corrections never count as money in or out, but each one in '
-          'the last 30 days lowers the XPENC Score\'s Tracking habit — '
+          'the last 30 days lowers the MONMan Score\'s Tracking habit — '
           'logging as you go keeps balances right on their own. Delete a '
           'correction to undo it.',
       location: 'More → Accounts → an account → ✎',
@@ -201,7 +201,7 @@ const guideSections = <GuideSection>[
           'out of the way. They stay full, live rows — same history — and '
           'come back to their list on their own once money is owed again.',
       howToUse:
-          'When a balance hits zero XPENC asks: Move to Settled, Archive, '
+          'When a balance hits zero MONMan asks: Move to Settled, Archive, '
           'or Keep here. You can also hold a zero-balance row → Move to '
           'Settled, and hold a settled row → Move out of Settled.',
       location: 'Persons → ✓ in the top bar',
@@ -269,7 +269,7 @@ const guideSections = <GuideSection>[
           'Savings goals track progress toward a target amount, '
           'optionally auto-funded from an account. Loans track what you '
           'owe — and, once you tell it the interest rate, tenure and '
-          'start date, XPENC computes the EMI itself, splits every '
+          'start date, MONMan computes the EMI itself, splits every '
           'payment into interest vs. principal automatically (a plain '
           'payment or a recurring EMI, either way), and shows how much '
           'paying extra actually saves you in interest. A goal can also '
@@ -421,11 +421,11 @@ const guideSections = <GuideSection>[
           'Reads bank SMS from the senders you choose, on this phone, and '
           'turns each payment into a card in Review Inbox. Nothing is added '
           'until you approve it — unless you turn on auto-add for payees '
-          'you have already taught XPENC.',
+          'you have already taught MONMan.',
       howToUse:
           'Settings → Advanced Features → Auto money tracking: turn it on '
           'and allow SMS. Pick your bank from the senders list (or add its '
-          'sender ID). New messages are read each time you open XPENC.',
+          'sender ID). New messages are read each time you open MONMan.',
       location: 'Settings → Advanced Features',
     ),
     GuideEntry(

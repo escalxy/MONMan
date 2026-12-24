@@ -81,7 +81,8 @@ class MessageParser {
   /// `Pembayaran Anda telah diterima oleh PLN`. When any of these appear,
   /// [_idReceipt] gets no priority and the first-verb rule decides as before.
   static final _idPayerSide = RegExp(
-    r'\b(?:diterima\s+oleh|kami\s+terima|pembayaran\s+(?:anda|ke|tagihan)|'
+    r'\b(?:diterima\s+oleh|kami\s+terima|'
+    r'pembayaran\s+(?:anda|ke(?:pada)?|tagihan)|'
     r'(?:berhasil|telah)\s+dibayar)\b',
     caseSensitive: false,
   );

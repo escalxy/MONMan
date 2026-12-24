@@ -360,6 +360,14 @@ void main() {
                   sender: 'BCA')
               .direction,
           TxDirection.debit);
+      final kepada =
+          ok('Pembayaran kepada PLN Rp150.000 telah diterima', sender: 'BCA');
+      expect(kepada.amount, Money.fromRupees(150000));
+      expect(kepada.direction, TxDirection.debit);
+      final merchant =
+          ok('Pembayaran ke Merchant X Rp50.000 berhasil', sender: 'BCA');
+      expect(merchant.amount, Money.fromRupees(50000));
+      expect(merchant.direction, TxDirection.debit);
     });
 
     test('telah diterima does not override other money-out verbs', () {

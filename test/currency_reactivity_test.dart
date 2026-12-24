@@ -52,13 +52,15 @@ void main() {
       (tester) async {
     await tester.pumpWidget(const _Harness());
 
-    expect(find.textContaining('₹'), findsOneWidget);
+    // The default is the Rupiah, which shows no cents.
+    expect(find.textContaining('Rp'), findsOneWidget);
     expect(find.textContaining(r'$'), findsNothing);
+    expect(find.textContaining('.50'), findsNothing);
 
     await tester.tap(find.text('switch'));
     await tester.pump();
 
-    expect(find.textContaining(r'$'), findsOneWidget);
-    expect(find.textContaining('₹'), findsNothing);
+    expect(find.text(r'$1,250.50'), findsOneWidget);
+    expect(find.textContaining('Rp'), findsNothing);
   });
 }

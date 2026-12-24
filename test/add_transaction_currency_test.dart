@@ -180,9 +180,9 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
 
-      // The editor's currency chip starts on the parent currency.
-      await tester.ensureVisible(find.text('INR').last);
-      await tester.tap(find.text('INR').last);
+      // The editor's currency chip starts on the default currency (Rp/IDR).
+      await tester.ensureVisible(find.text('IDR').last);
+      await tester.tap(find.text('IDR').last);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
       await tester.enterText(find.byType(TextField).last, 'MYR');
@@ -212,7 +212,7 @@ void main() {
     String heroAmount(WidgetTester tester) =>
         tester.widget<Text>(find.byKey(const Key('amountDisplay'))).data!;
 
-    testWidgets('typing 100 MYR at 0.30 fills in ₹30', (tester) async {
+    testWidgets('typing 100 MYR at 0.30 fills in Rp30', (tester) async {
       await tester.runAsync(
         () => db.addCurrencyRate(
           currencyCode: 'MYR',
@@ -223,7 +223,7 @@ void main() {
       await openForeignMyr(tester);
 
       await typeKeys(tester, '100');
-      expect(heroAmount(tester), contains('30'));
+      expect(heroAmount(tester), 'Rp30');
       expect(find.textContaining('At your saved rate'), findsOneWidget);
 
       // Clearing the foreign amount clears what the rate wrote.

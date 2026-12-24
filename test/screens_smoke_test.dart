@@ -170,7 +170,8 @@ void main() {
     for (var i = 0; i < 6; i++) {
       await tester.pump(const Duration(milliseconds: 60));
     }
-    expect(find.text('Are you new to XPENC?'), findsOneWidget);
+    expect(AppInfo.name, 'MONMan');
+    expect(find.text('Are you new to ${AppInfo.name}?'), findsOneWidget);
 
     await tester.tap(find.text("I'm new here"));
     for (var i = 0; i < 6; i++) {
@@ -210,9 +211,10 @@ void main() {
     for (var i = 0; i < 6; i++) {
       await tester.pump(const Duration(milliseconds: 60));
     }
-    expect(find.text('Are you new to XPENC?'), findsOneWidget);
+    expect(find.text('Are you new to ${AppInfo.name}?'), findsOneWidget);
+    expect(find.text('I already know ${AppInfo.name}'), findsOneWidget);
 
-    await tester.tap(find.text('I already know XPENC'));
+    await tester.tap(find.text('I already know ${AppInfo.name}'));
     for (var i = 0; i < 6; i++) {
       await tester.pump(const Duration(milliseconds: 60));
     }
@@ -1361,7 +1363,9 @@ void main() {
   ) async {
     await pump(tester, const AboutScreen());
     expect(tester.takeException(), isNull);
-    expect(find.text('XPENC'), findsOneWidget);
+    // The MONMan wordmark, with the original developer still credited.
+    expect(find.text('MONMan'), findsOneWidget);
+    expect(find.text(AppInfo.developer), findsOneWidget);
     expect(find.text('Version ${AppInfo.versionLabel}'), findsOneWidget);
     expect(find.text('@${AppInfo.githubHandle}'), findsOneWidget);
     expect(find.text('/in/${AppInfo.linkedinHandle}'), findsOneWidget);
@@ -1369,7 +1373,13 @@ void main() {
     expect(find.text(AppInfo.personalEmail), findsOneWidget);
     // Store + share buttons under the version pill (Play production launch).
     expect(find.text('Google Play'), findsOneWidget);
-    expect(find.text('Share XPENC'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byWidgetPredicate((w) => w is OutlinedButton),
+        matching: find.text('Share ${AppInfo.name}'),
+      ),
+      findsOneWidget,
+    );
     // Project links — the source-code link once pointed at a repo that
     // doesn't exist publicly; these keep the shipped links real. They sit
     // below the fold at phone size, so bring them into the viewport first.

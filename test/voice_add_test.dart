@@ -82,14 +82,20 @@ void main() {
       expect((s.upiEnabled, s.revolutEnabled), (false, true));
     });
 
-    test('before a country is stored, ₹ stands for India', () async {
+    test(
+        'before a country is stored, Rp turns on the Indonesia tools; '
+        '₹ still means India', () async {
       final c = ProviderContainer(overrides: [dbProvider.overrideWithValue(db)]);
       addTearDown(c.dispose);
-      await db.setCurrencyCode('INR');
+      await db.setCurrencyCode('IDR');
       await c.read(settingsProvider.future);
       await Future<void>.delayed(Duration.zero);
-      expect(c.read(homeCountryProvider), 'IN');
       expect(c.read(indiaToolsProvider), isTrue);
+
+      await db.setCurrencyCode('INR');
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      expect(c.read(homeCountryProvider), 'IN');
+      expect(c.read(indiaToolsProvider), isFalse);
 
       await db.setCurrencyCode('USD');
       await Future<void>.delayed(const Duration(milliseconds: 20));

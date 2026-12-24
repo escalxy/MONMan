@@ -28,7 +28,7 @@ class _HarnessState extends State<_Harness> {
         child: Scaffold(
           body: Column(
             children: [
-              const MoneyText(Money(125050)),
+              const MoneyText(Money(125000000)),
               ElevatedButton(
                 onPressed: () => setState(() => _hidden = true),
                 child: const Text('hide'),
@@ -51,13 +51,13 @@ void main() {
       (tester) async {
     await tester.pumpWidget(const _Harness());
 
-    expect(find.textContaining('₹1,250.50'), findsOneWidget);
+    expect(find.textContaining('Rp1,250,000'), findsOneWidget);
     expect(find.textContaining('•'), findsNothing);
 
     await tester.tap(find.text('hide'));
     await tester.pump();
 
-    expect(find.textContaining('₹1,250.50'), findsNothing);
+    expect(find.textContaining('Rp1,250,000'), findsNothing);
     expect(find.textContaining('•'), findsOneWidget);
   });
 
@@ -84,9 +84,9 @@ void main() {
   testWidgets('MoneyText defaults to visible with no scope present',
       (tester) async {
     await tester.pumpWidget(
-      const MaterialApp(home: Scaffold(body: MoneyText(Money(125050)))),
+      const MaterialApp(home: Scaffold(body: MoneyText(Money(125000000)))),
     );
-    expect(find.textContaining('₹1,250.50'), findsOneWidget);
+    expect(find.textContaining('Rp1,250,000'), findsOneWidget);
   });
 
   group('Settings.hideAmounts persistence', () {

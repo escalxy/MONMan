@@ -156,7 +156,7 @@ void main() {
     );
     expect(
       share.message(),
-      "Hi Ram, here's where we stand: you owe me ₹500.00.",
+      "Hi Ram, here's where we stand: you owe me Rp500.",
     );
     final qr = PaymentQr(
       method: 'UPI',
@@ -364,7 +364,7 @@ void main() {
       expect(target.kind, ShareTargetKind.whatsapp);
       expect(file.mimeType, 'application/pdf');
       expect(file.name, endsWith('.pdf'));
-      expect(text, contains('you owe me ₹500.00'));
+      expect(text, contains('you owe me Rp500.'));
       expect(text, contains('Scan the QR to pay by UPI.'));
 
       final format = await tester.runAsync(

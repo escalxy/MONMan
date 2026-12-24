@@ -21,7 +21,11 @@ void main() {
   // Release channels that may carry READ_SMS. The beta pre-release does, as
   // a separate opt-in APK (xpenc-beta-sms-arm64-v8a.apk) next to normal
   // ones that don't — see the test below and the workflow's aapt2 gate.
-  const shipsSms = <String>{'beta-release.yml'};
+  // build-apk.yml is MONMan's CI artifact APK (uploaded as a workflow
+  // artifact, not a Play or F-Droid release). It carries READ_SMS on
+  // purpose, so automatic tracking can read Indonesian bank and e-wallet
+  // SMS/notifications.
+  const shipsSms = <String>{'beta-release.yml', 'build-apk.yml'};
 
   String read(String path) => File(path).readAsStringSync();
 
@@ -89,6 +93,13 @@ void main() {
             'decided, add "$channel" to shipsSms in this test.',
       );
     }
+  });
+
+  test('the MONMan build-apk artifact builds with XPENC_SMS=on on purpose', () {
+    final apk = read('.github/workflows/build-apk.yml');
+    expect(apk, contains('--dart-define=XPENC_SMS=on'));
+    // Still a downloadable workflow artifact, not a store release.
+    expect(apk, contains('upload-artifact'));
   });
 
   test('the beta keeps its normal APKs SMS-free', () {

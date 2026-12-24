@@ -33,7 +33,7 @@ void main() {
   Future<TransactionShare> richExpense({String? note}) async {
     final id = await db.addTransaction(
       type: TxType.expense,
-      amount: Money.fromRupees(1250.5),
+      amount: Money.fromRupees(1250000),
       accountId: await cash(),
       date: DateTime(2026, 10, 8, 19, 42),
       payee: 'Swiggy',
@@ -62,14 +62,18 @@ void main() {
     test('keeps a currency symbol the font has, spells out one it '
         "doesn't", () async {
       final kit = await PdfKit.load();
-      expect(kit.money(Money.fromRupees(1250), kDefaultCurrency), '₹1,250.00');
+      expect(kit.money(Money.fromRupees(1250), kDefaultCurrency), 'Rp1,250');
+      expect(
+        kit.money(Money.fromRupees(1250000000), kDefaultCurrency),
+        'Rp1,250,000,000',
+      );
       expect(
         kit.money(Money.fromRupees(-40), currencyForCode('EUR'), signed: true),
         '−€40.00',
       );
       expect(
         kit.money(Money.fromRupees(5), kDefaultCurrency, signed: true),
-        '+₹5.00',
+        '+Rp5',
       );
       // ৳ isn't in the bundled Inter subset.
       expect(
@@ -141,8 +145,8 @@ void main() {
           () => richExpense(note: 'A very long note that goes on and on ' * 6),
         ))!;
         await pumpCard(tester, TransactionShareCard(data: share, tone: tone));
-        expect(find.text('+₹1,250.50'), findsNothing);
-        expect(find.text('−₹1,250.50'), findsOneWidget);
+        expect(find.text('+Rp1,250,000'), findsNothing);
+        expect(find.text('−Rp1,250,000'), findsOneWidget);
         expect(find.text('Swiggy'), findsWidgets);
         expect(find.text('Food › Dining out'), findsOneWidget);
       });
@@ -215,7 +219,7 @@ void main() {
           tester,
           GroupShareCard(data: share, period: SharePeriod.allTime, tone: tone),
         );
-        expect(find.text('₹5,400.00'), findsOneWidget);
+        expect(find.text('Rp5,400'), findsOneWidget);
         expect(find.text('+ 2 more expenses'), findsOneWidget);
       });
     }
@@ -258,7 +262,7 @@ void main() {
 
     // Image is the default — nothing has been sent yet.
     expect(find.text('Share image'), findsOneWidget);
-    expect(find.text('+₹52,000.00'), findsOneWidget);
+    expect(find.text('+Rp52,000'), findsOneWidget);
     expect(find.text('October salary'), findsOneWidget);
     await tester.tap(find.byTooltip('Light card'));
     await tester.pumpAndSettle();

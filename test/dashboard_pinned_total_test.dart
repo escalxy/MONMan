@@ -2,6 +2,7 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:xpenc/core/currency.dart';
 import 'package:xpenc/core/money.dart';
 import 'package:xpenc/core/routing/app_router.dart';
 import 'package:xpenc/core/theme/app_theme.dart';
@@ -16,24 +17,48 @@ import 'package:xpenc/features/dashboard/pinned_total.dart';
 /// in place of the "Dashboard" title — paise smaller — and gives the title
 /// back when it scrolls into view again.
 void main() {
-  testWidgets('MoneyText draws the paise smaller with fractionScale', (
+  testWidgets(
+    'MoneyText draws the cents smaller with fractionScale (decimal currency)',
+    (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: MoneyText(
+            Money.fromRupees(1234.5),
+            currency: currencyForCode('USD'),
+            style: const TextStyle(fontSize: 20),
+            fractionScale: 0.5,
+          ),
+        ),
+      );
+      final rich = tester.widget<RichText>(find.byType(RichText).last);
+      final span = (rich.text as TextSpan).children!.single as TextSpan;
+      final fraction = span.children!.single as TextSpan;
+      expect(fraction.text, startsWith('.'));
+      expect(fraction.style!.fontSize, 10);
+      expect('${span.text}${fraction.text}', contains('1,234.50'));
+    },
+  );
+
+  testWidgets('Rupiah has no fraction, so fractionScale draws it whole', (
     tester,
   ) async {
     await tester.pumpWidget(
       MaterialApp(
         home: MoneyText(
-          Money.fromRupees(1234.5),
+          Money.fromRupees(1234),
           style: const TextStyle(fontSize: 20),
           fractionScale: 0.5,
         ),
       ),
     );
-    final rich = tester.widget<RichText>(find.byType(RichText).last);
-    final span = (rich.text as TextSpan).children!.single as TextSpan;
-    final fraction = span.children!.single as TextSpan;
-    expect(fraction.text, startsWith('.'));
-    expect(fraction.style!.fontSize, 10);
-    expect('${span.text}${fraction.text}', contains('1,234.50'));
+    final text = tester.widget<Text>(
+      find.descendant(
+        of: find.byType(MoneyText),
+        matching: find.byType(Text),
+      ),
+    );
+    expect(text.data, 'Rp1,234');
+    expect(text.textSpan, isNull);
   });
 
   testWidgets('the Dashboard title becomes Total money once the card has '

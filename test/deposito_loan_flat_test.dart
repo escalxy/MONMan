@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:xpenc/core/calculators.dart';
+import 'package:xpenc/core/l10n/l10n.dart';
 import 'package:xpenc/core/loan_amortization.dart';
 import 'package:xpenc/core/money.dart';
 import 'package:xpenc/features/calculators/loan_calculator_screen.dart';
@@ -116,24 +117,38 @@ void main() {
     });
   });
 
-  testWidgets('toggle Bunga flat mengubah cicilan di layar pinjaman', (
-    tester,
-  ) async {
-    tester.view.physicalSize = const Size(1080, 3000);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
-    await tester.pumpWidget(
-      const ProviderScope(
-        child: MaterialApp(home: LoanCalculatorScreen()),
-      ),
-    );
-    await tester.pump();
-    expect(find.text('Bunga flat'), findsOneWidget);
-    final before = tester.widgetList<Text>(find.byType(Text)).map((t) => t.data);
-    await tester.tap(find.text('Bunga flat'));
-    await tester.pump();
-    final after = tester.widgetList<Text>(find.byType(Text)).map((t) => t.data);
-    expect(after.toList(), isNot(before.toList()));
-    expect(find.text('Prepay every month'), findsNothing);
+  group('layar pinjaman', () {
+    // No language pack is loaded: tr() hands the Indonesian keys back as
+    // they are, so 'Bunga flat' is found by its own text.
+    setUp(() => L10n.debugUse('en', const {}));
+
+    testWidgets('toggle Bunga flat mengubah cicilan di layar pinjaman', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(1080, 3000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        const ProviderScope(
+          child: MaterialApp(home: LoanCalculatorScreen()),
+        ),
+      );
+      await tester.pump();
+
+      // Default form: Rp1.000.000, 9% p.a., 5 tahun (60 bulan). Flat:
+      // bunga Rp7.500/bulan, pokok 1.666.666 paise/bulan, cicilan
+      // 2.416.666 paise (tampil Rp24,167), total 1.000.000 + 60 × 7.500.
+      expect(find.text('Bunga flat'), findsOneWidget);
+      expect(find.text('Prepay every month'), findsOneWidget);
+      expect(find.text('Rp24,167'), findsNothing);
+      expect(find.text('Total payable Rp1,450,000'), findsNothing);
+
+      await tester.tap(find.text('Bunga flat'));
+      await tester.pump();
+
+      expect(find.text('Rp24,167'), findsOneWidget);
+      expect(find.text('Total payable Rp1,450,000'), findsOneWidget);
+      expect(find.text('Prepay every month'), findsNothing);
+    });
   });
 }

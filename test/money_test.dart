@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:xpenc/core/currency.dart';
 import 'package:xpenc/core/money.dart';
 
 void main() {
@@ -63,8 +64,21 @@ void main() {
   });
 
   group('MoneyFormat', () {
-    test('formats with the rupee symbol', () {
-      expect(MoneyFormat.symbol(const Money(125050)), contains('1,250.50'));
+    test('formats the default Rupiah with Rp and no decimals', () {
+      expect(MoneyFormat.currency.code, 'IDR');
+      expect(MoneyFormat.symbol(Money.fromRupees(1250000)), 'Rp1,250,000');
+      expect(MoneyFormat.symbol(Money.fromRupees(50000)), 'Rp50,000');
+      expect(
+        MoneyFormat.symbol(Money.fromRupees(50000)),
+        isNot(contains('.00')),
+      );
+    });
+
+    test('a decimal currency still shows its cents', () {
+      expect(
+        MoneyFormat.symbolIn(const Money(125050), currencyForCode('USD')),
+        r'$1,250.50',
+      );
     });
 
     test('signed prefixes direction', () {

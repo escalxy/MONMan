@@ -73,20 +73,20 @@ void main() {
     receivedAt: now.subtract(Duration(hours: hoursAgo)),
   );
 
-  final hdfcDebit = sms(
-    'Sent Rs.232.00\nFrom HDFC Bank A/C *4821\nTo SHARMA GENERAL STORE\n'
+  final bcaDebit = sms(
+    'Sent Rs.232.00\nFrom BCA A/C *4821\nTo SHARMA GENERAL STORE\n'
     'On 12/10/26\nRef 629874512365\nNot You?',
-    'JD-HDFCBK-S',
+    'BCA',
   );
-  final hdfcOtp = sms(
-    '482913 is your OTP for login. Do not share it with anyone. -HDFC Bank',
-    'JD-HDFCBK-S',
+  final bcaOtp = sms(
+    '482913 is your OTP for login. Do not share it with anyone. -BCA',
+    'BCA',
     hoursAgo: 5,
   );
-  final federalDebit = sms(
+  final briDebit = sms(
     'Debited Rs 274.00 from a/c X9115 on 24Nov26 19:33 via UPI to SNAPMINT '
-    'FIN. Ref 632819821711.Bal Rs 669.95. -Federal Bank',
-    'AX-FEDBNK-S',
+    'FIN. Ref 632819821711.Bal Rs 669.95. -BRI',
+    'BRI-INFO',
     hoursAgo: 8,
   );
   final shop = sms(
@@ -132,7 +132,7 @@ void main() {
   testWidgets('shows only the tracked banks\' messages, payments first', (
     tester,
   ) async {
-    await pump(tester, _FakeInbox([hdfcDebit, hdfcOtp, federalDebit, shop]));
+    await pump(tester, _FakeInbox([bcaDebit, bcaOtp, briDebit, shop]));
 
     expect(find.text('SHARMA GENERAL STORE'), findsOneWidget);
     expect(find.text('SNAPMINT FIN'), findsOneWidget);
@@ -148,7 +148,7 @@ void main() {
     expect(find.textContaining('OTP for login'), findsOneWidget);
 
     // Narrow to one bank.
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Federal Bank'));
+    await tester.tap(find.widgetWithText(ChoiceChip, 'BRI'));
     await settle(tester);
     expect(find.text('SHARMA GENERAL STORE'), findsNothing);
     expect(find.text('SNAPMINT FIN'), findsOneWidget);
@@ -158,7 +158,7 @@ void main() {
   testWidgets('one message can be added to Review Inbox by hand', (
     tester,
   ) async {
-    await pump(tester, _FakeInbox([hdfcDebit]));
+    await pump(tester, _FakeInbox([bcaDebit]));
     expect(find.text('In inbox'), findsNothing);
 
     await tester.tap(find.byTooltip('Add to Review Inbox'));
@@ -176,7 +176,7 @@ void main() {
   ) async {
     final inbox = await pump(
       tester,
-      _FakeInbox([hdfcDebit, federalDebit], state: PermissionState.denied),
+      _FakeInbox([bcaDebit, briDebit], state: PermissionState.denied),
     );
     await tester.tap(find.text('Track bank SMS'));
     // Permission, the scan, then the list reloading: a longer chain.
@@ -197,16 +197,16 @@ void main() {
     final newBank = sms(
       'Rs.500.00 debited from A/c XX7788 to AMAZON PAY on 20-11-26. '
       'Ref no 554433221100. Avl Bal Rs.2,000.00',
-      'VM-CANBNK-S',
+      'VM-NEWBNK-S',
       hoursAgo: 30,
     );
     await pump(
       tester,
       _FakeInbox(
-        [hdfcDebit, newBank],
+        [bcaDebit, newBank],
         others: [
           InboxSender(
-            sender: 'VM-CANBNK-S',
+            sender: 'VM-NEWBNK-S',
             count: 4,
             last: newBank.receivedAt,
             samples: [newBank.body],
@@ -223,7 +223,7 @@ void main() {
     );
     // Section labels are upper-cased.
     expect(find.text('FOUND IN YOUR MESSAGES'), findsOneWidget);
-    expect(find.text('VM-CANBNK-S'), findsOneWidget);
+    expect(find.text('VM-NEWBNK-S'), findsOneWidget);
     expect(find.text('4 messages · looks like payments'), findsOneWidget);
     expect(find.textContaining('AX-SWIGGY-S'), findsNothing);
 
@@ -231,7 +231,7 @@ void main() {
     await settle(tester);
 
     final rules = await tester.runAsync(() => db.watchSenderRules().first);
-    expect(rules!.map((r) => r.senderPattern), contains('CANBNK'));
+    expect(rules!.map((r) => r.senderPattern), contains('NEWBNK'));
     expect(find.text('FOUND IN YOUR MESSAGES'), findsNothing);
     expect(find.text('AMAZON PAY'), findsOneWidget,
         reason: 'its messages join the list straight away');
@@ -245,28 +245,28 @@ void main() {
     await tester.enterText(find.byKey(const Key('sms-sender-id')), '9876543210');
     await tester.tap(find.widgetWithText(FilledButton, 'Add'));
     await settle(tester);
-    expect(find.text('Enter the sender ID, like AX-FEDBNK-S'), findsOneWidget,
+    expect(find.text('Enter the sender ID, like BCA or BRI-INFO'), findsOneWidget,
         reason: "a person's number is never tracked");
 
-    await tester.enterText(find.byKey(const Key('sms-sender-id')), 'ad-ubinbk-s');
-    await tester.enterText(find.byKey(const Key('sms-sender-bank')), 'Union Bank');
+    await tester.enterText(find.byKey(const Key('sms-sender-id')), 'ad-megabk-s');
+    await tester.enterText(find.byKey(const Key('sms-sender-bank')), 'Bank Mega');
     await tester.tap(find.widgetWithText(FilledButton, 'Add'));
     await settle(tester);
 
     final rules = await tester.runAsync(() => db.watchSenderRules().first);
-    final union = rules!.firstWhere((r) => r.senderPattern == 'UBINBK');
-    expect(union.bankName, 'Union Bank');
-    expect(union.enabled, isTrue);
-    expect(find.text('Union Bank'), findsOneWidget);
+    final mega = rules!.firstWhere((r) => r.senderPattern == 'MEGABK');
+    expect(mega.bankName, 'Bank Mega');
+    expect(mega.enabled, isTrue);
+    expect(find.text('Bank Mega'), findsOneWidget);
     await unmount(tester);
   });
 
   test('a card made by hand is a normal pending card', () async {
     final id = await db.ingestMessage(
-      hdfcDebit,
-      const MessageParser().parse(hdfcDebit) as ParsedMessage,
+      bcaDebit,
+      const MessageParser().parse(bcaDebit) as ParsedMessage,
     );
-    final status = await db.captureStatusOf([hdfcDebit]);
+    final status = await db.captureStatusOf([bcaDebit]);
     expect(id, isNotNull);
     expect(status.values.single, PendingStatus.pending);
   });

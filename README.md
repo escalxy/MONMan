@@ -1,70 +1,48 @@
 
 <div align="center">
 
-<img src="branding/xpenc_banner.svg" width="640" alt="XPENC — Money, tracked honestly.">
+# MONMan
 
-[![F-Droid](https://img.shields.io/f-droid/v/com.yash.xpenc?label=F-Droid&logo=fdroid&logoColor=white&color=white&labelColor=black)](https://f-droid.org/packages/com.yash.xpenc/)
-[![Release](https://img.shields.io/github/v/release/PATILYASHH/XPENC?label=release&color=white&labelColor=black)](https://github.com/PATILYASHH/XPENC/releases/latest)
-[![CI](https://github.com/PATILYASHH/XPENC/actions/workflows/ci.yml/badge.svg)](https://github.com/PATILYASHH/XPENC/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/escalxy/MONMan?label=release&color=white&labelColor=black)](https://github.com/escalxy/MONMan/releases/latest)
+[![CI](https://github.com/escalxy/MONMan/actions/workflows/ci.yml/badge.svg)](https://github.com/escalxy/MONMan/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-white?labelColor=black)](LICENSE)
-[![Downloads](https://img.shields.io/github/downloads/PATILYASHH/XPENC/total?color=white&labelColor=black)](https://github.com/PATILYASHH/XPENC/releases)
-[![Powered by ExoSynk Labs](https://img.shields.io/badge/powered%20by-ExoSynk%20Labs-white?labelColor=black)](https://github.com/ExoSynkLabs)
 
-### Offline-first personal finance for Android.
+### Offline-first personal finance for Indonesia.
 Income, expenses, transfers, budgets and dues — all on-device. Nothing is ever uploaded.
 
-[<img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="62">](https://play.google.com/store/apps/details?id=com.yash.xpenc)
-[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" alt="Get it on F-Droid" height="62">](https://f-droid.org/packages/com.yash.xpenc/)
-
-[🌐 Website](https://xpenc.in) · [⬇️ Download APK](https://github.com/PATILYASHH/XPENC/releases/latest) · [🐛 Report a bug](../../issues/new?template=bug_report.yml) · [✨ Request a feature](../../issues/new?template=feature_request.yml) · [🏦 Add your bank](../../issues/new?template=bank_support.yml)
-
-<a href="https://www.instagram.com/xpenc.in/"><img src="https://cdn.simpleicons.org/instagram/E4405F" width="30" height="30" alt="Instagram"></a>&nbsp;&nbsp;
-<a href="https://discord.gg/cCajrhHez"><img src="https://cdn.simpleicons.org/discord/5865F2" width="30" height="30" alt="Discord"></a>&nbsp;&nbsp;
-<a href="mailto:feedback.yashpatil@gmail.com?subject=XPENC%20feedback"><img src="https://cdn.simpleicons.org/gmail/D14836" width="30" height="30" alt="Email"></a>&nbsp;&nbsp;
-<a href="https://github.com/PATILYASHH/XPENC/discussions"><img src="https://cdn.simpleicons.org/github/181717" width="30" height="30" alt="GitHub Discussions"></a>&nbsp;&nbsp;
-<a href="https://www.reddit.com/user/XPENC/"><img src="https://cdn.simpleicons.org/reddit/FF4500" width="30" height="30" alt="Reddit"></a>&nbsp;&nbsp;
-<a href="https://testimonial.to/xpenc/"><img src="https://cdn.simpleicons.org/trustpilot/00B67A" width="30" height="30" alt="Feedback"></a>
+[⬇️ Download APK](https://github.com/escalxy/MONMan/releases/latest) · [🐛 Report a bug](../../issues/new?template=bug_report.yml) · [✨ Request a feature](../../issues/new?template=feature_request.yml) · [🏦 Add your bank](../../issues/new?template=bank_support.yml)
 
 </div>
 
 > **Net worth = the sum of all account balances.** A transfer leaves it
 > unchanged, income raises it, expense lowers it — enforced everywhere, so the
-> ledger never lies to you. Amounts are integer **paise**, never floats.
+> ledger never lies to you. Amounts are integer minor units, never floats.
 > Full design rationale: [structure.md](structure.md).
 
 ## Highlights
 
-- 💳 **Honest accounts** — Cash / Bank / Card / Prepaid, with debit cards & UPI as linked instruments so rupees are never double-counted
-- 🎯 **Budgets & Envelope Mode** — per-category caps, live progress, 80%/overspend alerts, opt-in "every rupee has a job"
+- 💳 **Honest accounts** — Cash / Bank / Card / Prepaid, with debit cards & e-wallets as linked instruments so money is never double-counted
+- 🎯 **Budgets & Envelope Mode** — per-category caps, live progress, 80%/overspend alerts, opt-in "every rupiah has a job"
 - 🐷 **Goals & Loans**, 🛍️ **Shopping lists**, 📅 **Calendar & reminders**, 🔒 **PIN + biometric lock**
 - 📩 **Share it in** — bank SMS or a payment screenshot, parsed on-device (no `READ_SMS`, no network)
-- 👥 **Persons** — dues/loans with running balances, group splits, UPI Pay/Request
+- 👥 **Persons** — dues/loans with running balances, group splits and settle-up
+- 🧮 **Indonesian calculators** — PPh 21, PPN, deposito/time deposit with the 20% final interest tax, loans with flat or effective interest
 - 📊 **Insights** — pie/trend charts, per-account reports, downloadable PDF
-- 📨 **Auto money tracking** (BETA, test builds) — reads bank SMS only from the senders you pick, using the [bank templates](../../issues/new?template=bank_support.yml) people share
-- 💾 **Backup & export** — JSON backup + Tally-ready CSV, with auto-backup and retention
-- 🎨 **Seven themes**, 📱 **home screen widget**, ➕ customizable bottom nav
+- 📨 **Auto money tracking** (BETA, SMS build) — reads Indonesian bank/e-wallet SMS only from the senders you pick, using the [bank templates](../../issues/new?template=bank_support.yml) people share
+- 💾 **Backup & export** — JSON backup + spreadsheet-ready CSV, with auto-backup and retention
+- 🎨 **Classic, Noir and Glass themes**, 📱 **home screen widgets**, ➕ customizable bottom nav
 
 Full feature list and every decision behind it: [structure.md](structure.md) · [CHANGELOG.md](CHANGELOG.md)
 
 ## Download
 
-**[Google Play](https://play.google.com/store/apps/details?id=com.yash.xpenc)** — the easiest install, with automatic updates.
+Grab an APK from [GitHub Releases](https://github.com/escalxy/MONMan/releases/latest). Every release ships `SHA256SUMS.txt`.
 
-**[F-Droid](https://f-droid.org/packages/com.yash.xpenc/)** — auto-updates too, and the app is built **from this source** by F-Droid itself.
-
-Or grab an APK from [Releases](https://github.com/PATILYASHH/XPENC/releases/latest) ([`arm64-v8a`](https://github.com/PATILYASHH/XPENC/releases/latest/download/xpenc-arm64-v8a.apk) for most phones since ~2017). Every release ships `SHA256SUMS.txt`.
-
-> Switching source (Google Play ↔ F-Droid ↔ direct APK)? Each is signed differently, so Android won't update across them — **Backup → export JSON**, uninstall, reinstall, restore.
+> APKs signed with different keys won't update over each other — **Backup → export JSON**, uninstall, reinstall, restore.
 
 ## Privacy
 
-Everything lives in the app's private on-device SQLite database. No SMS permission, no server, no analytics. [PRIVACY.md](PRIVACY.md) · [xpenc.in/privacy](https://xpenc.in/privacy) · [SECURITY.md](SECURITY.md)
-
-## CONECTR — backup & sync
-
-**CONECTR** is XPENC's optional, open-source companion app for Android. It takes the backup file XPENC already makes to **Google Drive**, **ExoCloud** (end-to-end encrypted) or a **private repo in your own GitHub account**, and brings it back on your other phones. XPENC itself still uploads nothing — CONECTR only moves the backup you already have. XPENC web has the same sync built in (Settings → Connector, through GitHub).
-
-**[⬇️ Get CONECTR](https://github.com/PATILYASHH/CONECTR/releases/latest)** · [Source](https://github.com/PATILYASHH/CONECTR)
+Everything lives in the app's private on-device SQLite database. No server, no analytics; release builds don't request the `INTERNET` permission, and `READ_SMS` is only in the separate SMS build. [PRIVACY.md](PRIVACY.md) · [SECURITY.md](SECURITY.md)
 
 ## Contributing
 
@@ -72,13 +50,7 @@ Contributions are welcome — the highest-impact one is [adding an SMS template 
 
 📖 [CONTRIBUTING.md](CONTRIBUTING.md) (setup & PR checklist) · 🤝 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) · 📦 [docs/RELEASING.md](docs/RELEASING.md)
 
-## Sponsor
-
-XPENC is free, open source, and has no ads, trackers or paid tier.
-
-[![Sponsor XPENC](https://img.shields.io/badge/♥%20Sponsor-PATILYASHH-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white&labelColor=black)](https://github.com/sponsors/PATILYASHH)
-
-Can't sponsor? A ⭐, a bug report, or [a bank SMS template](../../issues/new?template=bank_support.yml) helps just as much.
+A ⭐, a bug report or [a bank SMS sample](../../issues/new?template=bank_support.yml) helps.
 
 ## Credits & License
 
@@ -91,9 +63,5 @@ Released under the **[MIT License](LICENSE)**. The original copyright notice, `C
 <div align="center">
 
 **[MIT](LICENSE) © 2026 Yash Patil** — GitHub [@PATILYASHH](https://github.com/PATILYASHH) · LinkedIn [in/patilyasshh](https://www.linkedin.com/in/patilyasshh/)
-
-Powered by **[ExoSynk Labs](https://github.com/ExoSynkLabs)** · [exosynk.com](https://exosynk.com) · [More from us](https://exosynk.com/exosynk-labs)
-
-<sub>If XPENC keeps your money honest, a ⭐ keeps the project alive.</sub>
 
 </div>

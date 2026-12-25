@@ -7,28 +7,28 @@ import 'package:monman/features/message_capture/parser/message_parser.dart';
 
 const parser = MessageParser();
 
-ParseResult run(String body, {String sender = 'AD-IPPBNK'}) => parser.parse(
+ParseResult run(String body, {String sender = 'AD-BANKXX'}) => parser.parse(
       RawMessage(body: body, sender: sender, receivedAt: DateTime(2026, 7, 9)),
     );
 
-ParsedMessage ok(String body, {String sender = 'AD-IPPBNK'}) {
+ParsedMessage ok(String body, {String sender = 'AD-BANKXX'}) {
   final r = run(body, sender: sender);
   expect(r, isA<ParsedMessage>(), reason: 'expected a parse, got $r');
   return r as ParsedMessage;
 }
 
-RejectReason rejected(String body, {String sender = 'AD-IPPBNK'}) {
+RejectReason rejected(String body, {String sender = 'AD-BANKXX'}) {
   final r = run(body, sender: sender);
   expect(r, isA<Rejected>(), reason: 'expected a reject, got $r');
   return (r as Rejected).reason;
 }
 
 void main() {
-  group('IPPB — the bank we actually target', () {
+  group('generic English bank SMS', () {
     test('parses a UPI debit', () {
       final p = ok(
         'Rs.500.00 debited from A/c XXXX1234 on 05-07-26 to VPA ram@okaxis '
-        '(UPI Ref no 123456789012). -India Post Payments Bank',
+        '(UPI Ref no 123456789012). -XYZ Bank',
       );
       expect(p.amount, Money.fromRupees(500));
       expect(p.direction, TxDirection.debit);
@@ -41,7 +41,7 @@ void main() {
     test('parses a credit with available balance', () {
       final p = ok(
         'Dear Customer, Rs 2,000.00 credited to your A/c XX1234 on 01-07-26. '
-        'Avl Bal Rs 5,000.00 -IPPB',
+        'Avl Bal Rs 5,000.00 -XYZ',
       );
       expect(p.amount, Money.fromRupees(2000));
       expect(p.direction, TxDirection.credit);
@@ -164,9 +164,9 @@ void main() {
 
   group('sender classification', () {
     test('bank short codes recognised', () {
-      expect(MessageParser.looksLikeBankSender('AD-IPPBNK'), isTrue);
-      expect(MessageParser.looksLikeBankSender('VM-HDFCBK'), isTrue);
-      expect(MessageParser.looksLikeBankSender('IPPBNK'), isTrue);
+      expect(MessageParser.looksLikeBankSender('AD-BANKXX'), isTrue);
+      expect(MessageParser.looksLikeBankSender('VM-BANKYY'), isTrue);
+      expect(MessageParser.looksLikeBankSender('BANKXX'), isTrue);
     });
 
     test('a phone number is a person, not a bank', () {
@@ -315,7 +315,7 @@ void main() {
       }
       expect(tracksSender('BRI-INFO', ['BRI']), isTrue);
       expect(tracksSender('LIBRIS', ['BRI']), isFalse);
-      expect(templateForSender('JD-HDFCBK-S')?.bank, 'HDFC Bank');
+      expect(templateForSender('JD-HDFCBK-S'), isNull);
     });
   });
 

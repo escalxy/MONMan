@@ -759,7 +759,7 @@ class BackupService {
   Future<OutgoingFile> writeCsv() async {
     final csv = await _db.transactionsCsv();
     return OutgoingFile(
-      name: 'xpenc-transactions-${_stamp(DateTime.now())}.csv',
+      name: 'monman-transactions-${_stamp(DateTime.now())}.csv',
       bytes: utf8.encode(csv),
       mimeType: 'text/csv',
     );
@@ -768,7 +768,7 @@ class BackupService {
   Future<OutgoingFile> writeJson() async {
     final dump = await _db.exportAll();
     return OutgoingFile(
-      name: 'xpenc-export-${_stamp(DateTime.now())}.json',
+      name: 'monman-export-${_stamp(DateTime.now())}.json',
       bytes: utf8.encode(const JsonEncoder.withIndent('  ').convert(dump)),
       mimeType: 'application/json',
     );
@@ -795,7 +795,7 @@ class BackupService {
         .replaceAll(RegExp(r'[^A-Za-z0-9]+'), '-')
         .toLowerCase();
     return _pdf(
-      'xpenc-statement-$safeName-${_stamp(DateTime.now())}.pdf',
+      'monman-statement-$safeName-${_stamp(DateTime.now())}.pdf',
       bytes,
     );
   }
@@ -813,7 +813,7 @@ class BackupService {
       lines: lines,
     );
     return _pdf(
-      'xpenc-combined-statement-${_stamp(DateTime.now())}.pdf',
+      'monman-combined-statement-${_stamp(DateTime.now())}.pdf',
       bytes,
     );
   }
@@ -835,7 +835,7 @@ class BackupService {
       expenseByCategory: totals.expenseByCategory,
       categories: categories,
     );
-    return _pdf('xpenc-report-$fileSuffix.pdf', bytes);
+    return _pdf('monman-report-$fileSuffix.pdf', bytes);
   }
 
   /// Planned vs. actual for every budgeted category in [month]'s period
@@ -847,7 +847,7 @@ class BackupService {
     final lines = await _db.budgetStatement(month, startDay);
     final bytes = await buildBudgetStatementPdf(month: month, lines: lines);
     return _pdf(
-      'xpenc-budget-statement-${month.year}-${_two(month.month)}.pdf',
+      'monman-budget-statement-${month.year}-${_two(month.month)}.pdf',
       bytes,
     );
   }
@@ -872,7 +872,7 @@ class BackupService {
         .replaceAll(RegExp(r'[^A-Za-z0-9]+'), '-')
         .toLowerCase();
     return _pdf(
-      'xpenc-budget-$safeName-${month.year}-${_two(month.month)}.pdf',
+      'monman-budget-$safeName-${month.year}-${_two(month.month)}.pdf',
       bytes,
     );
   }

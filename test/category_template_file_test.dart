@@ -43,10 +43,12 @@ void main() {
       final copy = CategoryTemplateFile.decode(text);
       expect(copy.name, 'Mine');
       final foodCopy = copy.expense.firstWhere((c) => c.name == 'Food');
-      expect(foodCopy.children.single.name, 'Eating out');
-      expect(foodCopy.children.single.iconKey, 'pizza');
-      expect(foodCopy.children.single.colorValue, 0xFFF97316);
-      expect(copy.income.map((c) => c.name), contains('Salary'));
+      final eatingOut = foodCopy.children.singleWhere(
+        (c) => c.name == 'Eating out',
+      );
+      expect(eatingOut.iconKey, 'pizza');
+      expect(eatingOut.colorValue, 0xFFF97316);
+      expect(copy.income.map((c) => c.name), contains('Pocket Money'));
 
       final importedId = await db.importCategoryTemplate(copy);
       final before = await db.watchCategoryTemplateItems(id).first;
@@ -130,6 +132,11 @@ void main() {
       final rent = (await active(
         CategoryKind.expense,
       )).firstWhere((c) => c.name == 'Rent');
+      // The seeded Rent has subcategories, and a parent with children
+      // must stay top-level. Archive them so Rent itself can move.
+      for (final c in await active(CategoryKind.expense)) {
+        if (c.parentId == rent.id) await db.archiveCategory(c.id);
+      }
       final cash = (await db.watchAccounts().first).single.id;
       final txId = await db.addTransaction(
         type: TxType.expense,
@@ -210,19 +217,12 @@ void main() {
       await unmount(tester);
     });
 
-    testWidgets('More templates opens xpenc.in/templates', (tester) async {
+    testWidgets('no link to an outside template site', (tester) async {
       await pump(tester);
       await tester.drag(find.byType(ListView), const Offset(0, -600));
       await tester.pump();
-      await tester.tap(find.text('More templates on xpenc.in'));
-      for (var i = 0; i < 4; i++) {
-        await tester.runAsync(
-          () => Future<void>.delayed(const Duration(milliseconds: 50)),
-        );
-        await tester.pump(const Duration(milliseconds: 150));
-      }
-      // No browser in a test, so openLink falls back to copying the link.
-      expect(find.text('Copied — https://xpenc.in/templates'), findsOneWidget);
+      expect(find.text('More templates on xpenc.in'), findsNothing);
+      expect(find.textContaining('xpenc.in'), findsNothing);
       await unmount(tester);
     });
 

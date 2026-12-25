@@ -43,7 +43,6 @@ Future<void> sharePerson(BuildContext context, PersonRow person) async {
   if (!context.mounted) return;
   final payments = PaymentQr.optionsFor(ref, data.balance);
   final anyMethodOn =
-      ref.read(upiEnabledProvider) ||
       ref.read(paypalEnabledProvider) ||
       ref.read(venmoEnabledProvider) ||
       ref.read(cashappEnabledProvider) ||
@@ -59,7 +58,7 @@ Future<void> sharePerson(BuildContext context, PersonRow person) async {
       payments: payments,
       paymentsHint: payments.isEmpty && data.balance.isPositive && anyMethodOn
           ? tr(
-              'Add your UPI ID in Settings → Persons to put a scan-to-pay QR '
+              'Add a payment ID in Settings → Persons to put a scan-to-pay QR '
               'on this.',
             )
           : null,

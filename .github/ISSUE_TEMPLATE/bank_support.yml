@@ -6,9 +6,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        The most valuable contribution to XPENC. Bank templates are config + regex,
+        The most valuable contribution to MONMan. Bank templates are config + regex,
         no app internals needed — see the "Adding a bank SMS template" section of
-        [CONTRIBUTING.md](https://github.com/PATILYASHH/XPENC/blob/master/CONTRIBUTING.md).
+        [CONTRIBUTING.md](https://github.com/escalxy/MONMan/blob/master/CONTRIBUTING.md).
 
         ⚠️ **Redact everything personal**: replace amounts, full account numbers,
         names and reference numbers with `XX`. Keep the message structure intact.
@@ -16,15 +16,15 @@ body:
     id: bank
     attributes:
       label: Bank name
-      placeholder: India Post Payments Bank
+      placeholder: BCA
     validations:
       required: true
   - type: input
     id: senders
     attributes:
       label: SMS sender IDs
-      description: The sender shown in your SMS app (often like XX-IPBMSG)
-      placeholder: JD-IPBMSG, VM-IPBMSG
+      description: The sender shown in your SMS app or the notifying app (e.g. BCA, BRI, myBCA)
+      placeholder: BCA, myBCA
     validations:
       required: true
   - type: textarea
@@ -32,7 +32,7 @@ body:
     attributes:
       label: Redacted debit (Money Out) samples
       render: text
-      placeholder: "Rs.XX debited from A/c XX1234 on 01-01-26 to VPA xxxx@ybl. Ref 1234XX. Avl Bal Rs.XX"
+      placeholder: "Transaksi QRIS Rp XX dari rek XX1234 ke XXXX pada 01/01/26 berhasil. Ref 1234XX. Saldo Rp XX"
     validations:
       required: true
   - type: textarea

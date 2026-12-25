@@ -1,11 +1,12 @@
 /// Which banks' SMS MONMan knows, and how a sender ID is matched.
 ///
-/// India's bank SMS come from a sender ID like `JD-HDFCBK-S`: a 2-letter
-/// operator/circle prefix (`JD-`, `AX-`, `VM-`…) that changes from message
-/// to message, the bank's fixed code (`HDFCBK`), and since TRAI's DLT rules
-/// a suffix for the kind of message — `-S` service, `-T` transactional,
-/// `-G` government, `-P` promotional. Tracking a bank means tracking its
-/// code; a `-P` message is an advert and never read.
+/// A bank's SMS comes from a sender ID such as `BCA`, `BRI-INFO` or, in the
+/// prefixed format some networks use, `AX-BANKXX-S`: a 2-letter operator
+/// prefix (`JD-`, `AX-`, `VM-`…) that changes from message to message, the
+/// bank's fixed code (`BANKXX`), and a suffix for the kind of message —
+/// `-S` service, `-T` transactional, `-G` government, `-P` promotional.
+/// Tracking a bank means tracking its code; a `-P` message is an advert and
+/// never read.
 library;
 
 /// One bank's SMS identity.
@@ -19,7 +20,7 @@ class BankSmsTemplate {
 
   final String bank;
 
-  /// The fixed middle of its sender IDs: `HDFCBK` in `JD-HDFCBK-S`.
+  /// The fixed middle of its sender IDs: `BANKXX` in `AX-BANKXX-S`.
   final List<String> senderCodes;
 
   /// The GitHub issue someone shared this bank's messages in (the "Bank
@@ -38,7 +39,7 @@ class BankSmsTemplate {
 /// To add one, take it from a "Bank support" issue — never guess a sender
 /// code: a wrong one reads someone else's messages.
 const kBankSmsTemplates = <BankSmsTemplate>[
-  // Indonesia. Listed first so they win a tie with any other country.
+  // Indonesia.
   // Banks.
   BankSmsTemplate('BCA', ['BCA', 'BCAKARTU'], exactShortCodes: true),
   BankSmsTemplate('BRI', ['BRI', 'BRIMO'], exactShortCodes: true),
@@ -62,17 +63,6 @@ const kBankSmsTemplates = <BankSmsTemplate>[
   BankSmsTemplate('DANA', ['DANA'], exactShortCodes: true),
   BankSmsTemplate('ShopeePay', ['SHOPEEPAY'], exactShortCodes: true),
   BankSmsTemplate('LinkAja', ['LINKAJA'], exactShortCodes: true),
-  // From people who shared redacted samples on GitHub.
-  BankSmsTemplate('HDFC Bank', ['HDFCBK'], sharedIn: 165),
-  BankSmsTemplate('Federal Bank', ['FEDBNK'], sharedIn: 211),
-  // Shipped since 1.0.
-  BankSmsTemplate('India Post Payments Bank', ['IPPB', 'IPPBNK']),
-  BankSmsTemplate('Yes Bank', ['YESBNK']),
-  BankSmsTemplate('ICICI Bank', ['ICICIB']),
-  BankSmsTemplate('State Bank of India', ['SBIINB', 'SBIUPI']),
-  BankSmsTemplate('Axis Bank', ['AXISBK']),
-  BankSmsTemplate('Kotak Mahindra Bank', ['KOTAKB']),
-  BankSmsTemplate('Punjab National Bank', ['PNBSMS']),
 ];
 
 /// [kBankSmsTemplates], one row per sender code, as `sender_rules` seeds.
@@ -82,8 +72,7 @@ final kSeedSenderRules = <({String pattern, String bank})>[
 ];
 
 /// Where a user shares their bank's messages so it can become a template.
-const kBankSupportIssueUrl =
-    'https://github.com/PATILYASHH/XPENC/issues/new?template=bank_support.yml';
+const kBankSupportIssueUrl = 'https://github.com/escalxy/MONMan/issues';
 
 final _operatorPrefix = RegExp(r'^[A-Z]{2}-');
 final _dltSuffix = RegExp(r'-[STPG]$');
@@ -91,8 +80,8 @@ final _promotionalSuffix = RegExp(r'-P$');
 final _notCode = RegExp(r'[^A-Z0-9]');
 final _code = RegExp(r'^[A-Z0-9]{3,12}$');
 
-/// The fixed middle of a sender ID: `JD-HDFCBK-S` and `VM-HDFCBK` are both
-/// `HDFCBK`.
+/// The fixed middle of a sender ID: `JD-BANKXX-S` and `VM-BANKXX` are both
+/// `BANKXX`.
 String senderCode(String sender) => sender
     .trim()
     .toUpperCase()
@@ -100,8 +89,8 @@ String senderCode(String sender) => sender
     .replaceFirst(_dltSuffix, '')
     .replaceAll(_notCode, '');
 
-/// What the user typed as a sender to track (`AX-FEDBNK-S`, `fedbnk`), as
-/// it's stored (`FEDBNK`) — null when no usable code is left. A phone
+/// What the user typed as a sender to track (`AX-BANKXX-S`, `bankxx`), as
+/// it's stored (`BANKXX`) — null when no usable code is left. A phone
 /// number never is one: MONMan doesn't read people's messages.
 String? normalizeSenderPattern(String input) {
   final code = senderCode(input);
@@ -110,7 +99,7 @@ String? normalizeSenderPattern(String input) {
   return code;
 }
 
-/// `JD-HDFCBK-P`: an advert from the bank, never a payment.
+/// `JD-BANKXX-P`: an advert from the bank, never a payment.
 bool isPromotionalSender(String sender) =>
     _promotionalSuffix.hasMatch(sender.trim().toUpperCase());
 

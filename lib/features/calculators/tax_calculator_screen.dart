@@ -65,21 +65,21 @@ class _IndonesiaTaxBodyState extends State<_IndonesiaTaxBody>
         CalcModeToggle(
           value: _inputMode,
           options: {
-            _TaxInputMode.bulanan: tr('Per bulan'),
-            _TaxInputMode.tahunan: tr('Per tahun'),
+            _TaxInputMode.bulanan: tr('Monthly'),
+            _TaxInputMode.tahunan: tr('Yearly'),
           },
           onChanged: (m) => setState(() => _inputMode = m),
         ),
         CalcField(
           controller: _gross,
           label: _inputMode == _TaxInputMode.bulanan
-              ? tr('Penghasilan bruto/bulan')
-              : tr('Penghasilan bruto/tahun'),
+              ? tr('Gross income/month')
+              : tr('Gross income/year'),
           prefix: MoneyFormat.inputPrefix,
         ),
 
         // ── Status PTKP ───────────────────────────────────────────────────
-        CalcHeading(tr('Status PTKP')),
+        CalcHeading(tr('PTKP status')),
         Padding(
           padding: const EdgeInsets.only(bottom: 8),
           child: Wrap(
@@ -99,13 +99,13 @@ class _IndonesiaTaxBodyState extends State<_IndonesiaTaxBody>
         // ── Kartu hasil utama ─────────────────────────────────────────────
         const SizedBox(height: 4),
         CalcResultCard(
-          label: tr('PPh 21 / tahun'),
+          label: tr('PPh 21 / year'),
           value: result.pphTahunan,
           format: formatInr,
-          sub: tr('Efektif {0}%', [result.effectiveRatePct.toStringAsFixed(1)]),
+          sub: tr('Effective {0}%', [result.effectiveRatePct.toStringAsFixed(1)]),
           parts: [
             CalcPart(
-              tr('Take home / tahun'),
+              tr('Take-home / year'),
               grossTahunan - result.pphTahunan,
               cs.primary,
             ),
@@ -118,15 +118,15 @@ class _IndonesiaTaxBodyState extends State<_IndonesiaTaxBody>
         CalcBreakdownCard(
           rows: [
             CalcRow(
-              tr('Penghasilan bruto/tahun'),
+              tr('Gross income/year'),
               formatInr(result.grossTahunan),
             ),
             CalcRow(
-              tr('Biaya jabatan (5%, maks Rp 6 jt)'),
+              tr('Occupational allowance (biaya jabatan, 5%, max Rp6M)'),
               '− ${formatInr(result.biayaJabatan)}',
             ),
             CalcRow(
-              tr('Penghasilan netto'),
+              tr('Net income'),
               formatInr(result.penghasilanNetto),
             ),
             CalcRow(
@@ -134,18 +134,18 @@ class _IndonesiaTaxBodyState extends State<_IndonesiaTaxBody>
               '− ${formatInr(result.ptkp)}',
             ),
             CalcRow(
-              tr('PKP (Penghasilan Kena Pajak)'),
+              tr('Taxable income (PKP)'),
               formatInr(result.pkp),
               bold: true,
             ),
             CalcRow(
-              tr('PPh 21 / tahun'),
+              tr('PPh 21 / year'),
               formatInr(result.pphTahunan),
               bold: true,
             ),
-            CalcRow(tr('PPh 21 / bulan'), formatInr(result.pphBulanan)),
+            CalcRow(tr('PPh 21 / month'), formatInr(result.pphBulanan)),
             CalcRow(
-              tr('Take home / bulan'),
+              tr('Take-home / month'),
               formatInr(result.takeHomeBulanan),
             ),
           ],

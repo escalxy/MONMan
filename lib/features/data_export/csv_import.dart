@@ -3,9 +3,9 @@ import 'package:intl/intl.dart';
 import '../../core/money.dart';
 
 /// Which CSV column feeds which field, and how the amount is split across
-/// columns. Two shapes cover the large majority of Indian bank exports:
-/// a single signed column, or separate Withdrawal/Deposit columns (what
-/// SBI, HDFC, ICICI and most others actually export) — see GitHub #17.
+/// columns. Two shapes cover the large majority of bank exports: a single
+/// signed column, or separate Debit/Credit columns (what BCA, BRI, Mandiri
+/// and most others actually export) — see GitHub #17.
 class CsvColumnMapping {
   const CsvColumnMapping({
     required this.dateColumn,
@@ -46,8 +46,8 @@ class CsvColumnMapping {
   List<int> get amountColumns => [?amountColumn, ?debitColumn, ?creditColumn];
 }
 
-/// Which character a file uses between whole units and cents. Most of
-/// India, the US and the UK write `1,234.56`; most of Europe writes
+/// Which character a file uses between whole units and cents. The US and
+/// the UK write `1,234.56`; Indonesia and most of Europe write
 /// `1.234,56`. A statement uses one or the other throughout, so it's
 /// chosen once per file, never guessed per cell (GitHub #207).
 enum CsvDecimalSeparator {

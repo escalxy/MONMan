@@ -87,7 +87,7 @@ class DepositCalculator {
     );
   }
 
-  /// Recurring deposit, compounded quarterly — the method Indian banks and
+  /// Recurring deposit, compounded quarterly — the method many banks and
   /// the post office use. Each monthly [installment] earns interest for the
   /// months it actually stays in: the first for all [months], the last for
   /// one. [taxWithholding] sama seperti [fixedDeposit].

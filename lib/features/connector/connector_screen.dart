@@ -14,7 +14,7 @@ import '../../core/l10n/l10n.dart';
 
 /// Settings → Connector, in MONMan web: sync this browser with MONMan on your
 /// phones (through the Connector app) via a private GitHub repo of yours.
-/// Off — and MONMan web reaching nothing but xpenc.in — until connected.
+/// Off — and MONMan web reaching nothing but its own site — until connected.
 class ConnectorScreen extends ConsumerWidget {
   const ConnectorScreen({super.key});
 
@@ -289,7 +289,7 @@ class _Disconnected extends StatelessWidget {
       children: [
         point(
           Icons.wifi_off_rounded,
-          tr('Off now: MONMan web talks to nothing but xpenc.in.'),
+          tr('Off now: MONMan web talks to nothing but its own site.'),
         ),
         point(
           Icons.cloud_upload_outlined,

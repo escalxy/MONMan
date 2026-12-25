@@ -564,7 +564,7 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
   /// Only set when [type] is [AccountType.card].
   final CardKind? cardKind;
 
-  /// Set for debit cards (and UPI-style instruments): the bank they draw from.
+  /// Set for debit cards (and e-wallet links): the bank they draw from.
   /// When non-null this account holds **no** balance of its own.
   final int? linkedAccountId;
 
@@ -620,7 +620,7 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
   /// — true for every account that existed before this feature, and for
   /// every account a user never explicitly changes. Locked once the account
   /// has a transaction (enforced in `AppDatabase.setAccountCurrency`, not
-  /// here — Drift columns can't express that rule). A debit-card/UPI
+  /// here — Drift columns can't express that rule). A debit-card/e-wallet
   /// instrument (non-null `linkedAccountId`) never gets its own value here —
   /// it always mirrors its linked account's currency.
   final String? currencyCode;
@@ -629,7 +629,7 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
   /// e.g. a bank's minimum-balance requirement, or just a personal "don't go
   /// below this" rule. Purely informational: nothing ever blocks a
   /// transaction because of it. Null means no floor is set, the default.
-  /// Never offered for a debit-card/UPI instrument (non-null
+  /// Never offered for a debit-card/e-wallet instrument (non-null
   /// [linkedAccountId]), which holds no balance of its own to warn about.
   final Money? minimumBalance;
   const AccountRow({
@@ -3886,13 +3886,13 @@ class PersonRow extends DataClass implements Insertable<PersonRow> {
   /// so they come straight back to the Individual list.
   final bool isSettled;
 
-  /// Their UPI VPA (e.g. "rahul@okhdfcbank"). Powers the "Pay" button on
-  /// their detail screen — used as `pa` on a `upi://pay` deep link when the
-  /// app's user owes them (see `UpiLauncher`).
+  /// Their UPI payment ID from the original app. No screen reads or edits
+  /// it any more; the column stays so older databases and backups keep
+  /// loading, and editing a person keeps whatever was stored.
   final String? upiId;
 
-  /// Their phone number. Not wired to any deep link yet (UPI links need a
-  /// VPA, not a phone number) — stored for display/contact purposes.
+  /// Their phone number. Not wired to any payment deep link — stored for
+  /// display/contact purposes (and WhatsApp sharing).
   final String? phone;
 
   /// Path to a locally-stored copy of their photo — either imported from
@@ -13662,18 +13662,17 @@ class SettingRow extends DataClass implements Insertable<SettingRow> {
   /// asked for.
   final bool countRepaymentsAsIncome;
 
-  /// The app user's own UPI VPA. Required to build a `upi://collect` link
-  /// (the "Request" button on a person who owes the user) — `pa` on a
-  /// collect intent must be the *payee*, i.e. the app's own user, not the
-  /// person being requested from. Null until set in Settings.
+  /// The app user's own UPI payment ID from the original app. Nothing
+  /// reads or edits it any more; kept so older databases and backups load.
   final String? myUpiId;
 
-  /// The app user's own display name, sent as `pn` on a collect link.
+  /// The app user's own display name (Settings → Persons → Your name),
+  /// used for "me" on shared statements and payment QR codes.
   final String? myUpiName;
 
   /// The app user's own PayPal.me id. Required to build the "Request" link
-  /// on a person who owes the user — same identity-not-the-person's caveat
-  /// as [myUpiId]. Null until set in Settings.
+  /// on a person who owes the user — it must be the app's own user's id,
+  /// not the person being requested from. Null until set in Settings.
   final String? myPaypal;
 
   /// The app user's own Venmo username, for the "Request" link.
@@ -13685,10 +13684,11 @@ class SettingRow extends DataClass implements Insertable<SettingRow> {
   /// The app user's own Revolut.me username, for the "Request" link.
   final String? myRevolut;
 
-  /// Whether the UPI button/fields are offered at all. Defaults true so
-  /// existing users see no change; the "Payment support" section in
-  /// Settings lets someone in a country UPI doesn't reach turn it off
-  /// entirely, rather than leaving a permanently-disabled button around.
+  /// Whether a payment method's button/fields are offered at all — this
+  /// one for UPI, which MONMan no longer shows anywhere; the column stays
+  /// for older databases and backups. The others below are live: the
+  /// Payment methods screen lets someone turn a method off entirely,
+  /// rather than leaving a permanently-disabled button around.
   final bool upiEnabled;
 
   /// Same as [upiEnabled], for PayPal.
@@ -13703,11 +13703,9 @@ class SettingRow extends DataClass implements Insertable<SettingRow> {
   /// Same as [upiEnabled], for Revolut.
   final bool revolutEnabled;
 
-  /// Whether the "Pay without internet" (USSD *99#) beta is on — an opt-in
-  /// FAB on the Persons screen that helps send a UPI payment over *99# when
-  /// there's no data connection. Unlike the payment methods above, this
-  /// defaults *false*: it's a new, unfamiliar entry point (a floating
-  /// button), not an existing one someone might need to turn off.
+  /// The old "Pay without internet" beta switch from the original app.
+  /// Nothing reads it any more; the column stays so older databases and
+  /// backups keep loading.
   final bool ussdPayEnabled;
 
   /// A salted SHA-256 hash — never the passcode itself. Null means no
@@ -13969,10 +13967,10 @@ class SettingRow extends DataClass implements Insertable<SettingRow> {
 
   /// Where the user lives, as an ISO 3166-1 alpha-2 code (`IN`, `US`) —
   /// picked on onboarding's country step or in Settings → Country. It
-  /// decides which country-specific features are on by default (UPI and
-  /// India's tools for `IN`, Venmo for `US`…) and which voice-add phrases
-  /// apply. Null on databases from before it existed: `homeCountryProvider`
-  /// then falls back to the parent currency (₹ → India).
+  /// decides which country-specific features are on by default (Venmo for
+  /// `US`, Revolut in Europe…) and which voice-add phrases apply. Null on
+  /// databases from before it existed: `homeCountryProvider` then falls
+  /// back to the parent currency (Rp → Indonesia).
   final String? countryCode;
 
   /// Settings → Notifications → "Send dues to PLANR": MONMan's upcoming dues
@@ -20390,7 +20388,7 @@ class ModeAccountRow extends DataClass implements Insertable<ModeAccountRow> {
   final int modeId;
   final int accountId;
 
-  /// What the mode may spend from this account ("₹5,000 of HDFC for the
+  /// What the mode may spend from this account ("Rp500.000 of BCA for the
   /// trip"). While the mode is ON the account reads this minus what the
   /// mode took from it; null = its real balance.
   final Money? allocation;

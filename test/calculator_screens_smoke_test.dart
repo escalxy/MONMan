@@ -31,7 +31,7 @@ void main() {
 
     expect(TaxCountry.values, [TaxCountry.indonesia]);
     expect(find.text('PPh 21'), findsWidgets);
-    expect(find.text('Status PTKP'), findsOneWidget);
+    expect(find.text('PTKP status'), findsOneWidget);
 
     await tester.enterText(find.byType(TextField).first, '10000000');
     await tester.pump();

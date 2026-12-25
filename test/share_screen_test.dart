@@ -69,9 +69,11 @@ void main() {
       .firstWhere((a) => a.type == AccountType.cash)
       .id;
 
-  /// Ram owes 500; my UPI ID is set.
+  /// Ram owes 500; my PayPal ID is set. An old UPI ID is stored too (from
+  /// an older install or backup) and must never surface.
   Future<int> ramOwes500({String? phone}) async {
-    await db.setMyUpiId('yash@okhdfc');
+    await db.setMyUpiId('yash@bank');
+    await db.setMyPaypal('yashp');
     await db.setMyUpiName('Yash');
     final id = await db.addPerson('Ram', phone: phone);
     await db.addPersonEntry(
@@ -110,9 +112,11 @@ void main() {
     });
   });
 
-  test('PaymentQr: my UPI ID with what is owed, and nothing when nothing '
-      'is', () async {
-    await db.setMyUpiId('yash@okhdfc');
+  test('PaymentQr: my payment ID with what is owed, never UPI, and nothing '
+      'when nothing is', () async {
+    // Old UPI data, still switched on, from an older install or backup.
+    await db.setMyUpiId('yash@bank');
+    await db.setUpiEnabled(true);
     await db.setMyUpiName('Yash');
     await db.setMyPaypal('yashp');
     final container = ProviderContainer(
@@ -122,28 +126,13 @@ void main() {
     await container.read(settingsProvider.future);
 
     final options = PaymentQr.optionsFor(container, Money.fromRupees(500));
-    expect(options.map((o) => o.method), ['UPI', 'PayPal']);
-    final upi = Uri.parse(options.first.link);
-    expect(upi.scheme, 'upi');
-    expect(upi.host, 'pay');
-    expect(upi.queryParameters['pa'], 'yash@okhdfc');
-    expect(upi.queryParameters['pn'], 'Yash');
-    expect(upi.queryParameters['am'], '500.00');
-    expect(options.first.payTo, 'Yash');
+    expect(options.map((o) => o.method), ['PayPal']);
+    expect(options.single.id, 'paypal.me/yashp');
+    expect(options.single.link, isNot(startsWith('upi:')));
+    expect(options.single.payTo, 'Yash');
 
     expect(PaymentQr.optionsFor(container, const Money.zero()), isEmpty);
     expect(PaymentQr.optionsFor(container, Money.fromRupees(-20)), isEmpty);
-
-    await db.setUpiEnabled(false);
-    await container.read(settingsProvider.future);
-    await Future<void>.delayed(const Duration(milliseconds: 50));
-    expect(
-      PaymentQr.optionsFor(
-        container,
-        Money.fromRupees(500),
-      ).map((o) => o.method),
-      ['PayPal'],
-    );
   });
 
   test('PersonShare.message speaks from the sender', () async {
@@ -159,13 +148,13 @@ void main() {
       "Hi Ram, here's where we stand: you owe me Rp500.",
     );
     final qr = PaymentQr(
-      method: 'UPI',
-      id: 'yash@okhdfc',
-      link: 'upi://pay?pa=yash@okhdfc',
+      method: 'PayPal',
+      id: 'paypal.me/yashp',
+      link: 'https://paypal.me/yashp',
       amount: Money.fromRupees(500),
-      hint: 'Scan with any UPI app',
+      hint: 'Scan with your phone camera',
     );
-    expect(share.message(qr: qr), endsWith('Scan the QR to pay by UPI.'));
+    expect(share.message(qr: qr), endsWith('Scan the QR to pay by PayPal.'));
   });
 
   test('SharePeriod.custom labels with the year only where it differs', () {
@@ -195,11 +184,11 @@ void main() {
       balance: Money.fromRupees(500),
     );
     final qr = PaymentQr(
-      method: 'UPI',
-      id: 'yash@okhdfc',
-      link: 'upi://pay?pa=yash%40okhdfc&am=500.00',
+      method: 'PayPal',
+      id: 'paypal.me/yashp',
+      link: 'https://paypal.me/yashp/500',
       amount: Money.fromRupees(500),
-      hint: 'Scan with any UPI app',
+      hint: 'Scan with your phone camera',
       payTo: 'Yash',
     );
     final plain = await buildPersonStatementPdf(share, SharePeriod.allTime);
@@ -240,11 +229,11 @@ void main() {
                   period: SharePeriod.allTime,
                   tone: tone,
                   qr: PaymentQr(
-                    method: 'UPI',
-                    id: 'a-very-long-upi-handle-for-testing@okhdfcbank',
-                    link: 'upi://pay?pa=yash%40okhdfc&am=500.00',
+                    method: 'PayPal',
+                    id: 'paypal.me/a-very-long-paypal-handle-for-testing',
+                    link: 'https://paypal.me/yashp/500',
                     amount: Money.fromRupees(12345678.9),
-                    hint: 'Scan with any UPI app',
+                    hint: 'Scan with your phone camera',
                     payTo: 'Ramchandra Venkataraman Subramanian',
                   ),
                 ),
@@ -332,14 +321,15 @@ void main() {
 
       await openShare(tester, ram);
       expect(find.text('SCAN TO PAY'), findsOneWidget);
-      expect(find.text('UPI QR'), findsOneWidget);
+      expect(find.text('PayPal QR'), findsOneWidget);
+      expect(find.text('UPI QR'), findsNothing);
       expect(find.text('WhatsApp'), findsOneWidget);
       expect(find.text('Messages'), findsOneWidget);
       expect(find.text('More'), findsOneWidget);
 
       // One payment method: the pill just turns the QR off and on.
-      await tester.ensureVisible(find.text('UPI QR'));
-      await tester.tap(find.text('UPI QR'));
+      await tester.ensureVisible(find.text('PayPal QR'));
+      await tester.tap(find.text('PayPal QR'));
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.text('SCAN TO PAY'), findsNothing);
       await tester.tap(find.text('No QR'));
@@ -349,7 +339,7 @@ void main() {
       await tester.tap(find.text('PDF'));
       await crossFade(tester);
       expect(find.text('SCAN TO PAY'), findsOneWidget);
-      expect(find.text('UPI · yash@okhdfc'), findsOneWidget);
+      expect(find.text('PayPal · paypal.me/yashp'), findsOneWidget);
       expect(find.text('Dark'), findsNothing);
 
       await tester.tap(find.text('WhatsApp'));
@@ -365,7 +355,7 @@ void main() {
       expect(file.mimeType, 'application/pdf');
       expect(file.name, endsWith('.pdf'));
       expect(text, contains('you owe me Rp500.'));
-      expect(text, contains('Scan the QR to pay by UPI.'));
+      expect(text, contains('Scan the QR to pay by PayPal.'));
 
       final format = await tester.runAsync(
         () async => (await db.getSettings()).shareFormat,
@@ -393,18 +383,18 @@ void main() {
       await unmount(tester);
     });
 
-    testWidgets('no UPI ID yet: a hint where the QR pill would be', (
-      tester,
-    ) async {
+    testWidgets('no payment ID yet: a hint where the QR pill would be, even '
+        'with an old UPI ID stored', (tester) async {
       final ram = (await tester.runAsync(() async {
         final id = await ramOwes500();
-        await db.setMyUpiId(null);
+        await db.setMyPaypal(null);
         return id;
       }))!;
       await openShare(tester, ram);
       expect(find.text('UPI QR'), findsNothing);
+      expect(find.text('PayPal QR'), findsNothing);
       expect(find.text('No QR'), findsNothing);
-      expect(find.textContaining('Add your UPI ID'), findsOneWidget);
+      expect(find.textContaining('Add a payment ID'), findsOneWidget);
       await unmount(tester);
     });
 

@@ -31,7 +31,6 @@ void main() {
       'notifications': PlatformFeatures.notifications,
       'biometrics': PlatformFeatures.biometrics,
       'contacts': PlatformFeatures.contacts,
-      'ussdPay': PlatformFeatures.ussdPay,
     };
     expect([
       for (final MapEntry(:key, :value) in features.entries)

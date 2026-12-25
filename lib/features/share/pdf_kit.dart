@@ -214,8 +214,7 @@ class PdfKit {
       children: [
         pw.Expanded(
           child: pw.Text(
-            'Made on-device with ${AppInfo.name} · '
-            '${AppInfo.websiteUrl.replaceFirst('https://', '')}',
+            'Made on-device with ${AppInfo.name}',
             style: style(size: 7.5, color: faint),
           ),
         ),

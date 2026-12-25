@@ -10,7 +10,7 @@ void main() {
 
   test('a new correction is pending until marked sent', () async {
     final id = await db.addOcrCorrection(
-      appLabel: 'PhonePe',
+      appLabel: 'GoPay',
       country: 'India',
       rawOcrText: 'Payment successful\n₹500\nTo John Doe',
       wasCorrect: false,

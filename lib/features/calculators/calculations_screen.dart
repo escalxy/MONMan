@@ -52,9 +52,9 @@ class CalculationsScreen extends ConsumerWidget {
               clipBehavior: Clip.antiAlias,
               child: AppListTile(
                 leading: const AppIcon(Icons.public_rounded),
-                title: const Tr('Kalkulator Indonesia'),
+                title: const Tr('Indonesia calculators'),
                 subtitle: Tr(
-                  'PPh 21, PPN dan deposito tampil ketika mata uang kamu adalah Rp.',
+                  'PPh 21, PPN and deposit calculators show when your currency is Rp.',
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: cs.onSurfaceVariant,
                   ),

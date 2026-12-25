@@ -21,13 +21,15 @@ const _revolutCountries = {
   'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'GB', 'CH',
 };
 
-/// [PaymentDefaults] for the ISO country [code]. UPI is India's; Venmo and
-/// Cash App are US-only; Revolut is European. PayPal works almost
-/// everywhere except for person-to-person payments inside India.
+/// [PaymentDefaults] for the ISO country [code]. Venmo and Cash App are
+/// US-only; Revolut is European. PayPal works almost everywhere except for
+/// person-to-person payments inside India. UPI is never switched on: MONMan
+/// no longer offers it (the `upi` field and its settings column stay only
+/// so older data and backups keep loading).
 PaymentDefaults paymentDefaultsFor(String code) {
   final c = code.toUpperCase();
   return (
-    upi: c == 'IN',
+    upi: false,
     paypal: c != 'IN',
     venmo: c == 'US',
     cashapp: c == 'US',
@@ -35,8 +37,8 @@ PaymentDefaults paymentDefaultsFor(String code) {
   );
 }
 
-/// India's own tools — the income-tax calculator, UPI's *99#, Tally
-/// export and the like — are on for India.
+/// Whether [countryCode] is India — today only decides whether the
+/// Settings → Country dialog mentions voice add (see [voiceAddCountries]).
 bool isIndia(String? countryCode) => countryCode?.toUpperCase() == 'IN';
 
 /// Countries voice add understands. Its phrases (see `voice_parser.dart`)

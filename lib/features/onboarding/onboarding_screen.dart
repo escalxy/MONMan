@@ -180,7 +180,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       final choice = _currencyChoice;
       if (choice != null) await db.setCurrencyCode(choice.currency.code);
       // The country itself, too — it picks which country-specific features
-      // start on (UPI for India, Venmo for the US…; see setCountry).
+      // start on (Venmo for the US, Revolut in Europe…; see setCountry).
       final country = choice?.country;
       if (country != null) await db.setCountry(country.code);
       await db.markOnboarded();

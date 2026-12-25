@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/branding/app_info.dart';
 import '../../../core/widgets/app_surfaces.dart';
 import '../../../data/database.dart';
 import '../../../data/providers.dart';
@@ -37,10 +36,10 @@ class OcrCorrectionScreen extends ConsumerWidget {
               padding: const EdgeInsets.all(16),
               child: Text(
                 'Optional and entirely on-device. Pick a screenshot to see '
-                "what OCR reads and mark whether it's right. Sharing a "
-                'correction hands over only the extracted text — never the '
-                'image — to ${AppInfo.feedbackEmail}, and only if you tap '
-                'the button below.',
+                "what OCR reads and mark whether it's right. Sharing "
+                'corrections hands over only the extracted text — never the '
+                'image — to the app you pick, and only if you tap the button '
+                'below.',
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
@@ -115,14 +114,14 @@ class OcrCorrectionScreen extends ConsumerWidget {
                     final messenger = ScaffoldMessenger.of(context);
                     final ids = pending.map((r) => r.id).toList();
                     try {
-                      await sendOcrCorrections(pending);
+                      await shareOcrCorrections(pending);
                     } catch (_) {
                       messenger
                         ..hideCurrentSnackBar()
                         ..showSnackBar(
                           const SnackBar(
                             content: Text(
-                              "Couldn't open anything to send this — your "
+                              "Couldn't open the share sheet — your "
                               'corrections are still saved, try again later.',
                             ),
                           ),
@@ -133,11 +132,11 @@ class OcrCorrectionScreen extends ConsumerWidget {
                     messenger
                       ..hideCurrentSnackBar()
                       ..showSnackBar(
-                        const SnackBar(content: Text('Opened for sending')),
+                        const SnackBar(content: Text('Opened for sharing')),
                       );
                   },
                   child: Text(
-                    'Send ${pending.length} correction'
+                    'Share ${pending.length} correction'
                     '${pending.length == 1 ? '' : 's'}',
                   ),
                 ),

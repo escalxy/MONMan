@@ -1782,7 +1782,7 @@ class _TxCard extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: 10),
-                      // A crore-sized amount would otherwise size this column to
+                      // A very large amount would otherwise size this column to
                       // its natural width and shove the card off the screen. Cap
                       // it, and let anything longer scale down instead.
                       ConstrainedBox(

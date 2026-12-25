@@ -37,7 +37,7 @@ SHOTS = [
     ("5_persons", "persons", "Know who\nowes whom.",
      "Lend, borrow, split with a group, and settle up."),
     ("6_stats", "stats", "Your money,\nat a glance.",
-     "XPENC Score, cash flow and spending, month by month."),
+     "MONMan Score, cash flow and spending, month by month."),
     ("7_calendar", "calendar", "Bills and paydays,\non a calendar.",
      "Auto payments, reminders and each day’s money in and out."),
 ]

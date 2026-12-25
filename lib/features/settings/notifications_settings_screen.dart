@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/connector/dues/dues_feed.dart';
 import '../../core/platform/platform_features.dart';
 import '../../core/widgets/app_surfaces.dart';
 import '../../data/database.dart';
@@ -151,53 +150,7 @@ class NotificationsSettingsScreen extends ConsumerWidget {
               ),
             ),
           ],
-          // PLANR is offline too; Connector carries the dues across.
-          if (PlatformFeatures.connectorFriendsApp) ...[
-            const SizedBox(height: 12),
-            AppCard(
-              child: AppSwitchListTile(
-                contentPadding: const EdgeInsets.symmetric(horizontal: 16),
-                secondary: const AppIcon(Icons.event_available_outlined),
-                title: const Tr('Send dues to PLANR'),
-                subtitle: Tr(
-                  'Reminders, bills, card bills and money lent show up as '
-                  'reminders in PLANR, passed on by the Connector app on '
-                  'this phone. Only names, amounts and dates — never '
-                  'balances.',
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: cs.onSurfaceVariant,
-                  ),
-                ),
-                value: ref.watch(shareDuesWithPlanrProvider),
-                onChanged: (v) => _toggleShareDues(context, ref, v),
-              ),
-            ),
-          ],
         ],
-      ),
-    );
-  }
-
-  Future<void> _toggleShareDues(
-    BuildContext context,
-    WidgetRef ref,
-    bool value,
-  ) async {
-    final db = ref.read(dbProvider);
-    await db.setShareDuesWithPlanr(value);
-    if (!value) {
-      // Connector drops them, and PLANR clears its XPENC reminders.
-      await DuesBridge.send(null);
-      return;
-    }
-    final sent = await publishDues(db);
-    if (sent || !context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Tr(
-          'Install or update the Connector app — it carries your dues to '
-          'PLANR. MONMan sends them as soon as it can.',
-        ),
       ),
     );
   }

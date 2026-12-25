@@ -15,7 +15,7 @@ void main() {
   setUp(() => db = AppDatabase(NativeDatabase.memory()));
   tearDown(() => db.close());
 
-  RawMessage m(String body, {String sender = 'AD-IPPBNK', int hoursAgo = 2}) =>
+  RawMessage m(String body, {String sender = 'BCA', int hoursAgo = 2}) =>
       RawMessage(
         body: body,
         sender: sender,
@@ -29,9 +29,9 @@ void main() {
       );
 
   Future<int> bankWithLast4(String last4) => db.addAccount(
-        name: 'IPPB',
+        name: 'BCA',
         type: AccountType.bank,
-        bankName: 'India Post Payments Bank',
+        bankName: 'BCA',
         last4: last4,
         colorValue: 0,
         iconKey: 'bank',
@@ -202,7 +202,7 @@ void main() {
       final r = await svc([
         RawMessage(
           body: 'Rs.320 debited at SWIGGY',
-          sender: 'AD-IPPBNK',
+          sender: 'BCA',
           receivedAt: now.subtract(const Duration(hours: 1)),
         ),
       ]).scan();
@@ -238,7 +238,7 @@ void main() {
         // The UPI app's own SMS for the same payment, one minute later.
         RawMessage(
           body: 'Rs.320.00 debited from A/c XX1234 at SWIGGY. Ref no 998877665544',
-          sender: 'VM-IPPBNK',
+          sender: 'BCA-INFO',
           receivedAt: now.subtract(const Duration(hours: 2, minutes: -1)),
         ),
       ]).scan();
@@ -268,18 +268,18 @@ void main() {
     test('the sender codes reach the source', () async {
       final source = FakeMessageSource([m(swiggy)]);
       await CaptureService(db: db, source: source).scan();
-      expect(source.lastSenders, containsAll(['IPPBNK', 'HDFCBK', 'FEDBNK']));
+      expect(source.lastSenders, containsAll(['BCA', 'BRI', 'DANA']));
     });
 
     test("a bank's adverts (-P) are never read", () async {
-      final r = await svc([m(swiggy, sender: 'AD-IPPBNK-P')]).scan();
+      final r = await svc([m(swiggy, sender: 'BCA-P')]).scan();
       expect(r.ingested, 0);
       expect(r.skippedSender, 1);
     });
 
     test('a switched-off bank is skipped', () async {
       for (final rule in await db.watchSenderRules().first) {
-        if (rule.bankName == 'India Post Payments Bank') {
+        if (rule.bankName == 'BCA') {
           await db.setSenderRuleEnabled(rule.id, false);
         }
       }
@@ -298,10 +298,10 @@ void main() {
     });
 
     test('a sender the user adds is read, its recent past too', () async {
-      final federal =
+      final newBank =
           'Debited Rs 274.00 from a/c X9115 on 24Nov26 19:33 via UPI to '
-          'SNAPMINT FIN. Ref 632819821711.Bal Rs 669.95. -Federal Bank';
-      final service = svc([m(federal, sender: 'AX-NEWBNK-S', hoursAgo: 48)]);
+          'SNAPMINT FIN. Ref 632819821711.Bal Rs 669.95. -New Bank';
+      final service = svc([m(newBank, sender: 'AX-NEWBNK-S', hoursAgo: 48)]);
       await db.setLastMessageScanAt(now.subtract(const Duration(hours: 1)));
       expect((await service.scan()).ingested, 0);
 
@@ -314,12 +314,12 @@ void main() {
     test('adding a code that exists switches it on instead of duplicating',
         () async {
       final rules = await db.watchSenderRules().first;
-      final hdfc = rules.firstWhere((r) => r.senderPattern == 'HDFCBK');
-      await db.setSenderRuleEnabled(hdfc.id, false);
-      final id = await db.addSenderRule('JD-HDFCBK-S', 'HDFC');
-      expect(id, hdfc.id);
+      final bca = rules.firstWhere((r) => r.senderPattern == 'BCA');
+      await db.setSenderRuleEnabled(bca.id, false);
+      final id = await db.addSenderRule('AX-BCA-S', 'BCA');
+      expect(id, bca.id);
       final after = await db.watchSenderRules().first;
-      expect(after.where((r) => r.senderPattern == 'HDFCBK'), hasLength(1));
+      expect(after.where((r) => r.senderPattern == 'BCA'), hasLength(1));
       expect(after.firstWhere((r) => r.id == id).enabled, isTrue);
     });
 

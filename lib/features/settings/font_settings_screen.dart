@@ -254,7 +254,7 @@ class _PreviewCard extends StatelessWidget {
             ),
             const SizedBox(height: 10),
             Text(
-              '- ₹1,240.00',
+              '- Rp1.240.000',
               style: theme.textTheme.headlineSmall?.copyWith(
                 color: cs.error,
                 fontWeight: FontWeight.w700,

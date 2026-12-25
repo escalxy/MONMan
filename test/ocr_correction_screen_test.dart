@@ -52,16 +52,17 @@ void main() {
 
     expect(find.text('No corrections yet'), findsOneWidget);
     expect(find.textContaining('Send'), findsNothing);
+    expect(find.textContaining('Share'), findsNothing);
 
     await unmount(tester);
   });
 
-  testWidgets('lists a pending correction and offers Send', (tester) async {
+  testWidgets('lists a pending correction and offers Share', (tester) async {
     await tester.runAsync(
       () => db.addOcrCorrection(
-        appLabel: 'PhonePe',
-        country: 'India',
-        rawOcrText: 'Payment successful\n₹500\nTo John Doe',
+        appLabel: 'GoPay',
+        country: 'Indonesia',
+        rawOcrText: 'Payment successful\nRp500\nTo John Doe',
         wasCorrect: false,
         extractedAmount: '500',
         extractedPayee: 'John Doe',
@@ -71,8 +72,10 @@ void main() {
 
     await pumpScreen(tester);
 
-    expect(find.text('PhonePe'), findsOneWidget);
-    expect(find.textContaining('Send 1 correction'), findsOneWidget);
+    expect(find.text('GoPay'), findsOneWidget);
+    expect(find.textContaining('Share 1 correction'), findsOneWidget);
+    // No pre-filled recipient: the user picks the app in the share sheet.
+    expect(find.textContaining('@'), findsNothing);
 
     await unmount(tester);
   });
@@ -93,6 +96,7 @@ void main() {
 
     expect(find.text('SENT'), findsOneWidget);
     expect(find.textContaining('Send'), findsNothing);
+    expect(find.textContaining('Share'), findsNothing);
 
     await unmount(tester);
   });

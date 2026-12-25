@@ -45,7 +45,7 @@ void main() {
       ))!.firstWhere((a) => a.type == AccountType.cash);
       final billsCategory = (await tester.runAsync(
         () => db.watchCategories(CategoryKind.expense).first,
-      ))!.firstWhere((c) => c.name == 'Bills');
+      ))!.firstWhere((c) => c.name == 'Phone & Internet');
 
       final today = DateTime.now();
       await tester.runAsync(

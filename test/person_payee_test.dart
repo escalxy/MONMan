@@ -117,7 +117,7 @@ void main() {
     final cash = await cashId();
     final p = await db.addPerson('Friend');
     final salary = (await db.watchCategories(CategoryKind.income).first)
-        .firstWhere((c) => c.name == 'Salary')
+        .firstWhere((c) => c.name == 'Part-time Job')
         .id;
     await db.addPersonEntry(
       personId: p,

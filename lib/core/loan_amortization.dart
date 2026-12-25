@@ -1,8 +1,8 @@
 import 'money.dart';
 
 /// Reducing-balance (diminishing) EMI amortization math for the loan
-/// module — the same method virtually every Indian bank loan
-/// (home/personal/car/gold) actually uses: interest each period is charged
+/// module — the same method an annuity bank loan (KPR, effective-rate
+/// personal/car loans) actually uses: interest each period is charged
 /// only on whatever principal is still outstanding, not on the original
 /// amount for the whole tenure (that would be a flat-rate loan, not
 /// supported here).

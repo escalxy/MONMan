@@ -63,7 +63,7 @@ void main() {
       expect(find.text('TAX'), findsOneWidget);
       // Outside Rp the page shows where the Indonesia-only tools went.
       expect(
-        find.text('Kalkulator Indonesia'),
+        find.text('Indonesia calculators'),
         indonesia ? findsNothing : findsOneWidget,
       );
     });

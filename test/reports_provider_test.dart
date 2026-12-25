@@ -55,7 +55,7 @@ void main() {
 
     final cash = (await db.watchAccounts().first).single.id;
     final salary = (await db.watchCategories(CategoryKind.income).first)
-        .firstWhere((c) => c.name == 'Salary')
+        .firstWhere((c) => c.name == 'Part-time Job')
         .id;
     final food = (await db.watchCategories(CategoryKind.expense).first)
         .firstWhere((c) => c.name == 'Food')
@@ -148,7 +148,7 @@ void main() {
     test('reflects this month regardless of selectedMonthProvider', () async {
       final cash = (await db.watchAccounts().first).single.id;
       final salary = (await db.watchCategories(CategoryKind.income).first)
-          .firstWhere((c) => c.name == 'Salary')
+          .firstWhere((c) => c.name == 'Part-time Job')
           .id;
       final food = (await db.watchCategories(CategoryKind.expense).first)
           .firstWhere((c) => c.name == 'Food')

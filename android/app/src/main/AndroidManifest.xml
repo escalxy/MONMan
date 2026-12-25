@@ -101,7 +101,7 @@
             </intent-filter>
             <!-- Puts MONMan in the system Share sheet for plain text (a bank
                  SMS, see share_intake.dart and GitHub #26) and for images (a
-                 PhonePe/GPay/Paytm "payment successful" screenshot, OCR'd
+                 GPay-style "payment successful" screenshot, OCR'd
                  on-device with Tesseract — see message_capture/ocr_service.dart,
                  parser/screenshot_parser.dart and GitHub #25/#57). Both needing
                  no extra Android permission. Two <data> tags in one filter,

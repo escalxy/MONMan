@@ -67,12 +67,9 @@ Future<void> seedDemoLedger(
   await db.setCurrencyCode('INR');
   await db.setThemeName(theme);
   await db.setAppMode(AppMode.pro);
-  // So a person's Request / Pay buttons show as usable.
+  // The user's own name, for shared statements.
   await db.update(db.settings).write(
-    const SettingsCompanion(
-      myUpiId: Value('aarav.sharma@okbank'),
-      myUpiName: Value('Aarav Sharma'),
-    ),
+    const SettingsCompanion(myUpiName: Value('Aarav Sharma')),
   );
 
   final accs = await db.select(db.accounts).get();
@@ -114,24 +111,24 @@ Future<void> seedDemoLedger(
     AccountsCompanion(openingBalance: Value(_rs(2800))),
   );
   final hdfc = await db.addAccount(
-    name: 'HDFC Salary', type: AccountType.bank, bankName: 'HDFC Bank',
+    name: 'BCA Salary', type: AccountType.bank, bankName: 'BCA',
     last4: '4821', colorValue: 0xFF1D4ED8, iconKey: 'bank',
     openingBalance: _rs(68450));
   final sbi = await db.addAccount(
-    name: 'SBI Savings', type: AccountType.bank, bankName: 'State Bank of India',
+    name: 'BRI Savings', type: AccountType.bank, bankName: 'BRI',
     last4: '0937', colorValue: 0xFF0891B2, iconKey: 'bank',
     openingBalance: _rs(196500));
   await db.addAccount(
-    name: 'HDFC Debit', type: AccountType.card, cardKind: CardKind.debit,
+    name: 'BCA Debit', type: AccountType.card, cardKind: CardKind.debit,
     linkedAccountId: hdfc, last4: '4821', colorValue: 0xFF1D4ED8,
     iconKey: 'card', openingBalance: const Money.zero());
   final card = await db.addAccount(
-    name: 'ICICI Credit Card', type: AccountType.card, cardKind: CardKind.credit,
-    bankName: 'ICICI Bank', last4: '7730', colorValue: 0xFFEA580C,
+    name: 'Mandiri Credit Card', type: AccountType.card, cardKind: CardKind.credit,
+    bankName: 'Mandiri', last4: '7730', colorValue: 0xFFEA580C,
     iconKey: 'card', openingBalance: _rs(-6240));
   await db.upsertCreditCardDetails(accountId: card, statementDay: 18, dueDay: 5);
   final wallet = await db.addAccount(
-    name: 'Paytm Wallet', type: AccountType.prepaidBalance,
+    name: 'GoPay', type: AccountType.prepaidBalance,
     colorValue: 0xFF0EA5E9, iconKey: 'prepaid_balance', openingBalance: _rs(650));
 
   // Goals & loan (the app makes the backing accounts itself).
@@ -279,8 +276,8 @@ Future<void> seedDemoLedger(
   await spend(health, 1200, hdfc, at(0, 20, 11), note: 'Dentist');
 
   // ── People & dues ─────────────────────────────────────────────────────────
-  final rohan = await db.addPerson('Rohan Mehta', upiId: 'rohan.m@okbank', phone: '98200 11223');
-  final priya = await db.addPerson('Priya Nair', upiId: 'priyanair@okbank');
+  final rohan = await db.addPerson('Rohan Mehta', phone: '98200 11223');
+  final priya = await db.addPerson('Priya Nair');
   final kabir = await db.addPerson('Kabir Singh');
   final ananya = await db.addPerson('Ananya Iyer');
   await db.addPersonEntry(personId: rohan, direction: PersonDirection.theyOwe,

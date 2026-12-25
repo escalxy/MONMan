@@ -136,7 +136,7 @@ const _whatsNewEntries = <WhatsNewEntry>[
     icon: Icons.folder_outlined,
     title: 'Pick your backup folder',
     location: 'Backup & Restore → Backup folder',
-    description: 'Any folder inside Download, like Download/backup/xpenc.',
+    description: 'Any folder inside Download, like Download/backup/monman.',
   ),
   WhatsNewEntry(
     icon: Icons.translate_rounded,
@@ -200,8 +200,7 @@ const _whatsNewEntries = <WhatsNewEntry>[
     location: 'Categories → Category templates',
     description:
         'Send your category structure as a file, import one someone shared, '
-        'or start from the ready-made 50/30/20 — Needs and Wants. More '
-        'templates, from the community too, are on xpenc.in/templates.',
+        'or start from the ready-made 50/30/20 — Needs and Wants.',
   ),
   WhatsNewEntry(
     icon: Icons.notifications_active_outlined,
@@ -242,7 +241,7 @@ const _whatsNewEntries = <WhatsNewEntry>[
     description:
         'Slide between Image and PDF, pick the period, then send it straight '
         'into their WhatsApp or Messages chat. When they owe you, a QR of '
-        'your UPI ID with the amount lets them scan and pay.',
+        'your payment ID with the amount lets them scan and pay.',
   ),
   WhatsNewEntry(
     icon: Icons.trending_up_rounded,
@@ -302,16 +301,6 @@ const _whatsNewEntries = <WhatsNewEntry>[
         'Backups no longer hold your PIN, recovery phrase or authenticator '
         'secret, and importing another phone’s backup keeps this phone’s '
         'own PIN length — so your PIN always still types.',
-  ),
-  WhatsNewEntry(
-    icon: Icons.laptop_outlined,
-    title: 'MONMan on a computer',
-    location: 'xpenc.in/web',
-    description:
-        'A preview of MONMan in your browser — offline, your data stays in '
-        'that browser. Bring a phone backup over with Import from file, or '
-        'turn on Connector there (Settings → Connector) to keep it in sync '
-        'with your phones.',
   ),
   WhatsNewEntry(
     icon: Icons.beach_access_outlined,
@@ -474,15 +463,6 @@ const _whatsNewEntries = <WhatsNewEntry>[
         'the emoji you’ve used stay one tap away for the next one.',
   ),
   WhatsNewEntry(
-    icon: Icons.phone_iphone_outlined,
-    title: 'MONMan on iPhone',
-    location: 'xpenc.in/ios',
-    description:
-        'The same app, now on iPhone through SideStore or AltStore. A '
-        'backup made here restores there and the other way round, so '
-        'switching phones doesn’t mean starting over.',
-  ),
-  WhatsNewEntry(
     icon: Icons.ios_share_rounded,
     title: 'Share as a PDF or an image',
     location: 'A transaction, person or group → Share',
@@ -631,19 +611,18 @@ const _whatsNewEntries = <WhatsNewEntry>[
     title: 'Calculators (Beta)',
     location: 'More → Calculators',
     description:
-        'Deposito & tabungan berjangka dengan pajak bunga final 20%, '
-        'cicilan pinjaman (bunga flat atau efektif) lengkap dengan jadwal '
-        'per tahun dan hemat pelunasan awal, SIP & sekali bayar dengan '
-        'kenaikan tahunan, serta PPh 21 dan PPN untuk pengguna Indonesia. '
-        'Hasil langsung berubah saat kamu mengetik.',
+        'Time deposits and recurring savings with the final 20% interest '
+        'tax, loan EMI (flat or effective rate) with a yearly schedule and '
+        'prepayment savings, SIP & lumpsum with a yearly step-up, plus '
+        'PPh 21 and PPN for Indonesian users. Results update as you type.',
   ),
   WhatsNewEntry(
     icon: Icons.tune_rounded,
     title: 'Correct a balance',
     location: 'Accounts → an account → ✎ next to the balance',
     description:
-        'App says ₹100 in cash but your wallet has ₹75? Enter what you '
-        'really have and the difference is saved as one "Correction" — no '
+        'App says Rp100.000 in cash but your wallet has Rp75.000? Enter '
+        'what you really have and the difference is saved as one "Correction" — no '
         'made-up payment, and your history stays as it was. Corrections never '
         'count as money in or out, but they lower the MONMan Score\'s '
         'Tracking habit, so logging as you go still pays off.',

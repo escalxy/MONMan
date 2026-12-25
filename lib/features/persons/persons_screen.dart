@@ -134,7 +134,6 @@ class _PersonsScreenState extends ConsumerState<PersonsScreen>
 
   @override
   Widget build(BuildContext context) {
-    final ussdPayEnabled = ref.watch(ussdPayEnabledProvider);
     // Kept loaded while the list is up, so holding a person knows at once
     // whether to offer "Link Connector friend".
     ref.watch(connectorFriendsProvider);
@@ -218,12 +217,6 @@ class _PersonsScreenState extends ConsumerState<PersonsScreen>
                     ),
                   ),
                 ),
-              )
-            : _tabController.index == 0 && ussdPayEnabled
-            ? FloatingActionButton(
-                tooltip: tr('Pay without internet'),
-                onPressed: () => context.push('/persons/ussd-pay'),
-                child: const AppIcon(Icons.send_rounded),
               )
             : null,
       ),
@@ -502,7 +495,7 @@ class _PersonTile extends ConsumerWidget {
           ),
         ],
       ),
-      // A lakh-sized balance must shrink, not shove the name off the row.
+      // A very large balance must shrink, not shove the name off the row.
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -554,7 +547,7 @@ class _PersonTile extends ConsumerWidget {
         AppListTile(
           leading: const AppIcon(Icons.edit_outlined),
           title: const Tr('Edit'),
-          subtitle: const Tr('Name, UPI ID, phone and more.'),
+          subtitle: const Tr('Name, phone and more.'),
           onTap: () => Navigator.of(sheetContext).pop(_PersonAction.edit),
         ),
         // GitHub #167: hidden while contacts access is off.

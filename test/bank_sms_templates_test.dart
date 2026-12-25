@@ -5,9 +5,9 @@ import 'package:monman/features/message_capture/parser/bank_message.dart';
 import 'package:monman/features/message_capture/parser/bank_templates.dart';
 import 'package:monman/features/message_capture/parser/message_parser.dart';
 
-/// The bank formats people shared through GitHub's "Bank support" form,
-/// verbatim apart from their redaction placeholders (filled with made-up
-/// digits). If one of these stops parsing, that bank's users lose capture.
+/// Bank formats people shared through GitHub's "Bank support" form, with the
+/// bank and sender names anonymized and redaction placeholders filled with
+/// made-up digits. They cover the parser's generic English SMS handling.
 void main() {
   const parser = MessageParser();
 
@@ -21,13 +21,13 @@ void main() {
     return r as ParsedMessage;
   }
 
-  group('HDFC Bank (#165, JD-HDFCBK-S)', () {
-    const sender = 'JD-HDFCBK-S';
+  group('generic English bank SMS (#165)', () {
+    const sender = 'AX-BANKXX-S';
 
     test('UPI debit: "Sent Rs.… From … To …"', () {
       final p = parsed(
         'Sent Rs.232.00\n'
-        'From HDFC Bank A/C *4821\n'
+        'From XYZ Bank A/C *4821\n'
         'To SHARMA GENERAL STORE\n'
         'On 12/10/26\n'
         'Ref 629874512365\n'
@@ -46,7 +46,7 @@ void main() {
     test('UPI credit from a VPA', () {
       final p = parsed(
         'Credit Alert!\n'
-        'Rs.3500.00 credited to HDFC Bank A/c XX4821 on 13-10-26 from VPA '
+        'Rs.3500.00 credited to XYZ Bank A/c XX4821 on 13-10-26 from VPA '
         'rahul.k@okaxis (UPI 629874512399)',
         sender,
       );
@@ -58,13 +58,13 @@ void main() {
     });
   });
 
-  group('Federal Bank (#211, AX-FEDBNK-S / VM-FEDBNK-S)', () {
+  group('generic English bank SMS (#211)', () {
     test('UPI debit with balance', () {
       final p = parsed(
         'Debited Rs 274.00 from a/c X9115 on 24Nov26 19:33 via UPI to '
         'SNAPMINT FIN. Ref 632819821711.Bal Rs 669.95. Not you?Call '
-        '18004251199 -Federal Bank',
-        'AX-FEDBNK-S',
+        '18004251199 -XYZ Bank',
+        'AX-BANKXX-S',
       );
       expect(p.amount, Money.fromRupees(274));
       expect(p.direction, TxDirection.debit);
@@ -77,8 +77,8 @@ void main() {
     test('credit with a "BAL-Rs." balance', () {
       final p = parsed(
         'Dear Customer, Rs.20 credited to your A/c XX9115 on 23NOV2026 '
-        '14:25:13. BAL-Rs.1050.95-Federal Bank',
-        'VM-FEDBNK-S',
+        '14:25:13. BAL-Rs.1050.95-XYZ Bank',
+        'VM-BANKXX-S',
       );
       expect(p.amount, Money.fromRupees(20));
       expect(p.direction, TxDirection.credit);
@@ -90,8 +90,8 @@ void main() {
       final p = parsed(
         'Rs 1158 spent@ WWW AMAZON on 14OCT26 03:49 Bal Rs 4144.06 Ref '
         '831810. Not you? Call 18004251199/ SMS NO 9115 to 9895088888 '
-        '-Federal Bank',
-        'AX-FEDBNK-S',
+        '-XYZ Bank',
+        'AX-BANKXX-S',
       );
       expect(p.amount, Money.fromRupees(1158));
       expect(p.direction, TxDirection.debit);
@@ -103,26 +103,26 @@ void main() {
       final r = parse(
         'UPI ASPRESENTED mandate created towards Google Play till '
         '31-12-2036. Max amount Rs 2099.00. Ref: 667359969566. Not you? '
-        'Call 18004201199 -Federal Bank',
-        'AX-FEDBNK-S',
+        'Call 18004201199 -XYZ Bank',
+        'AX-BANKXX-S',
       );
       expect(r, isA<Rejected>());
     });
   });
 
   group('sender IDs', () {
-    test('TRAI suffixes still look like a bank', () {
-      expect(MessageParser.looksLikeBankSender('JD-HDFCBK-S'), isTrue);
-      expect(MessageParser.looksLikeBankSender('AX-FEDBNK-S'), isTrue);
-      expect(MessageParser.looksLikeBankSender('VM-SBIUPI-T'), isTrue);
+    test('prefixed senders with a type suffix still look like a bank', () {
+      expect(MessageParser.looksLikeBankSender('JD-BANKXX-S'), isTrue);
+      expect(MessageParser.looksLikeBankSender('AX-BANKYY-S'), isTrue);
+      expect(MessageParser.looksLikeBankSender('VM-BANKZZ-T'), isTrue);
     });
 
     test('the code is the fixed middle of a sender ID', () {
-      expect(senderCode('JD-HDFCBK-S'), 'HDFCBK');
-      expect(senderCode('VM-HDFCBK'), 'HDFCBK');
-      expect(senderCode('ax-fedbnk-s'), 'FEDBNK');
-      expect(normalizeSenderPattern(' AX-FEDBNK-S '), 'FEDBNK');
-      expect(normalizeSenderPattern('fedbnk'), 'FEDBNK');
+      expect(senderCode('JD-BANKXX-S'), 'BANKXX');
+      expect(senderCode('VM-BANKXX'), 'BANKXX');
+      expect(senderCode('ax-bankyy-s'), 'BANKYY');
+      expect(normalizeSenderPattern(' AX-BANKYY-S '), 'BANKYY');
+      expect(normalizeSenderPattern('bankyy'), 'BANKYY');
     });
 
     test('a phone number can never be tracked', () {
@@ -132,21 +132,21 @@ void main() {
     });
 
     test('tracked senders match, adverts never do', () {
-      expect(tracksSender('JD-HDFCBK-S', ['HDFCBK']), isTrue);
-      expect(tracksSender('AX-FEDBNK-T', ['FEDBNK']), isTrue);
-      expect(tracksSender('JD-HDFCBK-P', ['HDFCBK']), isFalse);
-      expect(tracksSender('AX-SWIGGY-S', ['HDFCBK', 'FEDBNK']), isFalse);
-      expect(tracksSender('9876543210', ['HDFCBK']), isFalse);
+      expect(tracksSender('JD-BANKXX-S', ['BANKXX']), isTrue);
+      expect(tracksSender('AX-BANKYY-T', ['BANKYY']), isTrue);
+      expect(tracksSender('JD-BANKXX-P', ['BANKXX']), isFalse);
+      expect(tracksSender('AX-SHOPXX-S', ['BANKXX', 'BANKYY']), isFalse);
+      expect(tracksSender('9876543210', ['BANKXX']), isFalse);
     });
 
-    test('the GitHub templates are seeded, with their issue', () {
-      expect(templateForSender('JD-HDFCBK-S')?.sharedIn, 165);
-      expect(templateForSender('AX-FEDBNK-S')?.bank, 'Federal Bank');
-      expect(templateForSender('AX-FEDBNK-S')?.sharedIn, 211);
-      expect(
-        kSeedSenderRules.map((r) => r.pattern),
-        containsAll(['HDFCBK', 'FEDBNK', 'IPPBNK', 'SBIUPI']),
-      );
+    test('Indonesian templates are seeded and no Indian bank remains', () {
+      final patterns = kSeedSenderRules.map((r) => r.pattern);
+      expect(patterns, containsAll(['BCA', 'DANA']));
+      for (final gone in ['HDFCBK', 'FEDBNK', 'IPPBNK', 'SBIINB']) {
+        expect(patterns, isNot(contains(gone)));
+      }
+      expect(templateForSender('JD-HDFCBK-S'), isNull);
+      expect(templateForSender('BCA')?.bank, 'BCA');
     });
   });
 }

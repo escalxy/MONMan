@@ -10,9 +10,9 @@ OcrCorrectionRow _row({
 }) => OcrCorrectionRow(
   id: 1,
   createdAt: DateTime(2026, 8, 14),
-  appLabel: 'PhonePe',
-  country: 'India',
-  rawOcrText: 'Payment successful\n₹500\nTo John Doe',
+  appLabel: 'GoPay',
+  country: 'Indonesia',
+  rawOcrText: 'Payment successful\nRp500\nTo John Doe',
   wasCorrect: wasCorrect,
   extractedAmount: '500',
   extractedDirection: 'debit',
@@ -31,8 +31,8 @@ void main() {
 
     expect(json['corrections'], hasLength(1));
     final entry = (json['corrections'] as List).single as Map;
-    expect(entry['appLabel'], 'PhonePe');
-    expect(entry['country'], 'India');
+    expect(entry['appLabel'], 'GoPay');
+    expect(entry['country'], 'Indonesia');
     expect(entry['wasCorrect'], false);
     expect((entry['extracted'] as Map)['payee'], 'John Doe');
     expect((entry['corrected'] as Map)['payee'], 'John D.');

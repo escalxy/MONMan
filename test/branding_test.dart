@@ -54,21 +54,25 @@ void main() {
 
     test('links point at the real profiles', () {
       expect(AppInfo.upstreamGithubUrl, 'https://github.com/PATILYASHH');
-      expect(AppInfo.linkedinUrl, 'https://www.linkedin.com/in/patilyasshh/');
-      expect(AppInfo.sponsorUrl, 'https://github.com/sponsors/PATILYASHH');
-      // The public repo and website — a wrong link here ships to every phone.
+      // The original repo (attribution) — a wrong link here ships to every
+      // phone.
       expect(AppInfo.repoUrl, 'https://github.com/PATILYASHH/XPENC');
-      expect(AppInfo.websiteUrl, 'https://xpenc.in');
+      // Issues and releases are MONMan's own.
+      expect(
+        AppInfo.issuesUrl,
+        startsWith('https://github.com/escalxy/MONMan/'),
+      );
+      expect(
+        AppInfo.releasesUrl,
+        startsWith('https://github.com/escalxy/MONMan/'),
+      );
     });
 
     test('every advertised link is an absolute https URL', () {
       for (final url in [
         AppInfo.githubUrl,
         AppInfo.upstreamGithubUrl,
-        AppInfo.linkedinUrl,
-        AppInfo.sponsorUrl,
         AppInfo.repoUrl,
-        AppInfo.websiteUrl,
         AppInfo.issuesUrl,
         AppInfo.releasesUrl,
         AppInfo.licenseUrl,
@@ -79,18 +83,14 @@ void main() {
       }
     });
 
-    test('advertised emails are plain addresses, not the internal account',
-        () {
-      for (final email in [AppInfo.feedbackEmail, AppInfo.personalEmail]) {
-        expect(email, contains('@'));
+    test('bug reports and releases never go to the original project', () {
+      for (final url in [AppInfo.issuesUrl, AppInfo.releasesUrl]) {
         expect(
-          email,
-          isNot(contains('banafintech')),
-          reason: 'public docs must never advertise the internal account '
-              'email',
+          url,
+          isNot(contains('PATILYASHH')),
+          reason: 'MONMan issues and APKs live on escalxy/MONMan',
         );
       }
-      expect(AppInfo.feedbackEmail, isNot(AppInfo.personalEmail));
     });
   });
 

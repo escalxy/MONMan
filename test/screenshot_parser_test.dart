@@ -28,7 +28,7 @@ RejectReason rejected(String body) {
 }
 
 void main() {
-  group('a PhonePe/GPay "payment successful" screenshot — money out', () {
+  group('a payment-app "payment successful" screenshot — money out', () {
     test('label and name on separate lines', () {
       final p = ok(
         'Payment Successful\n'
@@ -97,7 +97,7 @@ void main() {
   });
 
   test(
-    'a real PhonePe screenshot (GitHub #25) — no ₹ glyph, scrambled block '
+    'a real payment-app screenshot (GitHub #25) — no ₹ glyph, scrambled block '
     'order, an icon misread as a name, and a stray "Transaction Successful" '
     "that must not be mistaken for a reference number",
     () {
@@ -138,7 +138,7 @@ void main() {
   );
 
   test(
-    'a real Paytm screenshot — QR-merchant payment with no ₹ glyph at all, '
+    'a real payment-app screenshot — QR-merchant payment with no ₹ glyph at all, '
     'misread as a bare "T" glued onto the digits, and a "Notes:" label that '
     'must not be mistaken for a payee name',
     () {
@@ -212,7 +212,7 @@ void main() {
   );
 
   test(
-    'a real PhonePe screenshot — "transaction details" for money sent, '
+    'a real payment-app screenshot — "transaction details" for money sent, '
     'with no "sent"/"paid" verb anywhere, a masked account suffix that '
     'must not be mistaken for the amount, and a "Completed" status line '
     'that must not be mistaken for the reference',

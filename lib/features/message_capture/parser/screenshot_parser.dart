@@ -2,8 +2,8 @@ import '../../../core/money.dart';
 import '../../../data/tables.dart';
 import 'bank_message.dart';
 
-/// Parses OCR'd text from a shared payment-app screenshot (PhonePe/GPay/
-/// Paytm "payment successful"/"payment received" screens) on-device.
+/// Parses OCR'd text from a shared payment-app screenshot (GPay and
+/// other "payment successful"/"payment received" screens) on-device.
 ///
 /// Unlike [MessageParser] — which parses one prose sentence — the input here
 /// is scattered UI labels, one per line, in roughly screen order:
@@ -34,7 +34,7 @@ class ScreenshotParser {
     caseSensitive: false,
   );
 
-  /// A real PhonePe screenshot (GitHub #25) showed ML Kit dropping the ₹
+  /// A real payment-app screenshot (GitHub #25) showed ML Kit dropping the ₹
   /// glyph entirely — some apps render it as part of a styled icon/font
   /// rather than a recognisable text character, so ML Kit reads only the
   /// bare number. A short number alone on its own line, with no letters and
@@ -46,7 +46,7 @@ class ScreenshotParser {
   // a personal expense/income entry, tight enough to reject a bare
   // reference number if one is ever shown with no label at all.
 
-  /// A real Paytm screenshot showed ML Kit reading ₹ as a bare "T" glued
+  /// A real payment-app screenshot showed ML Kit reading ₹ as a bare "T" glued
   /// directly onto the digits with no space: "T20.00". One non-digit
   /// character immediately followed by a money-shaped number, alone on its
   /// own line — the same "glyph got mangled" failure as [_bareAmount], just
@@ -74,7 +74,7 @@ class ScreenshotParser {
     caseSensitive: false,
   );
 
-  /// GPay/PhonePe's "transaction details" screen sometimes carries no verb
+  /// A payment app's "transaction details" screen sometimes carries no verb
   /// at all — just `From <sender>` or `To <recipient>` as its own line, full
   /// stop (real screenshots showed both, with no "sent"/"received"/"paid"
   /// anywhere else in the OCR text). Anchored to actual line starts
@@ -168,7 +168,7 @@ class ScreenshotParser {
       if (parsed != null && parsed.isPositive) return parsed;
     }
     // Pass 3: a misread currency glyph glued onto the number, alone on its
-    // own line (see [_glyphPrefixedAmount] — a real Paytm screenshot showed
+    // own line (see [_glyphPrefixedAmount] — a real payment-app screenshot showed
     // "T20.00").
     for (final line in lines) {
       if (_amountNoise.hasMatch(line)) continue;
@@ -179,7 +179,7 @@ class ScreenshotParser {
     }
     // Pass 4: the same misread-glyph idea, but split across two lines
     // instead of glued — a short one-or-two-character artifact (the ₹ glyph
-    // landing alone, or — a real PhonePe screenshot showed this too — a
+    // landing alone, or — a real payment-app screenshot showed this too — a
     // contact avatar's initial letter) immediately followed by the bare
     // amount. Checked before the plain first-bare-number fallback below so
     // an unrelated short number earlier on screen (a masked account suffix)
@@ -231,7 +231,7 @@ class ScreenshotParser {
   String? _extractPayee(List<String> lines) {
     // Strategy 1: a label with the name right there on the same line
     // ("Paid to Swiggy", "From Samruddhi Patil") — unambiguous, so it
-    // outranks the adjacency guess below. This also covers GPay/PhonePe's
+    // outranks the adjacency guess below. This also covers a payment app's
     // "transaction details" screen, which sometimes carries no verb at all,
     // just a bare "From <sender>" / "To <recipient>" header line.
     for (final line in lines) {
@@ -269,7 +269,7 @@ class ScreenshotParser {
   String? _cleanPayee(String raw) {
     // A bare field label ("Notes:", "Transaction ID:") with nothing after
     // it on the line — never a name, even though it'll otherwise clean up
-    // fine (a real Paytm screenshot showed this sitting right before an
+    // fine (a real payment-app screenshot showed this sitting right before an
     // unrelated VPA and getting picked up as the payee).
     if (raw.trimRight().endsWith(':')) return null;
     final cleaned = raw.replaceAll(RegExp(r'[.,;:]+$'), '').trim();
@@ -290,7 +290,7 @@ class ScreenshotParser {
   /// rather than once over the whole joined body — matching within a single
   /// line only, on purpose, so a label with nothing after it can never
   /// accidentally swallow the start of the *next*, unrelated line (found
-  /// against a real screenshot, GitHub #25: "PhonePe Transaction ID" sitting
+  /// against a real screenshot, GitHub #25: "<App> Transaction ID" sitting
   /// right above an unrelated "Debited from" line).
   String? _extractReference(List<String> lines) {
     for (var i = 0; i < lines.length; i++) {

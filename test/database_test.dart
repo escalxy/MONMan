@@ -37,9 +37,70 @@ void main() {
 
       final income = await db.watchCategories(CategoryKind.income).first;
       final expense = await db.watchCategories(CategoryKind.expense).first;
-      expect(income.map((c) => c.name), contains('Salary'));
-      expect(expense.map((c) => c.name), contains('Rent'));
-      expect(expense.map((c) => c.name), contains('EMI'));
+      expect(income.map((c) => c.name), [
+        'Pocket Money',
+        'Scholarship',
+        'Part-time Job',
+        'Gift',
+        'Refund',
+      ]);
+      expect(income.every((c) => c.parentId == null), isTrue);
+
+      final parents = expense.where((c) => c.parentId == null).toList();
+      expect(parents.map((c) => c.name), [
+        'College',
+        'Food',
+        'Rent',
+        'Transport',
+        'Phone & Internet',
+        'Entertainment',
+        'Shopping',
+        'Health',
+      ]);
+      expect(expense, hasLength(29)); // 8 parents + 21 children
+      List<String> childrenOf(String parent) {
+        final id = parents.firstWhere((c) => c.name == parent).id;
+        return [
+          for (final c in expense)
+            if (c.parentId == id) c.name,
+        ];
+      }
+
+      expect(childrenOf('College'), [
+        'Fees',
+        'Books & Stationery',
+        'Exam Fees',
+        'Courses & Projects',
+      ]);
+      expect(childrenOf('Food'), [
+        'Canteen & Mess',
+        'Snacks & Coffee',
+        'Groceries',
+      ]);
+      expect(childrenOf('Rent'), ['Hostel & PG', 'Laundry']);
+      expect(childrenOf('Transport'), [
+        'Bus & Train Pass',
+        'Fuel',
+        'Cab & Auto',
+      ]);
+      expect(childrenOf('Phone & Internet'), [
+        'Mobile Recharge',
+        'Subscriptions',
+      ]);
+      expect(childrenOf('Entertainment'), [
+        'Movies',
+        'Outings & Trips',
+        'Gaming',
+      ]);
+      expect(childrenOf('Shopping'), ['Clothes', 'Gadgets']);
+      expect(childrenOf('Health'), ['Medicines', 'Gym']);
+
+      final pocket = income.first;
+      expect(pocket.iconKey, 'wallet');
+      expect(pocket.colorValue, 0xFF16A34A);
+      final gym = expense.firstWhere((c) => c.name == 'Gym');
+      expect(gym.iconKey, 'fitness');
+      expect(gym.colorValue, 0xFFF87171);
     });
   });
 
@@ -51,7 +112,7 @@ void main() {
         type: TxType.income,
         amount: Money.fromRupees(1000),
         accountId: cash,
-        categoryId: await incomeCategory('Salary'),
+        categoryId: await incomeCategory('Part-time Job'),
         date: DateTime(2026, 7, 1),
       );
       expect(await netWorth(), Money.fromRupees(1000));
@@ -598,7 +659,7 @@ void main() {
         type: TxType.income,
         amount: Money.fromRupees(1000),
         accountId: cash,
-        categoryId: await incomeCategory('Salary'),
+        categoryId: await incomeCategory('Part-time Job'),
         date: DateTime(2026, 7, 1),
       );
       final fob = await db.addAccount(
@@ -646,7 +707,7 @@ void main() {
           type: TxType.income,
           amount: Money.fromRupees(10000),
           accountId: cash,
-          categoryId: await incomeCategory('Salary'),
+          categoryId: await incomeCategory('Part-time Job'),
           date: DateTime(2026, 7, 1),
         );
         await db.addTransaction(
@@ -851,7 +912,7 @@ void main() {
       );
 
       final expenseCat = await expenseCategory('Shopping');
-      final incomeCat = await incomeCategory('Salary');
+      final incomeCat = await incomeCategory('Part-time Job');
       expect(
         () => db.addTransaction(
           type: TxType.expense,
@@ -1036,7 +1097,7 @@ void main() {
         type: TxType.income,
         amount: Money.fromRupees(2000),
         accountId: cash,
-        categoryId: await incomeCategory('Salary'),
+        categoryId: await incomeCategory('Part-time Job'),
         date: DateTime(2026, 7, 1),
       );
 
@@ -1205,7 +1266,7 @@ void main() {
 
     test('an income names a payee too (GitHub #62)', () async {
       final cash = await cashId();
-      final salary = await incomeCategory('Salary');
+      final salary = await incomeCategory('Part-time Job');
       final id = await db.addTransaction(
         type: TxType.income,
         amount: Money.fromRupees(10),
@@ -1373,7 +1434,7 @@ void main() {
 
     test('an estimate rule flags its posted transaction for review', () async {
       final cash = await cashId();
-      final salary = await incomeCategory('Salary');
+      final salary = await incomeCategory('Part-time Job');
       final today = DateTime(2026, 7, 1);
 
       await db.addRecurringRule(
@@ -1407,7 +1468,7 @@ void main() {
 
     test('a fixed-amount rule never flags its posted transaction', () async {
       final cash = await cashId();
-      final salary = await incomeCategory('Salary');
+      final salary = await incomeCategory('Part-time Job');
       final today = DateTime(2026, 7, 1);
 
       await db.addRecurringRule(
@@ -1770,7 +1831,7 @@ void main() {
 
     test('income rule adds to the account instead of subtracting', () async {
       final cash = await cashId();
-      final salary = await incomeCategory('Salary');
+      final salary = await incomeCategory('Part-time Job');
       final today = DateTime(2026, 7, 1);
 
       await db.addRecurringRule(
@@ -1792,7 +1853,7 @@ void main() {
       '(GitHub #62)',
       () async {
         final cash = await cashId();
-        final salary = await incomeCategory('Salary');
+        final salary = await incomeCategory('Part-time Job');
         final today = DateTime(2026, 7, 1);
         final ruleId = await db.addRecurringRule(
           name: 'Salary',
@@ -2101,7 +2162,7 @@ void main() {
           iconKey: 'bank',
           openingBalance: Money.fromRupees(1000),
         );
-        final salary = await incomeCategory('Salary');
+        final salary = await incomeCategory('Part-time Job');
         await db.addRecurringRule(
           name: 'Salary',
           kind: CategoryKind.income,
@@ -2572,7 +2633,7 @@ void main() {
       () async {
         final cash = await cashId();
         final food = await expenseCategory('Food');
-        final salary = await incomeCategory('Salary');
+        final salary = await incomeCategory('Part-time Job');
 
         // Before the statement period — folds into the opening balance only.
         await db.addTransaction(
@@ -2754,7 +2815,7 @@ void main() {
           iconKey: 'bank',
           openingBalance: const Money.zero(),
         );
-        final salary = await incomeCategory('Salary');
+        final salary = await incomeCategory('Part-time Job');
         final food = await expenseCategory('Food');
 
         await db.addTransaction(

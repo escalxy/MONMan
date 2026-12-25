@@ -10,7 +10,7 @@ import '../../data/tables.dart';
 /// The numbers behind Account Reports — every figure is rebuilt from the
 /// ledger with the same rules [AppDatabase] applies to balances:
 ///
-/// * a debit card / UPI instrument (non-null `linkedAccountId`) holds no
+/// * a debit card / e-wallet link (non-null `linkedAccountId`) holds no
 ///   balance, so its movements land on its bank (see `_balanceTarget`);
 /// * a transfer debits its source and credits its target — with `toAmount`
 ///   when the two sides are in different currencies;

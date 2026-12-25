@@ -3,21 +3,17 @@ body:
   - type: markdown
     attributes:
       value: |
-        Getting XPENC onto your phone, updating it, or moving your data.
+        Getting MONMan onto your phone, updating it, or moving your data.
 
         **Read these first — they cover most of what lands here:**
 
         - **Play Protect blocked the install.** Expected on a sideloaded APK.
-          XPENC requests no SMS permission since 1.1.0; the warning is about
-          the app being unsigned-by-Play, not about what it does. Install from
-          [F-Droid](https://f-droid.org/packages/com.yash.xpenc/) to avoid it
-          entirely.
-        - **Update refuses to install over an older APK.** Two different causes:
-          the F-Droid build and the GitHub APK are **signed with different keys**,
-          so neither will update over the other; and the per-ABI versionCode
-          scheme changed in 1.1.2. Either way the fix is the same — export a
-          backup, uninstall, reinstall, restore. See
-          [CHANGELOG](https://github.com/PATILYASHH/XPENC/blob/master/CHANGELOG.md).
+          The standard MONMan APK requests no SMS permission; Play Protect warns
+          about apps installed outside Play, not about what the app does.
+        - **Update refuses to install over an older APK.** APKs signed with
+          different keys won't update over each other — export a backup,
+          uninstall, reinstall, restore. See
+          [CHANGELOG](https://github.com/escalxy/MONMan/blob/master/CHANGELOG.md).
         - **Where does my data live?** On the device, only. There is no server
           and no account, so there is nothing to recover from our side —
           **Backup → export** is the only copy that survives an uninstall.
@@ -26,7 +22,6 @@ body:
     attributes:
       label: Where did you install from?
       options:
-        - F-Droid
         - APK from GitHub Releases
         - Built from source
         - Somewhere else / not sure

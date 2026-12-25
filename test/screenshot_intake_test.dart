@@ -29,8 +29,8 @@ class _FakeOcr extends OcrService {
   Future<String> recognizeText(String imagePath) async => text;
 }
 
-/// GitHub #25: a user can Share a payment-app screenshot (PhonePe/GPay/
-/// Paytm "payment successful") straight into XPENC, the same way #26 let
+/// GitHub #25: a user can Share a payment-app screenshot (a GPay-style
+/// "payment successful" screen) straight into XPENC, the same way #26 let
 /// them share a bank SMS. [ShareIntakeService.ingestImage] is the
 /// non-platform half of that path.
 void main() {
@@ -58,7 +58,7 @@ void main() {
       ShareIntakeService(db: db, ocr: _FakeOcr(text));
 
   test('a payment-successful screenshot is recognised and queued', () async {
-    final shared = await fakeSharedImage('phonepe.jpg');
+    final shared = await fakeSharedImage('payment.jpg');
     final service = serviceWithOcrText(
       'Payment Successful\n₹500\nPaid to\nSwiggy\n'
       'UPI Transaction ID\n123456789012',

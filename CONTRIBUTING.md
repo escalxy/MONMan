@@ -1,6 +1,6 @@
-# Contributing to XPENC
+# Contributing to MONMan
 
-Thanks for your interest in making XPENC better. This guide covers everything
+Thanks for your interest in making MONMan better. This guide covers everything
 from setting up the toolchain to what a good PR looks like.
 
 > **New here?** The single best document to read first is
@@ -26,8 +26,8 @@ from setting up the toolchain to what a good PR looks like.
 **Toolchain:** Flutter `3.38.9` · Dart `3.10.8` (see [structure.md §Toolchain](structure.md))
 
 ```sh
-git clone https://github.com/PATILYASHH/XPENC.git
-cd XPENC
+git clone https://github.com/escalxy/MONMan.git
+cd MONMan
 flutter pub get
 flutter run
 ```

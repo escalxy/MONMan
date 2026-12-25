@@ -87,7 +87,7 @@ CashFlowProjection projectCashFlow({
   required Map<String, int> rates,
 }) {
   final byId = {for (final a in accounts) a.id: a};
-  // A debit card or UPI handle moves its bank's money.
+  // A debit card or e-wallet link moves its bank's money.
   AccountRow? holderOf(int? id) {
     final a = byId[id];
     if (a == null) return null;

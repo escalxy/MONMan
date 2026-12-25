@@ -103,9 +103,11 @@ class NotificationService {
     if (_ready || !PlatformFeatures.notifications) return;
     try {
       tzdata.initializeTimeZones();
-      // The app is India-first. Period boundaries and scheduled reminders must
-      // agree with the user's wall clock, not UTC.
-      tz.setLocalLocation(tz.getLocation('Asia/Kolkata'));
+      // Period boundaries and scheduled reminders must agree with the
+      // user's wall clock, not UTC. MONMan is for Indonesia, so the zone is
+      // fixed to WIB. The project has no device-zone lookup (that would need
+      // a plugin such as flutter_timezone), so WITA/WIT users get WIB times.
+      tz.setLocalLocation(tz.getLocation('Asia/Jakarta'));
 
       await _plugin.initialize(
         settings: const InitializationSettings(

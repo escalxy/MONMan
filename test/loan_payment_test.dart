@@ -28,7 +28,7 @@ void main() {
 
   Future<int> interestCategory() async =>
       (await db.watchCategories(CategoryKind.expense).first)
-          .firstWhere((c) => c.name == 'Bills')
+          .firstWhere((c) => c.name == 'Phone & Internet')
           .id;
 
   Future<Money> balanceOf(int id) async => (await db.watchAccounts().first)

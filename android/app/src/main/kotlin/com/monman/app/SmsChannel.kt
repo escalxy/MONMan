@@ -17,7 +17,7 @@ private const val READ_SMS_PERMISSION = "android.permission.READ_SMS"
 /** The most inbox rows one [SmsChannel.senders] pass looks at. */
 private const val SENDER_SCAN_CAP = 5000
 
-/** A sender ID or code the user tracks: `HDFCBK`, `FEDBNK`, `56161`. */
+/** A sender ID or code the user tracks: `BCA`, `BRI`, `56161`. */
 private val SENDER_CODE = Regex("^[A-Z0-9]{3,12}$")
 
 /**

@@ -115,7 +115,7 @@ void main() {
     );
 
     final salary = (await db.watchCategories(CategoryKind.income).first)
-        .firstWhere((c) => c.name == 'Salary')
+        .firstWhere((c) => c.name == 'Part-time Job')
         .id;
     final food = (await db.watchCategories(CategoryKind.expense).first)
         .firstWhere((c) => c.name == 'Food')
@@ -1260,22 +1260,29 @@ void main() {
   });
 
   testWidgets(
-    'Settings: saving My UPI ID survives the dialog close animation',
+    'Settings: saving Your name survives the dialog close animation, and '
+    'the India-only UPI / *99# tiles are gone',
     (tester) async {
       await pump(tester, const PersonsSettingsScreen());
       expect(tester.takeException(), isNull);
+      expect(find.text('My UPI ID'), findsNothing);
+      expect(find.text('UPI'), findsNothing);
+      expect(find.text('Pay without internet (Beta)'), findsNothing);
 
-      await tester.scrollUntilVisible(find.text('My UPI ID'), 300);
-      await tester.ensureVisible(find.text('My UPI ID'));
+      await tester.scrollUntilVisible(find.text('Your name'), 300);
+      await tester.ensureVisible(find.text('Your name'));
       await tester.pump();
-      await tester.tap(find.text('My UPI ID'));
+      await tester.tap(find.text('Your name'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
       expect(tester.takeException(), isNull);
 
       await tester.enterText(
-        find.widgetWithText(TextField, 'UPI ID'),
-        'me@okhdfcbank',
+        find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.byType(TextField),
+        ),
+        'Budi',
       );
       await tester.pump();
       await tester.tap(find.text('Save'));
@@ -1291,7 +1298,7 @@ void main() {
 
       await tester.runAsync(() async {
         final settings = await db.getSettings();
-        expect(settings.myUpiId, 'me@okhdfcbank');
+        expect(settings.myUpiName, 'Budi');
       });
       await unmount(tester);
     },
@@ -1382,18 +1389,12 @@ void main() {
     expect(find.text('Developer MONMan'), findsOneWidget);
     expect(find.text('@escalxy'), findsOneWidget);
     expect(find.text('Version ${AppInfo.versionLabel}'), findsOneWidget);
-    // Store + share buttons under the version pill (Play production launch).
-    expect(find.text('Google Play'), findsOneWidget);
-    expect(
-      find.descendant(
-        of: find.byWidgetPredicate((w) => w is OutlinedButton),
-        matching: find.text('Share ${AppInfo.name}'),
-      ),
-      findsOneWidget,
-    );
+    // No store or share buttons under the version pill any more.
+    expect(find.text('Google Play'), findsNothing);
+    expect(find.text('Share ${AppInfo.name}'), findsNothing);
     // The original XPENC developer stays credited (MIT License), with the
-    // contacts that are his, not MONMan's developer's. Below the fold at
-    // phone size, so bring them into the viewport first.
+    // source-code link. Below the fold at phone size, so bring them into
+    // the viewport first.
     await tester.scrollUntilVisible(find.text('Yash Patil'), 240);
     expect(find.text('ORIGINAL PROJECT'), findsOneWidget);
     expect(find.text('Yash Patil'), findsOneWidget);
@@ -1401,22 +1402,27 @@ void main() {
       find.text('Based on XPENC by Yash Patil (MIT License)'),
       findsOneWidget,
     );
-    expect(find.text('@PATILYASHH'), findsOneWidget);
-    expect(find.text('/in/${AppInfo.linkedinHandle}'), findsOneWidget);
-    expect(find.text(AppInfo.feedbackEmail), findsOneWidget);
-    expect(find.text(AppInfo.personalEmail), findsOneWidget);
-    // Project links — the source-code link once pointed at a repo that
-    // doesn't exist publicly; these keep the shipped links real.
+    // The source-code link once pointed at a repo that doesn't exist
+    // publicly; this keeps the shipped link real.
     await tester.scrollUntilVisible(find.text('PATILYASHH/XPENC'), 240);
-    expect(find.text('xpenc.in'), findsOneWidget);
+    expect(find.text('Source code'), findsOneWidget);
     expect(find.text('PATILYASHH/XPENC'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('Latest release'), 240);
-    await tester.ensureVisible(find.text('Latest release'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Latest release'));
-    await tester.pumpAndSettle();
-    expect(find.text('Get the latest version'), findsOneWidget);
-    expect(find.text('F-Droid'), findsOneWidget);
+    // Only the header and the source link are left in Original project.
+    expect(find.text('@PATILYASHH'), findsNothing);
+    expect(find.textContaining('patilyasshh'), findsNothing);
+    expect(find.textContaining('yashpatil'), findsNothing);
+    expect(find.textContaining('@gmail.com'), findsNothing);
+    expect(find.text('xpenc.in'), findsNothing);
+    expect(find.text('Report a bug'), findsNothing);
+    // The copyright line closes the page; the community and project cards
+    // and the ExoSynk / Flutter footer are gone.
+    await tester.scrollUntilVisible(find.text(AppInfo.copyright), 240);
+    expect(find.text(AppInfo.copyright), findsOneWidget);
+    expect(find.text('XPENC COMMUNITY'), findsNothing);
+    expect(find.text('PROJECT'), findsNothing);
+    expect(find.text('Latest release'), findsNothing);
+    expect(find.textContaining('Powered by'), findsNothing);
+    expect(find.text('Offline-first · built with Flutter'), findsNothing);
     await unmount(tester);
   });
 
@@ -1431,7 +1437,11 @@ void main() {
       await tester.scrollUntilVisible(find.text(entry.title), 300);
       expect(find.text(entry.title), findsOneWidget);
       expect(find.text(entry.location), findsOneWidget);
+      // MONMan has no website: no entry points at the old xpenc.in.
+      expect(entry.location, isNot(contains('xpenc')));
+      expect(entry.description, isNot(contains('xpenc')));
     }
+    expect(find.textContaining('xpenc'), findsNothing);
     await unmount(tester);
   });
 

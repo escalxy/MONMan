@@ -47,7 +47,6 @@ import '../../features/more/more_screen.dart';
 import '../../features/onboarding/onboarding_screen.dart';
 import '../../features/payees/payee_detail_screen.dart';
 import '../../features/payees/payees_screen.dart';
-import '../../features/payments/ussd_pay_screen.dart';
 import '../../features/persons/add_group_expense_screen.dart';
 import '../../features/persons/archived_persons_screen.dart';
 import '../../features/persons/group_balances_screen.dart';
@@ -697,10 +696,9 @@ final appRouter = GoRouter(
           'transfer' => TxType.transfer,
           _ => null,
         };
-        // Only the "Pay without internet" (*99#) flow sends these — it hands
-        // off what it already collected instead of making the user retype
-        // it. `amount` is a plain rupee decimal string, same shape as
-        // UpiLauncher's `am` param.
+        // Optional prefill: a caller can hand off what it already collected
+        // instead of making the user retype it. `amount` is a plain decimal
+        // string in major units (e.g. `25000` or `12.50`).
         final payee = state.uri.queryParameters['payee'];
         final note = state.uri.queryParameters['note'];
         final amountText = state.uri.queryParameters['amount'];
@@ -820,12 +818,6 @@ final appRouter = GoRouter(
       path: '/persons/settled',
       parentNavigatorKey: _rootKey,
       builder: (_, _) => const SettledScreen(),
-    ),
-
-    GoRoute(
-      path: '/persons/ussd-pay',
-      parentNavigatorKey: _rootKey,
-      builder: (_, _) => const UssdPayScreen(),
     ),
 
     GoRoute(

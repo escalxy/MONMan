@@ -56,7 +56,7 @@ void main() {
 
   Future<({int salary, int food})> categories() async {
     final salary = (await db.watchCategories(CategoryKind.income).first)
-        .firstWhere((c) => c.name == 'Salary')
+        .firstWhere((c) => c.name == 'Part-time Job')
         .id;
     final food = (await db.watchCategories(CategoryKind.expense).first)
         .firstWhere((c) => c.name == 'Food')

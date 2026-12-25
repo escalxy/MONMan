@@ -462,7 +462,7 @@ class _SmsTrackingScreenState extends ConsumerState<SmsTrackingScreen>
     List<SenderRuleRow> rules,
     TextStyle? muted,
   ) {
-    // One row per bank: SBI writes as SBIINB and SBIUPI.
+    // One row per bank: BCA writes as BCA and BCAKARTU.
     final byBank = <String, List<SenderRuleRow>>{};
     for (final r in rules) {
       (byBank[r.bankName] ??= []).add(r);
@@ -962,7 +962,7 @@ class _AddSenderDialogState extends State<_AddSenderDialog> {
   void _save() {
     final code = normalizeSenderPattern(_sender.text);
     if (code == null) {
-      setState(() => _error = tr('Enter the sender ID, like AX-FEDBNK-S'));
+      setState(() => _error = tr('Enter the sender ID, like BCA or BRI-INFO'));
       return;
     }
     final bank = _bank.text.trim().isEmpty
@@ -986,7 +986,7 @@ class _AddSenderDialogState extends State<_AddSenderDialog> {
             textCapitalization: TextCapitalization.characters,
             decoration: InputDecoration(
               labelText: tr('Sender ID'),
-              hintText: 'AX-FEDBNK-S',
+              hintText: 'BCA',
               errorText: _error,
               helperText: tr('As your messages app shows it'),
             ),

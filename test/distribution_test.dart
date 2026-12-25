@@ -43,8 +43,8 @@ void main() {
   });
 
   for (final promotes in [false, true]) {
-    testWidgets('Settings → More from us '
-        '${promotes ? 'shows' : 'hides'} CONECTR', (tester) async {
+    testWidgets('Settings has no More from us card '
+        '(promotes: $promotes)', (tester) async {
       Distribution.debugPromotesConectr = promotes;
       tester.view.physicalSize = const Size(1080, 2400);
       tester.view.devicePixelRatio = 3.0;
@@ -57,10 +57,18 @@ void main() {
           ),
         ),
       );
-      await tester.scrollUntilVisible(find.text('More from us'), 300);
+      await tester.pumpAndSettle();
+      await tester.drag(
+        find.byType(Scrollable).first,
+        const Offset(0, -10000),
+      );
+      await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
-      expect(find.text('FITNS'), findsOneWidget);
-      expect(find.text('CONECTR'), promotes ? findsOneWidget : findsNothing);
+      expect(find.text('Data'), findsWidgets);
+      expect(find.text('More from us'), findsNothing);
+      expect(find.text('FITNS'), findsNothing);
+      expect(find.text('CONECTR'), findsNothing);
+      expect(find.text('ExoSynk Labs'), findsNothing);
     });
   }
 

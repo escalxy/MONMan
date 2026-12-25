@@ -3,7 +3,7 @@ import '../../../data/tables.dart';
 import 'bank_message.dart';
 import 'bank_templates.dart';
 
-/// Parses Indonesian (and legacy Indian) bank SMS/notifications on-device. Nothing leaves the phone.
+/// Parses bank and e-wallet SMS/notifications on-device. Nothing leaves the phone.
 ///
 /// Deliberately conservative: when in doubt it returns a low confidence (so the
 /// card waits in the inbox) or rejects outright. A false *reject* costs one
@@ -35,8 +35,8 @@ class MessageParser {
 
   // ── Direction ────────────────────────────────────────────────────────────
 
-  /// Money out. `Sent Rs.232.00 From HDFC Bank A/C *1234` is HDFC's UPI
-  /// debit (GitHub #165), so a bare "sent" counts.
+  /// Money out. `Sent Rs.232.00 From <bank> A/C *1234` is a real UPI debit
+  /// format (GitHub #165), so a bare "sent" counts.
   static final _debit = RegExp(
     r'\b(debited|debit|spent|withdrawn|withdrawal|paid|purchase|'
     r'deducted|transferred to|sent\b|dr\b)',
@@ -122,7 +122,7 @@ class MessageParser {
   );
 
   /// `Avl Bal Rs.5000`, `Available Balance: INR 5,000.00`,
-  /// `BAL-Rs.1050.95` (Federal Bank, GitHub #211).
+  /// `BAL-Rs.1050.95` (GitHub #211).
   static final _availableBalance = RegExp(
     r'(?:avl\.?\s*bal|available\s*balance|a/?c\s*bal|bal(?:ance)?|saldo)'
     r'[\s:.\-a-z]*?(?:(?<![a-z])(?:rp\.?|idr)|rs\.?|inr|₹)\s*'
@@ -130,7 +130,7 @@ class MessageParser {
     caseSensitive: false,
   );
 
-  /// `Ref no 9988…`, `UTR 1234…`, `(UPI 123456789012)` (HDFC, GitHub #165).
+  /// `Ref no 9988…`, `UTR 1234…`, `(UPI 123456789012)` (GitHub #165).
   static final _reference = RegExp(
     r'(?:ref(?:erence)?(?:\s*(?:no|id|num))?|txn(?:\s*id)?|utr|\(upi)'
     r'[\s.:#no]*([A-Za-z0-9]{6,20})',
@@ -144,7 +144,7 @@ class MessageParser {
   /// Merchant / counterparty. Ordered: most specific pattern first.
   static final _merchantPatterns = <RegExp>[
     RegExp(r'\bVPA\s+([a-zA-Z0-9._-]+@[a-zA-Z]+)', caseSensitive: false),
-    // `Rs 1158 spent@ WWW AMAZON on 14OCT26` (Federal Bank card, #211).
+    // `Rs 1158 spent@ WWW AMAZON on 14OCT26` (a card SMS, #211).
     RegExp(r'\bspent\s*@\s*([A-Za-z0-9 &._-]{3,40}?)\s+on\b',
         caseSensitive: false),
     RegExp(r'\btrf\s+to\s+([A-Za-z0-9 &._-]{3,40})', caseSensitive: false),
@@ -224,9 +224,9 @@ class MessageParser {
 
   // ── Helpers ──────────────────────────────────────────────────────────────
 
-  /// Bank sender IDs look like `AD-IPPBNK`, `VM-HDFCBK`, `JD-HDFCBK-S` —
-  /// two letters, a dash, an alphabetic short code, and since TRAI's DLT
-  /// rules often a `-S`/`-T`/`-G`/`-P` suffix. Never a phone number.
+  /// Prefixed bank sender IDs look like `AD-BANKXX`, `VM-BANKXX`,
+  /// `AX-BANKXX-S` — two letters, a dash, an alphabetic short code, and
+  /// often a `-S`/`-T`/`-G`/`-P` suffix. Never a phone number.
   static bool looksLikeBankSender(String sender) {
     final s = sender.trim().toUpperCase();
     if (RegExp(r'^\+?\d{6,}$').hasMatch(s)) return false; // a person

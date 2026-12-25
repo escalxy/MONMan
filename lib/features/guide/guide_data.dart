@@ -111,8 +111,8 @@ const guideSections = <GuideSection>[
       icon: Icons.tune_rounded,
       title: 'Correct a balance',
       whatItDoes:
-          'When an account shows the wrong amount — say ₹100 in cash but '
-          'your wallet has ₹75 — enter what you really have and the '
+          'When an account shows the wrong amount — say Rp100.000 in cash '
+          'but your wallet has Rp75.000 — enter what you really have and the '
           'difference is saved as one "Correction" transaction. No made-up '
           'payment, and your history stays as it was.',
       howToUse:
@@ -175,9 +175,7 @@ const guideSections = <GuideSection>[
           'Edit gives them a photo from your gallery. Hold a person for '
           'Edit, Link '
           'contact, Move to Settled, Archive or Delete (delete takes their '
-          'whole history and puts the money back). Settings → Payment '
-          'Support can turn on paying a person offline through the *99# '
-          'USSD menu when there\'s no data signal.',
+          'whole history and puts the money back).',
       location: 'More → Persons',
     ),
     GuideEntry(
@@ -312,14 +310,14 @@ const guideSections = <GuideSection>[
       icon: Icons.calculate_outlined,
       title: 'Calculations (Beta)',
       whatItDoes:
-          'Semua kalkulator dalam satu halaman: Deposito Berjangka & '
-          'tabungan berjangka (pajak bunga final 20%), cicilan pinjaman '
-          '(bunga flat atau efektif, jadwal per tahun, hemat pelunasan '
-          'awal), SIP & sekali bayar dengan kenaikan tahunan. Dalam Rp '
-          '(IDR), tersedia juga PPh 21 dan PPN.',
+          'All calculators on one page: time deposit and recurring '
+          'savings (final 20% interest tax), loan EMI (flat or effective '
+          'rate, yearly schedule, prepayment savings), SIP & lumpsum with '
+          'a yearly step-up. In Rp (IDR), PPh 21 and PPN are also '
+          'available.',
       howToUse:
-          'Pilih kalkulator lalu ketik angkanya, hasil langsung berubah. '
-          'Tidak ada yang tersimpan ke catatan keuanganmu.',
+          'Pick a calculator and type the numbers; results update as you '
+          'type. Nothing is saved to your records.',
       location: 'More → Calculations',
     ),
   ]),

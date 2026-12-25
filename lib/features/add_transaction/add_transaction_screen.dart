@@ -128,9 +128,9 @@ class AddTransactionScreen extends ConsumerStatefulWidget {
   /// all three load their own type.
   final TxType? initialType;
 
-  /// Prefills the payee/note/amount fields — used by the "Pay without
-  /// internet" (*99#) flow to hand off what it already collected instead of
-  /// making the user retype it. Ignored (like [initialType]) once
+  /// Prefills the payee/note/amount fields (the `/add` route's `payee`,
+  /// `note` and `amount` query params), so a caller can hand off what it
+  /// already collected instead of making the user retype it. Ignored (like [initialType]) once
   /// [transactionId], [duplicateFromId] or [templateId] is set, since all
   /// three load their own values. All three are freely editable afterward,
   /// same as any other field on this screen.
@@ -1013,7 +1013,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
 
   /// The currency [accountId] actually posts in — null for the parent
   /// currency, same "null means parent" convention as
-  /// [AccountRow.currencyCode] itself. A debit/UPI instrument has no
+  /// [AccountRow.currencyCode] itself. A debit/e-wallet link has no
   /// currency of its own (see `tables.dart`'s doc on `Accounts.currencyCode`)
   /// so this follows [AccountRow.linkedAccountId] once to the account that
   /// actually holds the money.

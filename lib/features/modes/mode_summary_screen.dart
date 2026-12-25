@@ -237,7 +237,7 @@ class ModeSummaryScreen extends ConsumerWidget {
   }
 }
 
-/// "₹1,200 left in the Goa trip wallet — move it back to HDFC".
+/// "Rp120.000 left in the Bali trip wallet — move it back to BCA".
 class _WalletLeftover extends ConsumerWidget {
   const _WalletLeftover({required this.mode});
 

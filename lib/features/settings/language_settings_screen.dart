@@ -4,14 +4,12 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/branding/app_info.dart';
 import '../../core/l10n/l10n.dart';
 import '../../core/l10n/language_pack.dart';
 import '../../core/l10n/pack_store.dart';
 import '../../core/platform/platform_features.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/app_surfaces.dart';
-import '../../core/widgets/open_link.dart';
 import '../../data/providers.dart';
 
 /// `Settings.languageCode`: a language picked by hand, or null to follow
@@ -26,8 +24,8 @@ final languageChoiceProvider = Provider<String?>((ref) {
 ///
 /// Each language is listed in its own script first, so someone who can't
 /// read the current one still finds theirs. Below the list, a language
-/// pack (from xpenc.in, or made by anyone) adds a language MONMan doesn't
-/// ship, or updates the wording of one it does.
+/// pack (made by anyone) adds a language MONMan doesn't ship, or updates
+/// the wording of one it does.
 class LanguageSettingsScreen extends ConsumerStatefulWidget {
   const LanguageSettingsScreen({super.key});
 
@@ -271,26 +269,6 @@ class _LanguageSettingsScreenState
               clipBehavior: Clip.antiAlias,
               child: Column(
                 children: [
-                  // xpenc.in/languages: download a pack, open it with
-                  // MONMan, and it becomes the app's language (see
-                  // language_pack_intake.dart).
-                  AppListTile(
-                    key: const Key('language-more'),
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 16),
-                    leading: const AppIcon(Icons.public_rounded),
-                    title: const Tr('More languages'),
-                    subtitle: Text(
-                      tr('Download a language pack from {0}', ['xpenc.in']),
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: cs.onSurfaceVariant,
-                      ),
-                    ),
-                    trailing: AppIcon(
-                      Icons.open_in_new_rounded,
-                      color: cs.onSurfaceVariant,
-                    ),
-                    onTap: () => openLink(context, AppInfo.languagesUrl),
-                  ),
                   AppListTile(
                     key: const Key('language-import'),
                     contentPadding: const EdgeInsets.symmetric(horizontal: 16),

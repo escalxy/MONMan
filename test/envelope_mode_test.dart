@@ -488,7 +488,7 @@ void main() {
           amount: Money.fromRupees(5000),
           accountId: cash,
           categoryId: await (db.watchCategories(CategoryKind.income).first)
-              .then((c) => c.firstWhere((c) => c.name == 'Salary').id),
+              .then((c) => c.firstWhere((c) => c.name == 'Part-time Job').id),
           date: DateTime.now(),
         );
         await settle();
@@ -507,7 +507,7 @@ void main() {
         amount: Money.fromRupees(5000),
         accountId: cash,
         categoryId: await (db.watchCategories(CategoryKind.income).first).then(
-          (c) => c.firstWhere((c) => c.name == 'Salary').id,
+          (c) => c.firstWhere((c) => c.name == 'Part-time Job').id,
         ),
         date: DateTime.now(),
       );
@@ -530,7 +530,7 @@ void main() {
       final food = await expenseCategory('Food');
       await db.setEnvelopeMode(cash, true);
       final salary = await (db.watchCategories(CategoryKind.income).first).then(
-        (c) => c.firstWhere((c) => c.name == 'Salary').id,
+        (c) => c.firstWhere((c) => c.name == 'Part-time Job').id,
       );
       await db.addTransaction(
         type: TxType.income,
@@ -584,7 +584,7 @@ void main() {
       await db.setEnvelopeMode(cash, true);
       await db.setEnvelopeMode(bank, true);
       final salary = await (db.watchCategories(CategoryKind.income).first).then(
-        (c) => c.firstWhere((c) => c.name == 'Salary').id,
+        (c) => c.firstWhere((c) => c.name == 'Part-time Job').id,
       );
       await db.addTransaction(
         type: TxType.income,
@@ -649,7 +649,7 @@ void main() {
           cash = await cashId();
           food = await expenseCategory('Food');
           final salary = (await db.watchCategories(CategoryKind.income).first)
-              .firstWhere((c) => c.name == 'Salary')
+              .firstWhere((c) => c.name == 'Part-time Job')
               .id;
           await db.addTransaction(
             type: TxType.income,
@@ -758,7 +758,7 @@ void main() {
           amount: Money.fromRupees(1000),
           accountId: cash,
           categoryId: (await db.watchCategories(CategoryKind.income).first)
-              .firstWhere((c) => c.name == 'Salary')
+              .firstWhere((c) => c.name == 'Part-time Job')
               .id,
           date: DateTime.now(),
         );

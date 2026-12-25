@@ -421,7 +421,7 @@ class _RecurringRuleSheetState extends ConsumerState<RecurringRuleSheet> {
       fromAccounts.addAll(stale);
     }
     // Any other account of the person's — never the source itself, and
-    // never a debit card/UPI instrument, which holds no money of its own.
+    // never a debit card/e-wallet link, which holds no money of its own.
     final toAccounts = allAccounts
         .where((a) => a.id != _accountId && a.linkedAccountId == null)
         .toList();

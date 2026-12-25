@@ -141,7 +141,7 @@ See what the statement said, what you’ve paid since and what’s left by the d
 Your month starts on payday
 Any day up to the 31st, or the last working day of the month — Dashboard, Budgets and Stats run payday to payday.
 Share category templates
-Send your category structure as a file, import one someone shared, or start from the ready-made 50/30/20 — Needs and Wants. More templates, from the community too, are on xpenc.in/templates.
+Send your category structure as a file, import one someone shared, or start from the ready-made 50/30/20 — Needs and Wants.
 Budget alerts at several levels
 Pick 50%, 80%, 100% — any levels you like. Each one alerts once a period, so you feel the spending climb.
 What you own, what you owe
@@ -164,8 +164,6 @@ Backups from Connector come in by themselves
 Connector pulled a newer backup from your other phone? MONMan takes it in as it opens — on its own when nothing here would be lost, after asking when this phone has changes of its own. A copy is saved first. MONMan still never touches the internet.
 Your lock stays yours
 Backups no longer hold your PIN, recovery phrase or authenticator secret, and importing another phone’s backup keeps this phone’s own PIN length — so your PIN always still types.
-MONMan on a computer
-A preview of MONMan in your browser — offline, your data stays in that browser. Bring a phone backup over with Import from file, or turn on Connector there (Settings → Connector) to keep it in sync with your phones.
 A mode is now its own little app
 Switch a trip ON and the app is the trip: the home shows what’s left to spend and how much a day, Persons shows only the people with you (starting from zero), each account shows what you gave the trip, and limits ask before you go over. Split bills with your people, plan costs up front, fill a trip wallet — and share the summary at the end.
 Modes: a trip, in focus
@@ -202,8 +200,6 @@ A photo for anyone
 Pick a profile photo from your gallery — no contact needed. It’s shrunk to avatar size and kept on your phone.
 Your own emoji as a category icon
 Tap ➕ under Emoji and type any emoji with your keyboard — 🍕 for food, 🐶 for the dog. It shows wherever that category does, and the emoji you’ve used stay one tap away for the next one.
-MONMan on iPhone
-The same app, now on iPhone through SideStore or AltStore. A backup made here restores there and the other way round, so switching phones doesn’t mean starting over.
 Share as a PDF or an image
 Pick PDF for a clean, printable document — a receipt for a transaction, a statement with a running balance for a person, every expense and who owes whom for a group. Pick Image for a styled card, dark or light, ready for any chat.
 Hide a transaction from screenshots
@@ -318,7 +314,7 @@ Dashboard → Total money
 Total money counts every account. Accounts you switch off leave only Available balance.
 Pick your backup folder
 Backup & Restore → Backup folder
-Any folder inside Download, like Download/backup/xpenc.
+Any folder inside Download, like Download/backup/monman.
 Smart tags
 A tag with a date part, like "{month} {year}", fills in from each transaction's date when it's saved — "December 2026" now, "January 2027" next month. Templates and Auto rules carrying one never need editing.
 In a new tag, tap Month, Short month, Year or Quarter to add a date part. If you already have a tag with that name, like "december", it's reused.

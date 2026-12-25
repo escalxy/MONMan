@@ -54,7 +54,7 @@ final archivedAccountsProvider = StreamProvider<List<AccountRow>>(
   (ref) => ref.watch(dbProvider).watchArchivedAccounts(),
 );
 
-/// Accounts that hold money. Debit cards / UPI instruments excluded.
+/// Accounts that hold money. Debit cards / e-wallet links excluded.
 final balanceAccountsProvider = StreamProvider<List<AccountRow>>(
   (ref) => ref.watch(dbProvider).watchBalanceHoldingAccounts(),
 );
@@ -1258,14 +1258,8 @@ final countRepaymentsAsIncomeProvider = Provider<bool>((ref) {
       false;
 });
 
-/// The app user's own UPI VPA — set once in Settings, required to build a
-/// `upi://collect` link (the "Request" button on a person who owes the
-/// user). Null until set.
-final myUpiIdProvider = Provider<String?>((ref) {
-  return ref.watch(settingsProvider).valueOrNull?.myUpiId;
-});
-
-/// The app user's own display name, sent as `pn` on a collect link.
+/// The app user's own display name (Settings → Persons → Your name), used
+/// for "me" on shared statements. Stored in the older `myUpiName` column.
 final myUpiNameProvider = Provider<String?>((ref) {
   return ref.watch(settingsProvider).valueOrNull?.myUpiName;
 });
@@ -1291,39 +1285,25 @@ final myRevolutProvider = Provider<String?>((ref) {
   return ref.watch(settingsProvider).valueOrNull?.myRevolut;
 });
 
-/// Whether the UPI button/fields are offered at all — see "Payment
-/// support" in Settings. Defaults true while settings load.
-final upiEnabledProvider = Provider<bool>((ref) {
-  return ref.watch(settingsProvider).valueOrNull?.upiEnabled ?? true;
-});
-
-/// Same as [upiEnabledProvider], for PayPal.
+/// Whether the PayPal button/fields are offered at all — see "Payment
+/// methods" in Settings → Persons. Defaults true while settings load.
 final paypalEnabledProvider = Provider<bool>((ref) {
   return ref.watch(settingsProvider).valueOrNull?.paypalEnabled ?? true;
 });
 
-/// Same as [upiEnabledProvider], for Venmo.
+/// Same as [paypalEnabledProvider], for Venmo.
 final venmoEnabledProvider = Provider<bool>((ref) {
   return ref.watch(settingsProvider).valueOrNull?.venmoEnabled ?? true;
 });
 
-/// Same as [upiEnabledProvider], for Cash App.
+/// Same as [paypalEnabledProvider], for Cash App.
 final cashappEnabledProvider = Provider<bool>((ref) {
   return ref.watch(settingsProvider).valueOrNull?.cashappEnabled ?? true;
 });
 
-/// Same as [upiEnabledProvider], for Revolut.
+/// Same as [paypalEnabledProvider], for Revolut.
 final revolutEnabledProvider = Provider<bool>((ref) {
   return ref.watch(settingsProvider).valueOrNull?.revolutEnabled ?? true;
-});
-
-/// Whether the "Pay without internet" (USSD *99#) beta is on — gates both
-/// its Settings sub-row and the Persons screen FAB. Defaults false: unlike
-/// the payment methods above, this is new, unfamiliar UI, not something to
-/// hide from users who don't need it.
-final ussdPayEnabledProvider = Provider<bool>((ref) {
-  if (!PlatformFeatures.ussdPay) return false;
-  return ref.watch(settingsProvider).valueOrNull?.ussdPayEnabled ?? false;
 });
 
 /// Whether a passcode is set at all — the switch the app-lock gate checks on

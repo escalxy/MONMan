@@ -1,11 +1,11 @@
 # Security Policy
 
-XPENC is a money app that keeps all financial data on-device. Security and
+MONMan is a money app that keeps all financial data on-device. Security and
 privacy are the whole trust story, so reports are taken seriously.
 
 ## Supported versions
 
-Only the [latest release](https://github.com/PATILYASHH/XPENC/releases/latest)
+Only the [latest release](https://github.com/escalxy/MONMan/releases/latest)
 receives security fixes.
 
 ## Reporting a vulnerability
@@ -23,7 +23,7 @@ credited (unless you prefer otherwise) in the release notes.
 
 ## Scope notes
 
-- XPENC has **no server** — there is no backend, API, or cloud component to test.
+- MONMan has **no server** — there is no backend, API, or cloud component to test.
 - In scope: anything that leaks transaction/balance data off the device,
   corrupts the ledger, or bypasses the on-device-only guarantee. (Since 1.1.0
   the app requests no SMS permission at all — see [PRIVACY.md](PRIVACY.md).)

@@ -963,9 +963,8 @@ class AppDatabase extends _$AppDatabase {
         // may still carry `pending_txns.ai_read` — nothing reads it, and
         // its default fills it on every insert, so it can stay.
         await customStatement('DROP TABLE IF EXISTS ai_memories');
-        // Bank senders added from the templates people shared on GitHub
-        // (#165 HDFC, #211 Federal Bank). Rules already there keep their
-        // on/off; there was no way to delete one before this version.
+        // Bank senders from the shipped templates. Rules already there keep
+        // their on/off; there was no way to delete one before this version.
         await _seedSenderRules();
       }
       if (from < 102) {
@@ -1418,24 +1417,76 @@ class AppDatabase extends _$AppDatabase {
       ),
     );
 
+    // The Student template: parents with their subcategories.
     const income = <(String, String, int)>[
-      ('Salary', 'salary', 0xFF16A34A),
-      ('Profit', 'profit', 0xFF0EA5E9),
+      ('Pocket Money', 'wallet', 0xFF16A34A),
+      ('Scholarship', 'education', 0xFF0EA5E9),
+      ('Part-time Job', 'salary', 0xFF22C55E),
       ('Gift', 'gift', 0xFFA855F7),
-      ('Cash', 'cash', 0xFF22C55E),
-      ('Interest', 'interest', 0xFF14B8A6),
       ('Refund', 'refund', 0xFF64748B),
     ];
-    const expense = <(String, String, int)>[
-      ('Rent', 'rent', 0xFFDC2626),
-      ('Food', 'food', 0xFFF97316),
-      ('Groceries', 'groceries', 0xFF84CC16),
-      ('Transport', 'transport', 0xFF3B82F6),
-      ('Bills', 'bills', 0xFF8B5CF6),
-      ('Shopping', 'shopping', 0xFFEC4899),
-      ('Health', 'health', 0xFFEF4444),
-      ('Entertainment', 'entertainment', 0xFF06B6D4),
-      ('EMI', 'emi', 0xFF78716C),
+    const expense = <((String, String, int), List<(String, String, int)>)>[
+      (
+        ('College', 'education', 0xFFF59E0B),
+        [
+          ('Fees', 'invoice', 0xFFD97706),
+          ('Books & Stationery', 'reading', 0xFFCA8A04),
+          ('Exam Fees', 'tax', 0xFFB45309),
+          ('Courses & Projects', 'laptop', 0xFFEA580C),
+        ],
+      ),
+      (
+        ('Food', 'food', 0xFFF97316),
+        [
+          ('Canteen & Mess', 'lunch', 0xFFFB923C),
+          ('Snacks & Coffee', 'cafe', 0xFFC2410C),
+          ('Groceries', 'groceries', 0xFF84CC16),
+        ],
+      ),
+      (
+        ('Rent', 'rent', 0xFFDC2626),
+        [
+          ('Hostel & PG', 'apartment', 0xFFB91C1C),
+          ('Laundry', 'laundry', 0xFFF87171),
+        ],
+      ),
+      (
+        ('Transport', 'transport', 0xFF3B82F6),
+        [
+          ('Bus & Train Pass', 'train', 0xFF2563EB),
+          ('Fuel', 'fuel', 0xFF1D4ED8),
+          ('Cab & Auto', 'taxi', 0xFF60A5FA),
+        ],
+      ),
+      (
+        ('Phone & Internet', 'wifi', 0xFF8B5CF6),
+        [
+          ('Mobile Recharge', 'phone', 0xFF7C3AED),
+          ('Subscriptions', 'streaming', 0xFF6366F1),
+        ],
+      ),
+      (
+        ('Entertainment', 'entertainment', 0xFF06B6D4),
+        [
+          ('Movies', 'theater', 0xFF0891B2),
+          ('Outings & Trips', 'hiking', 0xFF14B8A6),
+          ('Gaming', 'gaming', 0xFF0E7490),
+        ],
+      ),
+      (
+        ('Shopping', 'shopping', 0xFFEC4899),
+        [
+          ('Clothes', 'clothing', 0xFFDB2777),
+          ('Gadgets', 'headphones', 0xFFBE185D),
+        ],
+      ),
+      (
+        ('Health', 'health', 0xFFEF4444),
+        [
+          ('Medicines', 'pharmacy', 0xFFDC2626),
+          ('Gym', 'fitness', 0xFFF87171),
+        ],
+      ),
     ];
 
     var order = 0;
@@ -1451,8 +1502,8 @@ class AppDatabase extends _$AppDatabase {
       );
     }
     order = 0;
-    for (final (name, icon, color) in expense) {
-      await into(categories).insert(
+    for (final ((name, icon, color), children) in expense) {
+      final parentId = await into(categories).insert(
         CategoriesCompanion.insert(
           name: name,
           kind: CategoryKind.expense,
@@ -1461,6 +1512,19 @@ class AppDatabase extends _$AppDatabase {
           sortOrder: Value(order++),
         ),
       );
+      var childOrder = 0;
+      for (final (childName, childIcon, childColor) in children) {
+        await into(categories).insert(
+          CategoriesCompanion.insert(
+            name: childName,
+            kind: CategoryKind.expense,
+            colorValue: childColor,
+            iconKey: childIcon,
+            parentId: Value(parentId),
+            sortOrder: Value(childOrder++),
+          ),
+        );
+      }
     }
   }
 
@@ -1577,7 +1641,7 @@ class AppDatabase extends _$AppDatabase {
 
   // ── Balance mechanics ─────────────────────────────────────────────────────
 
-  /// Debit cards and UPI instruments hold no balance of their own — they draw
+  /// Debit cards and e-wallet links hold no balance of their own — they draw
   /// from the bank they are linked to. Resolve to the account that actually
   /// holds the money, so `Bank + Debit Card` can never double-count.
   Future<int> _balanceTarget(int accountId) async {
@@ -3102,7 +3166,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   /// Posts an EMI (or advance) payment that can split between real interest
-  /// and principal — an Indian home-loan borrower's EMI is mostly interest
+  /// and principal — a home-loan (KPR) borrower's EMI is mostly interest
   /// early on, and only the principal portion should ever reduce what
   /// [_loanProgressOf] reports as outstanding. [interestAmount] (when
   /// positive) posts as an ordinary [TxType.expense] — it never touches the
@@ -4148,7 +4212,7 @@ class AppDatabase extends _$AppDatabase {
             ]))
           .watch();
 
-  /// Accounts that actually hold money. Debit cards / UPI excluded.
+  /// Accounts that actually hold money. Debit cards / e-wallet links excluded.
   Stream<List<AccountRow>> watchBalanceHoldingAccounts() =>
       (select(accounts)
             ..where(
@@ -5957,7 +6021,7 @@ class AppDatabase extends _$AppDatabase {
 
   /// A transfer rule's [RecurringRules.toAccountId] may be any other live
   /// account of the person's — cash, a bank, a card, a goal or a loan — but
-  /// never a debit card/UPI instrument, which holds no money of its own. Its
+  /// never a debit card/e-wallet link, which holds no money of its own. Its
   /// [RecurringRules.accountId] must be a spendable (non-goal/loan) account,
   /// and the two must differ. Only a goal or loan destination carries a
   /// category. Any foreign currency involved needs an exchange rate to post
@@ -6647,8 +6711,9 @@ class AppDatabase extends _$AppDatabase {
 
   // ── Message auto-capture ──────────────────────────────────────────────────
 
-  /// UPI commonly fires **two** messages for one payment (bank + app). Without
-  /// this window every UPI spend would be booked twice.
+  /// A QRIS / e-wallet payment commonly fires **two** messages for one
+  /// payment (bank + app). Without this window every such spend would be
+  /// booked twice.
   static const _nearDuplicateWindow = Duration(minutes: 5);
 
   /// Identity of the exact same message, so re-scanning the inbox is idempotent.
@@ -6720,8 +6785,8 @@ class AppDatabase extends _$AppDatabase {
       // Same amount, same direction, same account, minutes apart.
       if (r.parsedAccountHint == p.accountHint) return true;
 
-      // One payment, two senders: the bank names the account, the UPI wallet
-      // (PhonePe/GPay) usually names neither an account nor the same reference.
+      // One payment, two senders: the bank names the account, the e-wallet
+      // (e.g. GoPay, DANA) usually names neither an account nor the same reference.
       // Treat an amount+direction match where either side lacks an account as a
       // suspected duplicate. It is only *flagged*, never dropped — the card
       // still appears in the inbox with a "Not a duplicate" action, and a
@@ -7115,13 +7180,13 @@ class AppDatabase extends _$AppDatabase {
     if (enabled) await restartMessageScan();
   }
 
-  /// Tracks a bank sender: [pattern] is a sender code (`FEDBNK`, see
+  /// Tracks a bank sender: [pattern] is a sender code (`BCA`, see
   /// `normalizeSenderPattern`). Returns its row id — an existing rule for
   /// the same code is switched on and renamed instead of duplicated.
   Future<int> addSenderRule(String pattern, String bankName) async {
     final code = normalizeSenderPattern(pattern);
     if (code == null) {
-      throw ArgumentError(tr('Enter the sender ID, like AX-FEDBNK-S'));
+      throw ArgumentError(tr('Enter the sender ID, like BCA or BRI-INFO'));
     }
     final name = bankName.trim().isEmpty ? code : bankName.trim();
     final existing = await (select(
@@ -7749,9 +7814,9 @@ class AppDatabase extends _$AppDatabase {
   /// Sets the interface language (GitHub #191) — an `AppLanguage.code`, or
   /// null to follow the phone's own language.
   /// Sets where the user lives and turns each country-specific payment
-  /// method on or off to suit it ([paymentDefaultsFor]) — UPI in India,
-  /// Venmo and Cash App in the US, and so on. The user can still flip any
-  /// of them afterwards in Settings → Payment methods. The parent currency
+  /// method on or off to suit it ([paymentDefaultsFor]) — Venmo and Cash
+  /// App in the US, Revolut in Europe, and so on (UPI always off). The user
+  /// can still flip any of them afterwards in Settings → Payment methods. The parent currency
   /// is left alone: changing it is its own step, with its own rates.
   Future<void> setCountry(String code) {
     final d = paymentDefaultsFor(code);

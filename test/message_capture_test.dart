@@ -13,7 +13,7 @@ void main() {
   setUp(() => db = AppDatabase(NativeDatabase.memory()));
   tearDown(() => db.close());
 
-  RawMessage msg(String body, {DateTime? at, String sender = 'AD-IPPBNK'}) =>
+  RawMessage msg(String body, {DateTime? at, String sender = 'AD-BANKXX'}) =>
       RawMessage(
         body: body,
         sender: sender,
@@ -148,7 +148,7 @@ void main() {
       await ingest(msg('Rs.2,000.00 credited to A/c XX1234'));
       final card = (await db.watchPendingCards().first).single;
       final salary = (await db.watchCategories(CategoryKind.income).first)
-          .firstWhere((c) => c.name == 'Salary')
+          .firstWhere((c) => c.name == 'Part-time Job')
           .id;
 
       await db.approvePending(card.id,

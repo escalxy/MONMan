@@ -383,7 +383,7 @@ class _OwnOweRow extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: 2),
-        // A lakh-sized figure shrinks rather than wrapping into its neighbour.
+        // A very large figure shrinks rather than wrapping into its neighbour.
         FittedBox(
           fit: BoxFit.scaleDown,
           alignment: Alignment.centerLeft,
@@ -551,7 +551,7 @@ class _AccountTile extends ConsumerWidget {
               subtitle: const Tr('Name, colour and icon'),
               onTap: () => Navigator.of(sheetContext).pop(_AccountAction.edit),
             ),
-            // A debit card/UPI instrument holds no balance of its own (see
+            // A debit card / e-wallet link holds no balance of its own (see
             // Accounts.linkedAccountId) — there's nothing to warn about.
             if (account.linkedAccountId == null)
               AppListTile(

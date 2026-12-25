@@ -9,8 +9,7 @@ import '../../data/providers.dart';
 import '../../core/l10n/l10n.dart';
 
 /// Settings → Country: where the user lives. Picking one turns that
-/// country's features on by default — UPI for India, Venmo and Cash App
-/// for the US, Revolut in Europe — and decides whether voice add (double
+/// country's features on by default — Venmo and Cash App for the US, Revolut in Europe — and decides whether voice add (double
 /// tap ➕) is offered. Every payment method can still be flipped by hand in
 /// Settings → Payment methods. The main currency is its own setting.
 class CountrySettingsScreen extends ConsumerStatefulWidget {
@@ -47,7 +46,7 @@ class _CountrySettingsScreenState extends ConsumerState<CountrySettingsScreen> {
         children: [
           Tr(
             'Where you live decides which features are on to start with — '
-            'UPI and India\'s tools in India, Venmo in the US, and so on. '
+            'Venmo in the US, Revolut in Europe, and so on. '
             'You can still change each payment method yourself.',
             style: theme.textTheme.bodySmall?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
@@ -95,7 +94,6 @@ class _CountrySettingsScreenState extends ConsumerState<CountrySettingsScreen> {
     final messenger = ScaffoldMessenger.of(context);
     final d = paymentDefaultsFor(country.code);
     final on = [
-      if (d.upi) 'UPI',
       if (d.paypal) 'PayPal',
       if (d.venmo) 'Venmo',
       if (d.cashapp) 'Cash App',
@@ -111,7 +109,7 @@ class _CountrySettingsScreenState extends ConsumerState<CountrySettingsScreen> {
             on.isEmpty
                 ? tr('Payment methods: none on to start with.')
                 : tr('Payment methods on: {0}.', [on.join(', ')]),
-            if (isIndia(country.code)) tr("India's tools and voice add on."),
+            if (isIndia(country.code)) tr('Voice add on.'),
             if (currency.code != country.currencyCode)
               tr(
                 'Your main currency stays {0} — change it in Settings → '

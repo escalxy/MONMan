@@ -15,7 +15,7 @@ import '../../data/tables.dart';
 ///
 /// Every amount renders as a bare number (see [MoneyFormat.bare]) with the
 /// currency code spelled out once at the top, rather than a symbol. PDF's
-/// built-in fonts don't reliably carry currency-symbol glyphs (₹ included),
+/// built-in fonts don't reliably carry currency-symbol glyphs (₹, ₩, ฿…),
 /// and fixing that would mean either a network font fetch or a bundled font
 /// asset — neither fits an app that is otherwise fully offline. For the same
 /// reason, every string here sticks to plain ASCII (a hyphen, not an
@@ -409,7 +409,7 @@ String _accountTypeLabel(AccountType type) => switch (type) {
   AccountType.loan => 'Loan',
 };
 
-/// "HDFC ...1234" — whichever parts the account carries.
+/// "BCA ...1234" — whichever parts the account carries.
 String? _bankLine(AccountRow a) {
   final parts = <String>[];
   if (a.bankName != null && a.bankName!.isNotEmpty) parts.add(a.bankName!);

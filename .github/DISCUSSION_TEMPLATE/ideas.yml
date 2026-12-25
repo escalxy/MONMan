@@ -5,14 +5,14 @@ body:
       value: |
         Half-formed ideas belong here. Once an idea has a clear shape and someone
         is ready to build it, it graduates to a
-        [feature request](https://github.com/PATILYASHH/XPENC/issues/new?template=feature_request.yml).
+        [feature request](https://github.com/escalxy/MONMan/issues/new?template=feature_request.yml).
 
-        **Before you write:** XPENC is offline-first on purpose — no server, no
+        **Before you write:** MONMan is offline-first on purpose — no server, no
         sign-up, no account, data never leaves the device. Ideas that need a
         backend (cloud sync, shared budgets, web dashboard, "log in with…") are
         out of scope, not because they're bad but because they'd cost the one
         property the app is built around. See
-        [structure.md](https://github.com/PATILYASHH/XPENC/blob/master/structure.md)
+        [structure.md](https://github.com/escalxy/MONMan/blob/master/structure.md)
         for the reasoning.
   - type: textarea
     id: problem

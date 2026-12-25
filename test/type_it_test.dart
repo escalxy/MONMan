@@ -184,7 +184,7 @@ void main() {
     testWidgets('a keyword on a money-in category saves money in', (
       tester,
     ) async {
-      final salary = await category('Salary');
+      final salary = await category('Part-time Job');
       await db.setCategoryKeywords(salary.id, ['payday']);
       await open(tester);
       await type(tester, '50000 payday');

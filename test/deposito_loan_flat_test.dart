@@ -118,11 +118,11 @@ void main() {
   });
 
   group('layar pinjaman', () {
-    // No language pack is loaded: tr() hands the Indonesian keys back as
-    // they are, so 'Bunga flat' is found by its own text.
+    // No language pack is loaded: tr() hands the keys back as they are,
+    // so 'Flat rate' is found by its own text.
     setUp(() => L10n.debugUse('en', const {}));
 
-    testWidgets('toggle Bunga flat mengubah cicilan di layar pinjaman', (
+    testWidgets('Flat rate toggle changes the instalment on the loan screen', (
       tester,
     ) async {
       tester.view.physicalSize = const Size(1080, 3000);
@@ -138,12 +138,12 @@ void main() {
       // Default form: Rp1.000.000, 9% p.a., 5 tahun (60 bulan). Flat:
       // bunga Rp7.500/bulan, pokok 1.666.666 paise/bulan, cicilan
       // 2.416.666 paise (tampil Rp24.167), total 1.000.000 + 60 × 7.500.
-      expect(find.text('Bunga flat'), findsOneWidget);
+      expect(find.text('Flat rate'), findsOneWidget);
       expect(find.text('Prepay every month'), findsOneWidget);
       expect(find.text('Rp24.167'), findsNothing);
       expect(find.text('Total payable Rp1.450.000'), findsNothing);
 
-      await tester.tap(find.text('Bunga flat'));
+      await tester.tap(find.text('Flat rate'));
       await tester.pump();
 
       expect(find.text('Rp24.167'), findsOneWidget);

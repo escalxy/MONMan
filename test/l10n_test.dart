@@ -222,8 +222,8 @@ void main() {
         expect(find.byKey(Key('language-${l.code}')), findsOneWidget);
       }
       expect(find.text('日本語'), findsOneWidget);
-      // More languages → xpenc.in/languages, and importing a file by hand.
-      expect(find.byKey(const Key('language-more')), findsOneWidget);
+      // No outside download link; importing a file by hand stays.
+      expect(find.byKey(const Key('language-more')), findsNothing);
       expect(find.byKey(const Key('language-import')), findsOneWidget);
 
       Future<SettingRow> settings() async {

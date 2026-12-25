@@ -48,15 +48,15 @@ enum CalculatorKind {
   ),
   ppf(
     Icons.shield_outlined,
-    'Deposito',
-    'Deposito berjangka & tabungan',
+    'Time deposit',
+    'Yearly deposits, compounded',
     CalculatorSection.grow,
     indonesiaOnly: true,
   ),
   gst(
     Icons.percent_rounded,
     'PPN',
-    'Tambah atau kurangi PPN',
+    'Add or remove PPN',
     CalculatorSection.tax,
     indonesiaOnly: true,
   );

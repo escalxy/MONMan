@@ -11,7 +11,7 @@ import 'package:monman/features/persons/person_detail_screen.dart';
 
 /// A person's page says which way the money went — Money out (you gave)
 /// and Money in (you got) — and Settle up clears the balance in one tap.
-/// Same rules as `persons_upi_button_test.dart`: DB work in `runAsync`,
+/// Same rules as `persons_pay_button_test.dart`: DB work in `runAsync`,
 /// no `pumpAndSettle`, unmount before the end.
 void main() {
   late AppDatabase db;

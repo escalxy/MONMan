@@ -177,8 +177,8 @@ class MoreScreen extends ConsumerWidget {
           tr('Calculations'),
           route: '/more/calculations',
           subtitle: ref.watch(indonesiaToolsProvider)
-              ? tr('Cicilan, deposito, SIP, PPh 21, PPN')
-              : tr('Cicilan, deposito, SIP'),
+              ? tr('Loan EMI, deposits, SIP, PPh 21, PPN')
+              : tr('Loan EMI, deposits, SIP'),
           module: 'calculators',
         ),
       ]),

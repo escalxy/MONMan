@@ -32,10 +32,10 @@ enum TaxCountry {
 
   String get footnote => switch (this) {
     TaxCountry.indonesia =>
-      tr('Berdasarkan aturan PPh 21 terbaru (UU HPP, Pasal 17). '
-          'Menggunakan PTKP dan tarif progresif berlaku. '
-          'Perkiraan saja — konsultasikan dengan konsultan pajak atau DJP Online '
-          'sebelum melaporkan SPT.'),
+      tr('Based on the latest PPh 21 rules (UU HPP, Article 17), '
+          'using current PTKP and progressive rates. '
+          'Estimate only — check with a tax consultant or DJP Online '
+          'before filing your SPT.'),
   };
 }
 

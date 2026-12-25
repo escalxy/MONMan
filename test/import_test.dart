@@ -31,7 +31,7 @@ void main() {
       amount: Money.fromRupees(1000),
       accountId: cash,
       categoryId: (await source.watchCategories(CategoryKind.income).first)
-          .firstWhere((c) => c.name == 'Salary')
+          .firstWhere((c) => c.name == 'Part-time Job')
           .id,
       date: DateTime(2026, 7, 1),
     );

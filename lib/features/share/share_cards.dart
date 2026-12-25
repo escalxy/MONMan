@@ -207,14 +207,7 @@ class _Frame extends StatelessWidget {
                   ),
                   const SizedBox(height: 14),
                   Text(
-                    tr(
-                      'Tracked with {0} · '
-                      '{1}',
-                      [
-                        AppInfo.name,
-                        AppInfo.websiteUrl.replaceFirst('https://', ''),
-                      ],
-                    ),
+                    tr('Tracked with {0}', [AppInfo.name]),
                     textAlign: TextAlign.center,
                     style: TextStyle(fontSize: 11, color: p.faint),
                   ),

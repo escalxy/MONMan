@@ -1310,7 +1310,7 @@ class _MetricTile extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 6),
-          // A large system font or a lakh-sized figure must shrink, not wrap.
+          // A large system font or a very large figure must shrink, not wrap.
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: Alignment.centerLeft,
@@ -1555,7 +1555,7 @@ class _AccountRow extends StatelessWidget {
         overflow: TextOverflow.ellipsis,
         style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500),
       ),
-      // A lakh-sized balance must shrink, not shove the name off the row.
+      // A very large balance must shrink, not shove the name off the row.
       trailing: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 140),
         child: FittedBox(
@@ -1948,7 +1948,7 @@ class _PersonDuesTile extends StatelessWidget {
           ),
         ],
       ),
-      // A lakh-sized balance must shrink, not shove the name off the row.
+      // A very large balance must shrink, not shove the name off the row.
       trailing: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 120),
         child: FittedBox(

@@ -2,14 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
-import '../../core/branding/app_info.dart';
 import '../../core/currency.dart';
 import '../../core/group_split_math.dart';
 import '../../core/money.dart';
 import '../../core/payments/cashapp_launcher.dart';
 import '../../core/payments/paypal_launcher.dart';
 import '../../core/payments/revolut_launcher.dart';
-import '../../core/payments/upi_launcher.dart';
 import '../../core/payments/venmo_launcher.dart';
 import '../../core/widgets/money_text.dart';
 import '../../data/database.dart';
@@ -24,7 +22,7 @@ import '../../core/l10n/l10n.dart';
 
 /// Who "I" am on a shared page. A statement goes to the *other* person, so
 /// "You owe Ram" would read backwards on their phone — with the user's own
-/// name set (Settings → UPI name) it reads "Yash owes Ram" instead.
+/// name set (Settings → Persons → Your name) it reads "Ditya owes Ram" instead.
 class ShareOwner {
   const ShareOwner(this.name);
 
@@ -36,13 +34,13 @@ class ShareOwner {
     return ShareOwner(name == null || name.isEmpty ? null : name);
   }
 
-  /// "You" / "Yash" — as a sentence's subject.
+  /// "You" / "Ditya" — as a sentence's subject.
   String get subject => name ?? tr('You');
 
-  /// "you" / "Yash" — as its object.
+  /// "you" / "Ditya" — as its object.
   String get object => name ?? 'you';
 
-  /// "You gave" / "Yash gave".
+  /// "You gave" / "Ditya gave".
   String get gave => tr('{0} gave', [subject]);
 
   /// The plain-language reading of a balance with [other]: `+` they owe me.
@@ -70,50 +68,34 @@ class PaymentQr {
     this.payTo,
   });
 
-  /// "UPI", "PayPal"...
+  /// "PayPal", "Venmo"...
   final String method;
 
   /// The ID as the user typed it — shown under the code.
   final String id;
 
-  /// What the code encodes: a `upi://pay` link, a paypal.me link...
+  /// What the code encodes: a paypal.me link, a Venmo link...
   final String link;
   final Money amount;
 
-  /// How to scan it — "Scan with any UPI app".
+  /// How to scan it — "Scan with your phone camera".
   final String hint;
 
   /// The user's name, when set.
   final String? payTo;
 
-  /// One per payment method that's on and has the user's own ID, UPI first.
+  /// One per payment method that's on and has the user's own ID.
   /// Empty unless [owed] is positive — there's nothing to pay otherwise.
   static List<PaymentQr> optionsFor(ProviderContainer ref, Money owed) {
     if (!owed.isPositive) return const [];
     String? own(String? v) => (v?.trim().isEmpty ?? true) ? null : v!.trim();
     final name = own(ref.read(myUpiNameProvider));
     final camera = tr('Scan with your phone camera');
-    final upi = own(ref.read(myUpiIdProvider));
     final paypal = own(ref.read(myPaypalProvider));
     final venmo = own(ref.read(myVenmoProvider));
     final cashapp = own(ref.read(myCashappProvider));
     final revolut = own(ref.read(myRevolutProvider));
     return [
-      if (upi != null && ref.read(upiEnabledProvider))
-        PaymentQr(
-          method: 'UPI',
-          id: upi,
-          link: UpiLauncher.buildUri(
-            action: UpiAction.pay,
-            payeeUpiId: upi,
-            payeeName: name ?? '',
-            amount: owed,
-            note: 'Settlement via ${AppInfo.name}',
-          ).toString(),
-          amount: owed,
-          hint: tr('Scan with any UPI app'),
-          payTo: name,
-        ),
       if (paypal != null && ref.read(paypalEnabledProvider))
         PaymentQr(
           method: 'PayPal',
@@ -169,8 +151,9 @@ class PaymentQr {
 
 /// [phone] as WhatsApp's chat id: international digits, no `+`. Null when
 /// the country can't be told — WhatsApp then lets the user pick the chat,
-/// which beats opening a stranger's. A bare 10-digit number counts as
-/// Indian when the app runs in rupees.
+/// which beats opening a stranger's. A bare local number without a country
+/// code is only expanded for INR (10 digits, +91); other currencies need
+/// `+` or `00` (e.g. `+62812…`).
 String? whatsappJid(String? phone, {required String currencyCode}) {
   final raw = phone?.trim() ?? '';
   if (raw.isEmpty) return null;
@@ -223,7 +206,7 @@ class TransactionShare {
   /// The currency the amount is in — the row's own, else the app's.
   final Currency currency;
 
-  /// "Paid via HDFC", "HDFC → Cash"...
+  /// "Paid via BCA", "BCA → Cash"...
   final String account;
 
   /// "Food › Dining". Null for a transfer, a correction or a split.

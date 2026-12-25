@@ -8,7 +8,7 @@ import 'package:monman/data/tables.dart';
 import 'package:monman/features/message_capture/parser/bank_message.dart';
 
 /// Local AI is gone (schema 101): a 1.6.7 beta database that had it must
-/// open cleanly, lose only the AI's memory, and gain the GitHub bank senders.
+/// open cleanly, lose only the AI's memory, and gain the shipped bank senders.
 void main() {
   Future<AppDatabase> betaV100(File file) async {
     final old = AppDatabase(NativeDatabase(file));
@@ -27,7 +27,7 @@ void main() {
       'DEFAULT 0 CHECK ("ai_read" IN (0, 1))',
     );
     await old.customStatement(
-      "DELETE FROM sender_rules WHERE sender_pattern = 'FEDBNK'",
+      "DELETE FROM sender_rules WHERE sender_pattern = 'DANA'",
     );
     await old.customStatement('PRAGMA user_version = 100');
     await old.close();
@@ -51,14 +51,14 @@ void main() {
     expect(tables, isEmpty);
   });
 
-  test('Federal Bank (#211) joins the sender list on upgrade', () async {
+  test('a missing shipped sender joins the list on upgrade', () async {
     final db = await betaV100(File('${dir.path}/v100.sqlite'));
     addTearDown(db.close);
     final rules = await db.watchSenderRules().first;
-    final federal = rules.where((r) => r.senderPattern == 'FEDBNK');
-    expect(federal, hasLength(1));
-    expect(federal.single.bankName, 'Federal Bank');
-    expect(federal.single.enabled, isTrue);
+    final dana = rules.where((r) => r.senderPattern == 'DANA');
+    expect(dana, hasLength(1));
+    expect(dana.single.bankName, 'DANA');
+    expect(dana.single.enabled, isTrue);
   });
 
   test('a capture card still saves where ai_read is left behind', () async {
@@ -67,7 +67,7 @@ void main() {
     final id = await db.ingestMessage(
       RawMessage(
         body: 'Rs.320.00 debited from A/c XX1234 at SWIGGY on 09-07-26.',
-        sender: 'AD-IPPBNK',
+        sender: 'AD-BANKXX',
         receivedAt: DateTime(2026, 11, 20, 10),
       ),
       ParsedMessage(

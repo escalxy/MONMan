@@ -75,7 +75,15 @@ void main() {
       await db.setCountry('in');
       s = await db.getSettings();
       expect(s.countryCode, 'IN');
-      expect((s.upiEnabled, s.paypalEnabled, s.venmoEnabled), (true, false, false));
+      // UPI is no longer offered, so even India leaves it off.
+      expect(
+        (s.upiEnabled, s.paypalEnabled, s.venmoEnabled),
+        (false, false, false),
+      );
+
+      await db.setCountry('ID');
+      s = await db.getSettings();
+      expect((s.upiEnabled, s.paypalEnabled), (false, true));
 
       await db.setCountry('DE');
       s = await db.getSettings();

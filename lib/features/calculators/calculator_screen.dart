@@ -125,8 +125,8 @@ class _DepositCalculatorScreenState extends State<DepositCalculatorScreen>
         CalcModeToggle(
           value: _taxWithholding,
           options: {
-            true: tr('Potongan pajak bunga final 20%'),
-            false: tr('Tanpa pajak'),
+            true: tr('Final 20% tax'),
+            false: tr('No tax'),
           },
           onChanged: (v) => setState(() => _taxWithholding = v),
         ),
@@ -152,11 +152,11 @@ class _DepositCalculatorScreenState extends State<DepositCalculatorScreen>
           const SizedBox(height: 12),
           CalcBreakdownCard(
             rows: [
-              CalcRow(tr('Bunga kotor'), formatInr(result.returns)),
-              CalcRow(tr('Pajak (20%)'), formatInr(result.tax)),
-              CalcRow(tr('Bunga bersih'), formatInr(result.netInterest)),
+              CalcRow(tr('Gross interest'), formatInr(result.returns)),
+              CalcRow(tr('Tax (20%)'), formatInr(result.tax)),
+              CalcRow(tr('Net interest'), formatInr(result.netInterest)),
               CalcRow(
-                tr('Nilai jatuh tempo'),
+                tr('Maturity value'),
                 formatInr(result.netMaturity),
                 bold: true,
               ),
@@ -315,35 +315,35 @@ class _DepositoBerjangkaCalculatorScreenState
     );
 
     return CalculatorScaffold(
-      title: tr('Deposito Berjangka'),
+      title: tr('Time deposit'),
       footnote: tr(
-        'Estimasi saja. Bunga aktual tergantung produk dan bank pilihan kamu.',
+        'Estimate only. Actual interest depends on your bank and product.',
       ),
       children: [
         CalcField(
           controller: _deposit,
-          label: tr('Setoran tahunan'),
+          label: tr('Yearly deposit'),
           prefix: MoneyFormat.inputPrefix,
         ),
         CalcFieldPair(
-          CalcField(controller: _rate, label: tr('Bunga/tahun'), suffix: '%'),
+          CalcField(controller: _rate, label: tr('Interest/year'), suffix: '%'),
           CalcField(
             controller: _years,
-            label: tr('Jangka waktu'),
-            suffix: 'thn',
+            label: tr('Term'),
+            suffix: 'yrs',
             decimal: false,
           ),
         ),
         const SizedBox(height: 4),
         CalcResultCard(
-          label: tr('Nilai jatuh tempo'),
+          label: tr('Maturity value'),
           value: deposito.result.maturity,
           format: formatInr,
-          sub: tr('Bunga majemuk tahunan'),
+          sub: tr('Compounded yearly'),
           parts: [
-            CalcPart(tr('Total setoran'), deposito.result.invested, cs.primary),
+            CalcPart(tr('Total deposited'), deposito.result.invested, cs.primary),
             CalcPart(
-              tr('Bunga diperoleh'),
+              tr('Interest earned'),
               deposito.result.returns,
               AppColors.income,
             ),
@@ -352,7 +352,7 @@ class _DepositoBerjangkaCalculatorScreenState
         if (deposito.yearEndBalances.isNotEmpty) ...[
           const SizedBox(height: 20),
           Tr(
-            'Saldo akhir tahun',
+            'Year-end balance',
             style: theme.textTheme.titleSmall?.copyWith(
               fontWeight: FontWeight.w700,
             ),
@@ -362,7 +362,7 @@ class _DepositoBerjangkaCalculatorScreenState
             rows: [
               for (var y = 0; y < deposito.yearEndBalances.length; y++)
                 CalcRow(
-                  tr('Tahun {0}', [y + 1]),
+                  tr('Year {0}', [y + 1]),
                   formatInr(deposito.yearEndBalances[y]),
                 ),
             ],
@@ -407,17 +407,17 @@ class _PpnCalculatorScreenState extends State<PpnCalculatorScreen>
       children: [
         CalcModeToggle(
           value: _inclusive,
-          options: {false: tr('Tambah PPN'), true: tr('Kurangi PPN')},
+          options: {false: tr('Add PPN'), true: tr('Remove PPN')},
           onChanged: (v) => setState(() => _inclusive = v),
         ),
         CalcField(
           controller: _amount,
           label: _inclusive
-              ? tr('Harga sudah termasuk PPN')
-              : tr('Harga belum termasuk PPN'),
+              ? tr('Price incl. PPN')
+              : tr('Price excl. PPN'),
           prefix: MoneyFormat.inputPrefix,
         ),
-        CalcField(controller: _rate, label: tr('Tarif PPN'), suffix: '%'),
+        CalcField(controller: _rate, label: tr('PPN rate'), suffix: '%'),
         Padding(
           padding: const EdgeInsets.only(bottom: 16),
           child: Wrap(
@@ -434,18 +434,18 @@ class _PpnCalculatorScreenState extends State<PpnCalculatorScreen>
           ),
         ),
         CalcResultCard(
-          label: _inclusive ? tr('Harga sebelum PPN') : tr('Harga termasuk PPN'),
+          label: _inclusive ? tr('Price before PPN') : tr('Price incl. PPN'),
           value: _inclusive ? ppn.base : ppn.total,
           format: formatInr,
           parts: [
-            CalcPart(tr('Harga dasar'), ppn.base, cs.primary),
+            CalcPart(tr('Base price'), ppn.base, cs.primary),
             CalcPart('PPN (${_trim(rate)}%)', ppn.tax, AppColors.expense),
           ],
         ),
         const SizedBox(height: 12),
         CalcBreakdownCard(
           rows: [
-            CalcRow(tr('Harga dasar'), formatInr(ppn.base)),
+            CalcRow(tr('Base price'), formatInr(ppn.base)),
             CalcRow('PPN ${_trim(rate)}%', formatInr(ppn.tax)),
             CalcRow(tr('Total'), formatInr(ppn.total), bold: true),
           ],

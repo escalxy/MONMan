@@ -95,16 +95,16 @@ class _LoanCalculatorScreenState extends State<LoanCalculatorScreen>
         CalcModeToggle(
           value: _flat,
           options: {
-            false: tr('Bunga efektif (anuitas)'),
-            true: tr('Bunga flat'),
+            false: tr('Effective (annuity)'),
+            true: tr('Flat rate'),
           },
           onChanged: (v) => setState(() => _flat = v),
         ),
         Padding(
           padding: const EdgeInsets.only(bottom: 16),
           child: Tr(
-            'Flat umum untuk kredit kendaraan/KTA, efektif/anuitas umum '
-            'untuk KPR.',
+            'Flat rate is common for vehicle loans and KTA; effective '
+            '(annuity) for KPR mortgages.',
             style: theme.textTheme.bodySmall?.copyWith(
               color: cs.onSurfaceVariant,
             ),

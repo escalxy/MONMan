@@ -24,7 +24,7 @@ void main() {
       (await db.watchCategories(k).first).firstWhere((c) => c.name == name).id;
 
   Future<int?> ingest(String body,
-      {String sender = 'AD-IPPBNK', DateTime? at}) async {
+      {String sender = 'AD-BANKXX', DateTime? at}) async {
     final m = RawMessage(
       body: body,
       sender: sender,
@@ -123,10 +123,10 @@ void main() {
         'Rs.200.00 debited from A/c XXXX1234 to VPA shop@upi (UPI Ref no 123456789012)',
         at: bankAt,
       );
-      // PhonePe: no A/c, and a different reference format entirely.
+      // A payment app: no A/c, and a different reference format entirely.
       await ingest(
-        'Rs.200 paid to Merchant via PhonePe. UPI transaction ID T2407091234567890',
-        sender: 'AD-PHONPE',
+        'Rs.200 paid to Merchant via PayApp. UPI transaction ID T2407091234567890',
+        sender: 'AD-PAYAPP',
         at: bankAt.add(const Duration(minutes: 1)),
       );
 
@@ -142,8 +142,8 @@ void main() {
     test('different amounts are never deduped', () async {
       final t = DateTime(2026, 7, 9, 10, 0);
       await ingest('Rs.200.00 debited from A/c XXXX1234', at: t);
-      await ingest('Rs.350 paid via PhonePe',
-          sender: 'AD-PHONPE', at: t.add(const Duration(minutes: 1)));
+      await ingest('Rs.350 paid via PayApp',
+          sender: 'AD-PAYAPP', at: t.add(const Duration(minutes: 1)));
 
       final cards = await db.watchPendingCards().first;
       expect(cards, hasLength(2), reason: 'dedupe must not eat real spending');
@@ -152,8 +152,8 @@ void main() {
     test('a duplicate-flagged card can never be auto-approved', () async {
       final t = DateTime(2026, 7, 9, 10, 0);
       await ingest('Rs.200.00 debited from A/c XXXX1234', at: t);
-      final id = await ingest('Rs.200 paid via PhonePe',
-          sender: 'AD-PHONPE', at: t.add(const Duration(minutes: 1)));
+      final id = await ingest('Rs.200 paid via PayApp',
+          sender: 'AD-PAYAPP', at: t.add(const Duration(minutes: 1)));
 
       final card = await db.pendingById(id!);
       expect(card!.status, PendingStatus.duplicate);

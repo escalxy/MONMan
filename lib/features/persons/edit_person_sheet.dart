@@ -55,9 +55,6 @@ class _EditPersonSheetState extends ConsumerState<EditPersonSheet> {
   late final _noteController = TextEditingController(
     text: widget.person?.note ?? '',
   );
-  late final _upiIdController = TextEditingController(
-    text: widget.person?.upiId ?? '',
-  );
   late final _paypalController = TextEditingController(
     text: widget.person?.paypal ?? '',
   );
@@ -91,7 +88,6 @@ class _EditPersonSheetState extends ConsumerState<EditPersonSheet> {
     _nameController.dispose();
     _contactController.dispose();
     _noteController.dispose();
-    _upiIdController.dispose();
     _paypalController.dispose();
     _venmoController.dispose();
     _cashappController.dispose();
@@ -360,7 +356,6 @@ class _EditPersonSheetState extends ConsumerState<EditPersonSheet> {
         name,
         contact: _contactController.text.trim().nullIfEmpty,
         note: _noteController.text.trim().nullIfEmpty,
-        upiId: _upiIdController.text.trim().nullIfEmpty,
         phone: _phoneController.text.trim().nullIfEmpty,
         paypal: _paypalController.text.trim().nullIfEmpty,
         venmo: _venmoController.text.trim().nullIfEmpty,
@@ -377,7 +372,9 @@ class _EditPersonSheetState extends ConsumerState<EditPersonSheet> {
         name: name,
         contact: _contactController.text.trim().nullIfEmpty,
         note: _noteController.text.trim().nullIfEmpty,
-        upiId: _upiIdController.text.trim().nullIfEmpty,
+        // No field edits it any more; keep whatever an old install or
+        // backup stored instead of clearing it.
+        upiId: person.upiId,
         phone: _phoneController.text.trim().nullIfEmpty,
         paypal: _paypalController.text.trim().nullIfEmpty,
         venmo: _venmoController.text.trim().nullIfEmpty,
@@ -393,7 +390,6 @@ class _EditPersonSheetState extends ConsumerState<EditPersonSheet> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final upiEnabled = ref.watch(upiEnabledProvider);
     final paypalEnabled = ref.watch(paypalEnabledProvider);
     final venmoEnabled = ref.watch(venmoEnabledProvider);
     final cashappEnabled = ref.watch(cashappEnabledProvider);
@@ -402,7 +398,6 @@ class _EditPersonSheetState extends ConsumerState<EditPersonSheet> {
     final contactsOn = ref.watch(contactsAccessProvider).valueOrNull ?? false;
     final friendsOn = widget.person == null && connectorFriendsShown(ref);
     final anyPaymentMethodEnabled =
-        upiEnabled ||
         paypalEnabled ||
         venmoEnabled ||
         cashappEnabled ||
@@ -502,7 +497,7 @@ class _EditPersonSheetState extends ConsumerState<EditPersonSheet> {
               textInputAction: TextInputAction.next,
               decoration: InputDecoration(
                 labelText: tr('Name'),
-                hintText: tr('e.g. Yash'),
+                hintText: tr('e.g. Ditya'),
                 suffixIcon: contactsOn
                     ? IconButton(
                         tooltip: widget.person == null
@@ -550,18 +545,6 @@ class _EditPersonSheetState extends ConsumerState<EditPersonSheet> {
                 ),
               ),
               const SizedBox(height: 10),
-              if (upiEnabled) ...[
-                TextField(
-                  controller: _upiIdController,
-                  textInputAction: TextInputAction.next,
-                  autocorrect: false,
-                  decoration: InputDecoration(
-                    labelText: tr('UPI ID'),
-                    hintText: tr('e.g. rahul@okhdfcbank'),
-                  ),
-                ),
-                const SizedBox(height: 12),
-              ],
               if (paypalEnabled) ...[
                 TextField(
                   controller: _paypalController,

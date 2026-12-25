@@ -9,7 +9,7 @@ typedef VoiceCategory = ({int id, String name, bool income});
 /// sets money in or out by its category when nothing else said which.
 typedef EntryKeyword = ({String word, int categoryId});
 
-/// An account an entry can name — "34 lunch hdfc".
+/// An account an entry can name — "34 lunch bca".
 typedef EntryAccount = ({int id, String name});
 
 /// What a spoken sentence came to — everything optional except the type,

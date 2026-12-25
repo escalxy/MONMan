@@ -7,7 +7,7 @@ import 'message_source.dart';
 import 'parser/bank_message.dart';
 
 /// Someone who has texted this phone (never a phone number — only senders
-/// like `JD-HDFCBK-S`), for Auto money tracking's "Found in your messages".
+/// like `BCA` or `BRI-INFO`), for Auto money tracking's "Found in your messages".
 class InboxSender {
   const InboxSender({
     required this.sender,
@@ -36,7 +36,7 @@ abstract interface class SmsInbox {
   Future<PermissionState> requestPermission();
 
   /// Messages after [since] from senders containing one of [senders]
-  /// (sender codes, `HDFCBK`) — oldest first, or [newestFirst].
+  /// (sender codes, `BCA`) — oldest first, or [newestFirst].
   Future<List<RawMessage>> messages({
     required DateTime since,
     required List<String> senders,

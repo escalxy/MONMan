@@ -468,7 +468,7 @@ class _BalanceHero extends StatelessWidget {
 /// balance filled in, so one tap clears it. "Mark as repaid" — a distinct
 /// entry point that counts the repayment as money in — only shows when
 /// there's a balance to repay and the setting is on (see
-/// [countRepaymentsAsIncomeProvider]). Paying or requesting it through UPI
+/// [countRepaymentsAsIncomeProvider]). Paying or requesting it through PayPal
 /// and the rest is the Pay / Request button in the top bar
 /// ([PersonPayButton]).
 class _ActionButtons extends ConsumerWidget {

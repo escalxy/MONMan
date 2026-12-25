@@ -53,7 +53,7 @@ class _AddAccountSheetState extends ConsumerState<AddAccountSheet> {
   bool _submitting = false;
 
   /// Null = parent currency (the default for every account). Never offered
-  /// for a debit card / UPI instrument, which always mirrors the account it
+  /// for a debit card / e-wallet link, which always mirrors the account it
   /// draws from.
   String? _currencyCode;
 
@@ -195,7 +195,7 @@ class _AddAccountSheetState extends ConsumerState<AddAccountSheet> {
               textInputAction: TextInputAction.next,
               decoration: InputDecoration(
                 labelText: tr('Name'),
-                hintText: tr('e.g. Wallet, IPPB Savings'),
+                hintText: tr('e.g. Wallet, BCA Savings'),
                 // The two cash places most people keep (GitHub #171): what's
                 // in the wallet, and the stash at home you "withdraw" from
                 // like an ATM — both plain Cash accounts, only the name and
@@ -325,7 +325,7 @@ class _AddAccountSheetState extends ConsumerState<AddAccountSheet> {
             textCapitalization: TextCapitalization.words,
             decoration: InputDecoration(
               labelText: tr('Bank name'),
-              hintText: tr('e.g. India Post Payments Bank (IPPB)'),
+              hintText: tr('e.g. Bank Central Asia (BCA)'),
             ),
           ),
           const SizedBox(height: 16),
@@ -358,7 +358,7 @@ class _AddAccountSheetState extends ConsumerState<AddAccountSheet> {
         return [
           _infoTile(
             theme,
-            tr('A pay-later account (Simpl, LazyPay, Amazon Pay Later, …) holds '
+            tr('A pay-later account (SPayLater, Kredivo, Akulaku PayLater, …) holds '
             'its own balance, just like a credit card. Spending makes it '
             'negative (what you owe); paying it off is a Transfer from your '
             'bank.'),

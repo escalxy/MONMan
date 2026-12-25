@@ -6,7 +6,7 @@ import '../../core/l10n/l10n.dart';
 
 /// One payment method's worth of state for a [PersonPaymentRow] — a button
 /// label, the id used to decide whether it's ready, and the launch attempt
-/// itself. [missingLabel] names the id in prose (e.g. "UPI ID") for the
+/// itself. [missingLabel] names the id in prose (e.g. "PayPal.me ID") for the
 /// row's combined nudge text; it deliberately excludes whose id it is —
 /// the caller's hint template supplies that ("their" vs "your").
 class PaymentMethodSpec {
@@ -24,14 +24,14 @@ class PaymentMethodSpec {
   final String? id;
 
   /// Launches the payment link; returns whether it actually opened
-  /// something (mirrors `UpiLauncher.launch` and friends).
+  /// something (mirrors `PaypalLauncher.launch` and friends).
   final Future<bool> Function() attempt;
 
   bool get ready => id != null && id!.trim().isNotEmpty;
 }
 
 /// A "Pay"/"Request" section: a label, a Beta badge, one button per
-/// payment method (UPI, PayPal, Venmo, Cash App, Revolut, ...), and — when
+/// payment method (PayPal, Venmo, Cash App, Revolut, ...), and — when
 /// any aren't set up yet — a single combined nudge naming them, rather than
 /// one hint line per method. A method whose id isn't set stays visible but
 /// disabled, never silently hidden, since that reads as broken rather than

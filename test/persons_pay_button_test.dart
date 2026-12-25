@@ -8,6 +8,7 @@ import 'package:monman/data/database.dart';
 import 'package:monman/data/providers.dart';
 import 'package:monman/data/tables.dart';
 import 'package:monman/features/persons/person_detail_screen.dart';
+import 'package:monman/features/persons/persons_screen.dart';
 
 /// Pay / Request on a person's page: one button in the top bar (Request
 /// when they owe you, Pay when you owe them) opening a sheet of payment
@@ -89,7 +90,8 @@ void main() {
       await openPaySheet(tester);
       expect(tester.takeException(), isNull);
       expect(find.text('Request from Ram'), findsOneWidget);
-      expect(subtitleOf(tester, 'UPI'), 'Add your UPI ID in Settings');
+      // UPI (India-only) is gone from the sheet.
+      expect(find.byKey(const Key('pay-method-UPI')), findsNothing);
       expect(subtitleOf(tester, 'PayPal'), 'Add your PayPal.me ID in Settings');
       expect(subtitleOf(tester, 'Venmo'), 'Add your Venmo username in Settings');
       expect(subtitleOf(tester, 'Cash App'), 'Add your Cashtag in Settings');
@@ -101,32 +103,40 @@ void main() {
     },
   );
 
-  testWidgets('setting my UPI ID readies only UPI in the Request sheet', (
-    tester,
-  ) async {
-    final ram = await tester.runAsync(() async {
-      final id = await db.addPerson('Ram');
-      await db.addPersonEntry(
-        personId: id,
-        direction: PersonDirection.theyOwe,
-        amount: Money.fromRupees(500),
-        date: DateTime.now(),
-        accountId: await cashId(),
-      );
-      await db.setMyUpiId('me@okhdfcbank');
-      return id;
-    });
+  testWidgets(
+    'setting my PayPal ID readies only PayPal; an old stored UPI ID '
+    'shows nothing',
+    (tester) async {
+      final ram = await tester.runAsync(() async {
+        final id = await db.addPerson('Ram');
+        await db.addPersonEntry(
+          personId: id,
+          direction: PersonDirection.theyOwe,
+          amount: Money.fromRupees(500),
+          date: DateTime.now(),
+          accountId: await cashId(),
+        );
+        // Left over from an old install or backup.
+        await db.setMyUpiId('me@bank');
+        await db.setMyPaypal('budi');
+        return id;
+      });
 
-    await pump(tester, PersonDetailScreen(personId: ram!));
-    await openPaySheet(tester);
-    expect(tester.takeException(), isNull);
-    expect(subtitleOf(tester, 'UPI'), 'me@okhdfcbank');
-    expect(subtitleOf(tester, 'PayPal'), 'Add your PayPal.me ID in Settings');
-    await unmount(tester);
-  });
+      await pump(tester, PersonDetailScreen(personId: ram!));
+      await openPaySheet(tester);
+      expect(tester.takeException(), isNull);
+      expect(find.byKey(const Key('pay-method-UPI')), findsNothing);
+      expect(subtitleOf(tester, 'PayPal'), 'budi');
+      expect(
+        subtitleOf(tester, 'Venmo'),
+        'Add your Venmo username in Settings',
+      );
+      await unmount(tester);
+    },
+  );
 
   testWidgets(
-    "balance negative: the bar offers Pay, and their UPI ID readies it",
+    "balance negative: the bar offers Pay, and their PayPal ID readies it",
     (tester) async {
       final ram = await tester.runAsync(() async {
         final id = await db.addPerson('Ram');
@@ -146,15 +156,21 @@ void main() {
       expect(find.byTooltip('Request'), findsNothing);
       await openPaySheet(tester);
       expect(find.text('Pay Ram'), findsOneWidget);
-      expect(subtitleOf(tester, 'UPI'), "Add Ram's UPI ID");
+      expect(subtitleOf(tester, 'PayPal'), "Add Ram's PayPal.me ID");
       await unmount(tester);
 
       await tester.runAsync(
-        () => db.updatePerson(id: ram, name: 'Ram', upiId: 'ram@okaxis'),
+        () => db.updatePerson(
+          id: ram,
+          name: 'Ram',
+          upiId: 'ram@bank',
+          paypal: 'ram',
+        ),
       );
       await pump(tester, PersonDetailScreen(personId: ram));
       await openPaySheet(tester);
-      expect(subtitleOf(tester, 'UPI'), 'ram@okaxis');
+      expect(find.byKey(const Key('pay-method-UPI')), findsNothing);
+      expect(subtitleOf(tester, 'PayPal'), 'ram');
       await unmount(tester);
     },
   );
@@ -170,4 +186,17 @@ void main() {
     expect(find.byKey(const Key('person-pay')), findsNothing);
     await unmount(tester);
   });
+
+  testWidgets(
+    'the old *99# "Pay without internet" FAB stays gone, even with the '
+    'stored setting on',
+    (tester) async {
+      await tester.runAsync(() => db.setUssdPayEnabled(true));
+      await pump(tester, const PersonsScreen());
+      expect(tester.takeException(), isNull);
+      expect(find.byTooltip('Pay without internet'), findsNothing);
+      expect(find.byIcon(Icons.send_rounded), findsNothing);
+      await unmount(tester);
+    },
+  );
 }

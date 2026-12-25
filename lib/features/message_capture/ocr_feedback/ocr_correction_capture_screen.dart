@@ -12,7 +12,7 @@ import '../../../core/widgets/nav_bar_inset.dart';
 
 const ocrCorrectionAppLabels = [
   'Google Pay',
-  'PhonePe',
+  'GoPay',
   'Samsung Pay',
   'WhatsApp Pay',
   'Other',

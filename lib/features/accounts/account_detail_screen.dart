@@ -21,7 +21,7 @@ import '../../core/widgets/nav_bar_inset.dart';
 import '../../core/l10n/l10n.dart';
 
 /// [account]'s own currency — null for the parent currency, matching
-/// [AccountRow.currencyCode]'s own convention. A debit/UPI instrument
+/// [AccountRow.currencyCode]'s own convention. A debit card / e-wallet link
 /// carries no currency of its own, so this follows [AccountRow.linkedAccountId]
 /// once to the account that actually holds the money.
 Currency? _accountCurrency(
@@ -143,7 +143,7 @@ class _AccountDetailView extends ConsumerWidget {
                 showOut: account.showTransferOut,
               ),
             ),
-          // A linked instrument (debit card / UPI) holds no balance of its
+          // A linked instrument (debit card / e-wallet) holds no balance of its
           // own — there is no money on it to give a job to.
           if (account.linkedAccountId == null)
             SliverToBoxAdapter(child: EnvelopeSection(account: account)),
@@ -439,8 +439,8 @@ class _HeaderCard extends ConsumerWidget {
       ? MoneyFormat.symbol(m)
       : MoneyFormat.symbolIn(m, currency!);
 
-  /// "My cash is really ₹75, the app says ₹100": the user types what the
-  /// account actually holds and the difference is posted as one
+  /// "My cash is really Rp75.000, the app says Rp100.000": the user types
+  /// what the account actually holds and the difference is posted as one
   /// "Correction" transaction dated today (see
   /// [AppDatabase.correctAccountBalance]) — no fake spend, history left
   /// alone, and it counts against the MONMan Score's Tracking habit.
@@ -600,7 +600,7 @@ class _HeaderCard extends ConsumerWidget {
       );
   }
 
-  /// "HDFC •••• 1234" — whichever parts are present.
+  /// "BCA •••• 1234" — whichever parts are present.
   String? _bankLine(AccountRow a) {
     final parts = <String>[];
     if (a.bankName != null && a.bankName!.isNotEmpty) parts.add(a.bankName!);

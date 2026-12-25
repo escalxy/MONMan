@@ -9,7 +9,6 @@ import '../../core/money.dart';
 import '../../core/payments/cashapp_launcher.dart';
 import '../../core/payments/paypal_launcher.dart';
 import '../../core/payments/revolut_launcher.dart';
-import '../../core/payments/upi_launcher.dart';
 import '../../core/payments/venmo_launcher.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/app_surfaces.dart';
@@ -27,8 +26,7 @@ import '../../core/l10n/l10n.dart';
 /// Persons).
 bool personPayAvailable(WidgetRef ref, Money balance) =>
     !balance.isZero &&
-    (ref.watch(upiEnabledProvider) ||
-        ref.watch(paypalEnabledProvider) ||
+    (ref.watch(paypalEnabledProvider) ||
         ref.watch(venmoEnabledProvider) ||
         ref.watch(cashappEnabledProvider) ||
         ref.watch(revolutEnabledProvider));
@@ -58,7 +56,7 @@ class PersonPayButton extends ConsumerWidget {
   }
 }
 
-/// UPI, PayPal, Venmo, Cash App, Revolut — whichever are on — for settling
+/// PayPal, Venmo, Cash App, Revolut — whichever are on — for settling
 /// [balance] with [person]: requesting it when they owe you, paying it when
 /// you owe them. A method that isn't set up yet stays in the list, saying
 /// what's missing; tapping it goes to where that's added.
@@ -75,7 +73,7 @@ Future<void> showPersonPaySheet(
     borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
   ),
   // The page's own context goes along: a Glass sheet leaves the tree as it
-  // closes, so "add their UPI ID" opens the next sheet from the page.
+  // closes, so "add their PayPal.me ID" opens the next sheet from the page.
   builder: (_) =>
       _PaySheet(person: person, balance: balance, pageContext: context),
 );
@@ -98,37 +96,14 @@ class _PaySheet extends ConsumerWidget {
     final request = balance.isPositive;
     final amount = balance.abs;
     final currencyCode = ref.watch(currencyProvider).code;
-    final myUpiName = ref.watch(myUpiNameProvider);
-    final myName = (myUpiName?.trim().isNotEmpty ?? false)
-        ? myUpiName!.trim()
-        : tr('MONMan user');
 
     // Requests go to *my* ids (they pay me); payments to *theirs*.
-    final upi = request ? ref.watch(myUpiIdProvider) : person.upiId;
     final paypal = request ? ref.watch(myPaypalProvider) : person.paypal;
     final venmo = request ? ref.watch(myVenmoProvider) : person.venmo;
     final cashapp = request ? ref.watch(myCashappProvider) : person.cashapp;
     final revolut = request ? ref.watch(myRevolutProvider) : person.revolut;
 
     final methods = <(IconData, PaymentMethodSpec)>[
-      if (ref.watch(upiEnabledProvider))
-        (
-          Icons.currency_rupee_rounded,
-          PaymentMethodSpec(
-            buttonLabel: 'UPI',
-            missingLabel: tr('UPI ID'),
-            id: upi,
-            attempt: () => UpiLauncher.launch(
-              action: request ? UpiAction.collect : UpiAction.pay,
-              payeeUpiId: upi!,
-              payeeName: request ? myName : person.name,
-              amount: amount,
-              note: request
-                  ? 'Requested via ${AppInfo.name}'
-                  : 'Settlement via ${AppInfo.name}',
-            ),
-          ),
-        ),
       if (ref.watch(paypalEnabledProvider))
         (
           FontAwesomeIcons.paypal.data,

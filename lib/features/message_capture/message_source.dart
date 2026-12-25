@@ -14,7 +14,7 @@ abstract interface class MessageSource {
   Future<bool> requestPermission();
 
   /// Messages received strictly after [since], oldest first. [senders] are
-  /// the codes the user tracks (`HDFCBK`); a source may use them to read
+  /// the codes the user tracks (`BCA`); a source may use them to read
   /// less, but the caller still checks every sender itself.
   Future<List<RawMessage>> messagesSince(
     DateTime since, {

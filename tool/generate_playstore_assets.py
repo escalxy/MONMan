@@ -78,7 +78,7 @@ def feature_graphic() -> Image.Image:
     tag = display_font(36, 500)
     small = display_font(21, 500)
 
-    tracked_text(d, (x0, 240), "XPENC", word, INK, tracking=0.14 * 104)
+    tracked_text(d, (x0, 240), "MONMan", word, INK, tracking=0.14 * 104)
     d.text((x0 + 4, 306), "Money, tracked honestly.", font=tag, fill=MUTED, anchor="ls")
     tracked_text(d, (x0 + 4, 356), "OFFLINE-FIRST  ·  OPEN SOURCE  ·  NO ADS",
                  small, FAINT, tracking=1.5)

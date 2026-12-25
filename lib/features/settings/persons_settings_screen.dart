@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/platform/platform_features.dart';
 import '../../core/widgets/app_surfaces.dart';
 import '../../data/providers.dart';
 import 'settings_common.dart';
@@ -20,14 +19,11 @@ class PersonsSettingsScreen extends ConsumerWidget {
     final cs = theme.colorScheme;
 
     final countRepaymentsAsIncome = ref.watch(countRepaymentsAsIncomeProvider);
-    final myUpiId = ref.watch(myUpiIdProvider);
     final myUpiName = ref.watch(myUpiNameProvider);
     final myPaypal = ref.watch(myPaypalProvider);
     final myVenmo = ref.watch(myVenmoProvider);
     final myCashapp = ref.watch(myCashappProvider);
     final myRevolut = ref.watch(myRevolutProvider);
-    final upiEnabled = ref.watch(upiEnabledProvider);
-    final ussdPayEnabled = ref.watch(ussdPayEnabledProvider);
     final paypalEnabled = ref.watch(paypalEnabledProvider);
     final venmoEnabled = ref.watch(venmoEnabledProvider);
     final cashappEnabled = ref.watch(cashappEnabledProvider);
@@ -81,54 +77,30 @@ class PersonsSettingsScreen extends ConsumerWidget {
           AppCard(
             child: Column(
               children: [
-                AppSwitchListTile(
+                // Stored as `myUpiName` (the column predates this tile);
+                // shares and requests read it as "my" name.
+                AppListTile(
                   contentPadding: const EdgeInsets.symmetric(horizontal: 16),
-                  title: const Text('UPI'),
-                  subtitle: const Tr('India'),
-                  value: upiEnabled,
-                  onChanged: (v) => ref.read(dbProvider).setUpiEnabled(v),
-                ),
-                if (upiEnabled) ...[
-                  Divider(height: 1, indent: 16),
-                  AppListTile(
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 16),
-                    leading: const AppIcon(Icons.qr_code_outlined),
-                    title: const Tr('My UPI ID'),
-                    subtitle: Text(
-                      (myUpiId?.isNotEmpty ?? false)
-                          ? myUpiId!
-                          : tr('Needed for the Beta "Request" button on a '
-                                'person who owes you'),
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: cs.onSurfaceVariant,
-                      ),
-                    ),
-                    trailing: const AppIcon(Icons.chevron_right_rounded),
-                    onTap: () => _showMyUpiDialog(
-                      context,
-                      ref,
-                      currentId: myUpiId,
-                      currentName: myUpiName,
+                  leading: const AppIcon(Icons.person_outline_rounded),
+                  title: const Tr('Your name'),
+                  subtitle: Text(
+                    (myUpiName?.isNotEmpty ?? false)
+                        ? myUpiName!
+                        : tr('Shown to whoever pays your request'),
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: cs.onSurfaceVariant,
                     ),
                   ),
-                  if (PlatformFeatures.ussdPay) ...[
-                    Divider(height: 1, indent: 16),
-                    AppListTile(
-                      contentPadding: const EdgeInsets.only(left: 16, right: 8),
-                      title: const Tr('Pay without internet (Beta)'),
-                      subtitle: const Tr(
-                        'Send via *99# USSD when you have no data — tap for '
-                        'how it works',
-                      ),
-                      onTap: () => _showUssdPayInfoSheet(context),
-                      trailing: Switch(
-                        value: ussdPayEnabled,
-                        onChanged: (v) =>
-                            ref.read(dbProvider).setUssdPayEnabled(v),
-                      ),
-                    ),
-                  ],
-                ],
+                  trailing: const AppIcon(Icons.chevron_right_rounded),
+                  onTap: () => _showMyIdDialog(
+                    context,
+                    ref,
+                    title: tr('Your name'),
+                    hintText: tr('e.g. Ditya'),
+                    currentId: myUpiName,
+                    onSave: (name) => ref.read(dbProvider).setMyUpiName(name),
+                  ),
+                ),
               ],
             ),
           ),
@@ -297,95 +269,8 @@ class PersonsSettingsScreen extends ConsumerWidget {
     );
   }
 
-  /// Explains *99# before anyone turns the beta on: what it is, what MONMan
-  /// can and can't automate, and what actually happens when they use it.
-  Future<void> _showUssdPayInfoSheet(BuildContext context) {
-    return showAppSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      showDragHandle: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-      ),
-      builder: (sheetContext) {
-        final theme = Theme.of(sheetContext);
-        return Padding(
-          padding: EdgeInsets.only(
-            left: 20,
-            right: 20,
-            bottom: MediaQuery.of(sheetContext).padding.bottom + 20,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Tr(
-                'Pay without internet (Beta)',
-                style: theme.textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: 12),
-              Tr(
-                '*99# is NPCI\'s USSD banking service — it sends a UPI '
-                'payment over your SIM\'s signal alone, no data connection '
-                'needed, on almost any phone.',
-                style: theme.textTheme.bodyMedium,
-              ),
-              const SizedBox(height: 12),
-              Tr(
-                'MONMan can\'t read or answer the *99# menu for you — that '
-                'screen belongs to your phone\'s own dialer, not any app. '
-                'What this does instead:',
-                style: theme.textTheme.bodyMedium,
-              ),
-              const SizedBox(height: 8),
-              Tr(
-                '1. You enter who you\'re paying (UPI ID or phone number).\n'
-                '2. Tap Dial *99# — MONMan copies it and opens your dialer, '
-                'ready to call.\n'
-                '3. You go through the menu yourself: Send Money → paste → '
-                'amount → UPI PIN.\n'
-                '4. Back in MONMan, log it as a normal transaction.',
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
-              const SizedBox(height: 20),
-              FilledButton(
-                onPressed: () => Navigator.of(sheetContext).pop(),
-                child: const Tr('Got it'),
-              ),
-            ],
-          ),
-        );
-      },
-    );
-  }
-
-  Future<void> _showMyUpiDialog(
-    BuildContext context,
-    WidgetRef ref, {
-    required String? currentId,
-    required String? currentName,
-  }) async {
-    final result = await showAppDialog<({String id, String name})>(
-      context: context,
-      builder: (_) =>
-          _MyUpiDialog(currentId: currentId, currentName: currentName),
-    );
-    if (result == null) return;
-
-    final db = ref.read(dbProvider);
-    await db.setMyUpiId(result.id.trim().isEmpty ? null : result.id.trim());
-    await db.setMyUpiName(
-      result.name.trim().isEmpty ? null : result.name.trim(),
-    );
-  }
-
-  /// Shared single-field "my own payment id" dialog, used by every method
-  /// after UPI (which also needs a display name, so keeps its own dialog).
+  /// Shared single-field dialog for the user's own name and each payment
+  /// method's own ID.
   Future<void> _showMyIdDialog(
     BuildContext context,
     WidgetRef ref, {
@@ -406,83 +291,13 @@ class PersonsSettingsScreen extends ConsumerWidget {
   }
 }
 
-/// A `StatefulWidget`, not bare controllers disposed right after
+/// A `StatefulWidget`, not a bare controller disposed right after
 /// `showDialog` resolves — that races the dialog's own closing animation:
 /// the route pops (resolving the `Future`) before the still-visible
-/// `TextField`s finish their exit transition, so controllers disposed
-/// immediately can be torn down while still attached to them. Owning them
-/// in `State.dispose()` ties their lifetime to the framework's own unmount
+/// `TextField` finishes its exit transition, so a controller disposed
+/// immediately can be torn down while still attached to it. Owning it in
+/// `State.dispose()` ties its lifetime to the framework's own unmount
 /// timing instead, which is always correct.
-class _MyUpiDialog extends StatefulWidget {
-  const _MyUpiDialog({required this.currentId, required this.currentName});
-
-  final String? currentId;
-  final String? currentName;
-
-  @override
-  State<_MyUpiDialog> createState() => _MyUpiDialogState();
-}
-
-class _MyUpiDialogState extends State<_MyUpiDialog> {
-  late final _idController = TextEditingController(
-    text: widget.currentId ?? '',
-  );
-  late final _nameController = TextEditingController(
-    text: widget.currentName ?? '',
-  );
-
-  @override
-  void dispose() {
-    _idController.dispose();
-    _nameController.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AlertDialog(
-      title: const Tr('My UPI ID'),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          TextField(
-            controller: _idController,
-            autofocus: true,
-            autocorrect: false,
-            decoration: InputDecoration(
-              labelText: tr('UPI ID'),
-              hintText: tr('e.g. you@okhdfcbank'),
-            ),
-          ),
-          const SizedBox(height: 12),
-          TextField(
-            controller: _nameController,
-            textCapitalization: TextCapitalization.words,
-            decoration: InputDecoration(
-              labelText: tr('Your name'),
-              hintText: tr('Shown to whoever pays your request'),
-            ),
-          ),
-        ],
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: const Tr('Cancel'),
-        ),
-        FilledButton(
-          onPressed: () => Navigator.of(
-            context,
-          ).pop((id: _idController.text, name: _nameController.text)),
-          child: const Tr('Save'),
-        ),
-      ],
-    );
-  }
-}
-
-/// Same disposal-timing fix as [_MyUpiDialog], for the shared single-field
-/// "my own payment id" dialog every method after UPI uses.
 class _MyIdDialog extends StatefulWidget {
   const _MyIdDialog({
     required this.title,

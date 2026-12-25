@@ -1,12 +1,12 @@
 name: ✨ Feature request
-description: Suggest an idea for XPENC
+description: Suggest an idea for MONMan
 title: "feat: "
 labels: [enhancement]
 body:
   - type: markdown
     attributes:
       value: |
-        Check [structure.md](https://github.com/PATILYASHH/XPENC/blob/master/structure.md)
+        Check [structure.md](https://github.com/escalxy/MONMan/blob/master/structure.md)
         first — your idea may already be designed (e.g. Auto Spend is deliberately
         parked, see §9) or on the roadmap.
   - type: textarea
@@ -27,6 +27,6 @@ body:
     attributes:
       label: Money-honesty check
       description: |
-        XPENC's core rule: nothing may make the numbers lie (no double counting,
+        MONMan's core rule: nothing may make the numbers lie (no double counting,
         transfers are never income/expense, nothing posts without confirmation).
         Does your feature interact with any of that? How?

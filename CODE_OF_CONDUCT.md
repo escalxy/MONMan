@@ -52,7 +52,7 @@ officially representing the community in public spaces.
 ## Enforcement
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported to the maintainer, [@PATILYASHH](https://github.com/PATILYASHH).
+reported to the maintainer, [@escalxy](https://github.com/escalxy).
 All complaints will be reviewed and investigated promptly and fairly. All
 community leaders are obligated to respect the privacy and security of the
 reporter of any incident.

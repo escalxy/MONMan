@@ -1,192 +1,101 @@
-# XPENC Privacy Policy
+# MONMan Privacy Policy
 
-**Effective date:** 1 December 2026
-**Applies to:** XPENC for Android (package name `com.yash.xpenc`), version 1.1.0 and later
-**Developer:** Yash Patil (individual developer)
-**Contact:** feedback.yashpatil@gmail.com
-
-This policy is published at <https://xpenc.in/privacy> and mirrored in the
-app's source repository at <https://github.com/PATILYASHH/XPENC/blob/master/PRIVACY.md>.
+**Effective date:** 24 December 2026
+**Applies to:** MONMan for Android (package name `com.monman.app`)
+**Developer:** escalxy
+**Contact:** <https://github.com/escalxy/MONMan/issues> (security issues: see [SECURITY.md](SECURITY.md))
 
 ## The short version
 
-XPENC stores everything on your phone and nothing anywhere else. The app has
-**no server, no user accounts, no analytics, no crash reporting, no ads, and no
-third-party SDKs that collect data**. Release builds do not request the
-`INTERNET` permission, so the app is technically incapable of transmitting your
-data anywhere.
+MONMan is 100% offline. Everything you enter stays on your phone. The app has
+**no server, no user accounts, no analytics, no crash reporting and no ads**,
+and it does not collect or send your data to the developer or anyone else.
+Release builds do not request the `INTERNET` permission (it is removed from
+the app's manifest); only developer debug/profile builds add it.
 
-## Data the app stores — on your device only
+## What is stored, and where
 
-When you use XPENC you create financial records:
-
-- accounts and their balances (cash, bank, cards)
-- transactions (income, expenses, transfers) with amounts, dates, categories and notes
-- budgets and budget alerts
-- persons and dues/loans you record against them
-- reminders and calendar entries
-- app settings
-
-All of this is stored in a private SQLite database inside the app's private
-storage area, which Android sandboxes from other apps. It is **never
-transmitted** to the developer or to any third party. The developer has no way
-to see, access, or recover it.
-
-## Data the app collects or shares
-
-**Nothing beyond what you put in yourself.** XPENC collects no device
-identifiers, no usage analytics, and no diagnostics, and nothing is ever
-shared with anyone or transmitted anywhere. The one thing that comes from
-outside the app: if you use "Pick from contacts" when adding a person and
-grant the `READ_CONTACTS` permission, that one contact's name, phone number
-and photo are copied into the app's own local storage — the same
-never-transmitted, on-device storage as everything else in this policy. A
-profile photo you choose for a person from your gallery is copied there the
-same way.
+Accounts, transactions, budgets, persons and their dues, reminders, receipts
+you attach and app settings are kept in a private SQLite database inside the
+app's own storage, which Android keeps away from other apps. The developer
+cannot see, access or recover it.
 
 ## Permissions
 
-| Permission | Why the app requests it |
+| Permission | Why |
 |---|---|
-| `POST_NOTIFICATIONS` (optional, asked at runtime) | To show budget alerts and the bill/EMI reminders you set. If you deny it, the app works normally — you just get no notifications. |
-| `RECEIVE_BOOT_COMPLETED` | To re-schedule your local reminders after the phone restarts. |
-| `CAMERA` (optional, asked at runtime) | Only if you tap "Take photo" when attaching a receipt to a transaction. The photo is copied straight into the app's own private storage and never leaves the device. If you deny it, or just attach from your gallery instead, the app works normally — nothing about the camera is used anywhere else. |
-| `READ_CONTACTS` (optional, asked at runtime) | Only if you tap "Pick from contacts" when adding a person, to bring in that contact's name, phone number and photo. If you deny it, or turn it off later, XPENC never opens your contacts and hides every "from contacts" button — you type names and numbers by hand instead. Nothing from your address book is read except the one contact you explicitly pick, and it's copied into the app's own private storage, never transmitted anywhere. |
-| `RECORD_AUDIO` (optional, asked at runtime) | Only for voice add (double-tap ➕, India only for now), and only the first time you use it. Voice add uses Android's **on-device** speech recognizer only (Android 12+) — XPENC never falls back to an online one, so the audio stays on the phone. It is never saved to storage or sent anywhere by XPENC. If you deny it, or never use voice add, nothing else changes. |
-| `USE_BIOMETRIC` | Only if you turn on fingerprint/face unlock for the app lock. The app never sees your biometric data — Android only tells it whether the check passed. |
+| `POST_NOTIFICATIONS` (asked at runtime) | Budget alerts and the reminders you set. Deny it and the app works without notifications. |
+| `RECEIVE_BOOT_COMPLETED` | Re-schedules your local reminders after a restart. |
+| `CAMERA` (asked at runtime) | Only for "Take photo" on a receipt. The photo is saved in the app's private storage. |
+| `READ_CONTACTS` (asked at runtime) | Only for "Pick from contacts" when adding a person. Only the one contact you pick (name, number, photo) is copied into the app. |
+| `RECORD_AUDIO` (asked at runtime) | Only for voice add, using Android's on-device recognizer (Android 12+). Audio is not saved or sent. Voice add is offered only for supported home countries, which today does not include Indonesia. |
+| `READ_EXTERNAL_STORAGE` / `WRITE_EXTERNAL_STORAGE` | Only on old Android versions (up to 12 / up to 10), for the backup folder. |
+| Biometric | Added by the biometric-unlock library, used only if you turn on fingerprint/face unlock. MONMan only learns whether the check passed. |
+| `READ_SMS` | **Only in the separate SMS build** (Auto money tracking, BETA). It reads messages only from the bank/e-wallet senders you switch on, never sends, changes or deletes a message, and does not listen in the background (no `RECEIVE_SMS`). The standard APK does not request it. |
 
-You can review each permission, and turn the optional ones on or off, in
-**Settings → Permissions** inside the app.
+Libraries may add standard install-time permissions (for example to deliver
+reminders on time); none of them gives access to your data. You can review the
+optional permissions in **Settings → Permissions**.
 
-XPENC requests **no** SMS, location, storage, or internet permission (for the
-one exception, test builds of Auto money tracking, see the last section). The
-microphone is used for nothing but voice add. (The final app package also contains `VIBRATE`,
-`WAKE_LOCK` and `FOREGROUND_SERVICE` — standard, install-time permissions the
-notifications library uses to deliver reminders on time — and an internal
-Android-library permission scoped to the app itself. None of them gives access
-to any of your data.)
+## Sharing you start yourself
 
-## XPENC web and Connector
+Nothing leaves the app unless you tap a button to share it:
 
-**XPENC web** (<https://xpenc.in/web>) keeps your data in that browser's own
-storage and, as it comes, talks to nothing but xpenc.in. It can go online only
-if you turn on **Connector** yourself, in Settings → Connector. Then, to keep
-it in step with XPENC on your phones, it signs you in with GitHub (through the
-Connector sign-in, run on Supabase) and keeps your backup — the same JSON file
-XPENC makes — in a private GitHub repository of yours, `XPENC-BACKUP`. It isn't
-encrypted there. It also reads your Connector friends' usernames, to link
-people. Disconnect at any time; your data in the browser and on GitHub stays.
+- exported CSV, JSON and PDF files and share cards go to the Android share
+  sheet (or a WhatsApp/SMS shortcut), and you pick where they go;
+- OCR corrections are shared as text only (never the image), through the share
+  sheet;
+- links (for example the source-code link or "request a bank") open in your
+  browser — the app itself downloads nothing.
 
-**Connector friends.** On Android, if the separate Connector app is installed,
-XPENC can read the list of your Connector friends from it, on the phone, to
-link a person to a friend. The link — the friend's Connector id and username —
-is stored only in XPENC (and in its backups). Linking sends nothing.
+Exported files contain your records in readable form, so treat them as
+sensitive.
 
-**Entries shared with a friend.** For a linked person, you can choose to share
-an entry (on by default when adding one; the switch is on the entry). Only
-then does it leave the phone: XPENC hands it to the Connector app, on the
-phone, and Connector stores it on its server (Supabase) where only you and that
-friend can read it — the amount, currency, date, due date, note and which of
-you owes. The friend accepts or rejects it in their XPENC; once accepted it
-counts the same on both sides and can't be changed, only corrected with a new
-entry. The account money moved through, categories, tags and everything else
-stay on your phone. Unfriending deletes your shared entries from the server;
-both of you keep them as ordinary entries. XPENC still has no internet
-permission — Connector does the sending.
+## Backups
 
-**Dues for PLANR.** On Android, if the Connector app is installed, XPENC hands
-it what's due in the next two months (and anything overdue), so PLANR,
-ExoSynk Labs' offline planner, can remind you: your reminders, Auto payments,
-card bills, loan EMIs and money owed between you and a person. Each due
-carries only a name (the reminder's, Auto rule's, card's, loan's, goal's or
-person's), an amount, a date and whether you pay or receive. Account
-balances, transactions, categories, notes and everything else stay in XPENC.
-Connector keeps the list in its own storage on the phone and gives it to
-PLANR alone; neither Connector nor PLANR sends it anywhere, and PLANR has no
-internet permission. This is on by default. Turn it off in Settings →
-Notifications → Send dues to PLANR: Connector deletes the list and PLANR
-clears its XPENC reminders.
+Backups are written on the phone, to the `Download/BACKUP XPENC` folder by
+default (the name is kept so older backups keep working) or another folder
+inside Download that you pick. You can lock them with a password. Android's own
+system backup may also include the app's data, depending on your device
+settings; that backup is run by Android/Google, not by MONMan.
 
-## Backups and exports
+## Optional Connector app
 
-- **In-app backup/export (JSON and CSV):** these are created only when you tap
-  the button, and are handed to the Android share sheet — you choose where the
-  file goes (your files, your email, your cloud drive). Exported files contain
-  your financial records in readable form, so treat them as sensitive. The
-  developer never receives them.
-- **Android system backup:** like most Android apps, XPENC's data may be
-  included in your device's own backup (for example Google's device backup tied
-  to your Google account) if you have that enabled in Android settings. That
-  backup is operated by Android/Google under your device settings and Google's
-  privacy policy, not by XPENC.
+Connector is a separate app (package `com.yash.xpenc.conectr`), not made by
+MONMan. Only if it is installed on the same Android phone:
 
-## Data retention and deletion
+- MONMan can read your Connector friends list on the phone, to link a person;
+- an entry you choose to share with a linked person is handed to Connector,
+  which stores it on its own server so that friend can see it;
+- MONMan can take in a backup Connector pulled from your other phone;
+- MONMan hands Connector a list of upcoming dues (names, amounts, dates —
+  never balances). This is on by default and currently has no switch in the
+  app.
 
-Your data stays on your device until **you** remove it. You can:
+If Connector is not installed, none of this happens.
 
-1. delete individual records inside the app,
-2. clear the app's data in Android settings (*Apps → XPENC → Storage → Clear data*), or
-3. uninstall the app — Android deletes the app's private storage with it.
+## Web build
 
-There is no server-side copy to delete, and no "account" to close.
+If you use the web build, your data stays in that browser's storage. It goes
+online only if you turn on Connector there yourself (GitHub sign-in through
+Supabase, with your backup kept in a private GitHub repository of yours).
+
+## Keeping and deleting your data
+
+Your data stays until you remove it: delete records in the app, clear the
+app's data in Android settings, or uninstall the app. There is no server copy
+and no account to close.
 
 ## Children
 
-XPENC is a personal finance tool intended for adults. It is not directed at
-children under 13, and it collects no data from anyone regardless of age.
-
-## The website
-
-The download website <https://xpenc.in> is a static page hosted on
-Vercel. It runs no analytics or trackers. Like any web host, Vercel may keep
-standard access logs (IP address, user agent) to operate the service — see
-[Vercel's privacy policy](https://vercel.com/legal/privacy-policy). The page
-loads fonts from Google Fonts and the latest release number from the GitHub
-API; those requests are made by your **browser when you visit the website**,
-never by the Android app.
+MONMan is a personal finance tool for adults and collects no data from anyone.
 
 ## Open source
 
-XPENC is open source under the MIT license. Every claim in this policy can be
-verified by reading the code: <https://github.com/PATILYASHH/XPENC>.
+MONMan is open source under the MIT License, at
+<https://github.com/escalxy/MONMan>. It is based on XPENC by Yash Patil.
+Every claim here can be checked in the code.
 
-## Bank-message capture (BETA, test builds only)
+## Changes
 
-Version 1.0 offered on-device scanning of bank SMS to pre-fill transactions; it
-was removed in version 1.1.0. The XPENC released on Google Play, F-Droid and
-GitHub requests no SMS permission.
-
-It is coming back as **Auto money tracking** (Settings → Advanced Features,
-marked BETA). Only builds made specially to test it request `READ_SMS`: today
-that is one opt-in file on the GitHub beta pre-release,
-`xpenc-beta-sms-arm64-v8a.apk`, which you have to choose over the normal beta
-APK. In every other build the screen says it isn't available. Where it works:
-
-- it reads only messages from the bank senders you keep switched on (for
-  example `JD-HDFCBK-S`), never a message from a phone number, and never a
-  bank's adverts;
-- it only reads: XPENC never sends, changes or deletes a message, and does
-  not listen for new ones in the background (no `RECEIVE_SMS`) — it reads
-  when you open the app;
-- each payment it finds becomes a card in Review Inbox, stored with the rest
-  of your on-device data; the message text itself is never transmitted.
-
-Before a stable release or the Play Store version carries `READ_SMS`, it
-will be announced in the release notes, and this policy and the Play Store
-Data safety section will be updated **before** that release. Processing stays
-fully on-device.
-
-## Changes to this policy
-
-Updates are published at <https://xpenc.in/privacy> with a new
-effective date. Material changes will also be called out in the
-[changelog](https://github.com/PATILYASHH/XPENC/blob/master/CHANGELOG.md) and
-release notes.
-
-## Contact
-
-Questions or concerns about privacy:
-
-- Email: **feedback.yashpatil@gmail.com**
-- Bug reports: [GitHub issues](https://github.com/PATILYASHH/XPENC/issues)
-- Security vulnerabilities: [private reporting](https://github.com/PATILYASHH/XPENC/security) — see [SECURITY.md](SECURITY.md)
+Changes to this policy are published in this file with a new effective date.

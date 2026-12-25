@@ -290,7 +290,7 @@ class ScreenshotParser {
   /// rather than once over the whole joined body — matching within a single
   /// line only, on purpose, so a label with nothing after it can never
   /// accidentally swallow the start of the *next*, unrelated line (found
-  /// against a real screenshot, GitHub #25: "<App> Transaction ID" sitting
+  /// against a real screenshot, GitHub #25: "`<App>` Transaction ID" sitting
   /// right above an unrelated "Debited from" line).
   String? _extractReference(List<String> lines) {
     for (var i = 0; i < lines.length; i++) {

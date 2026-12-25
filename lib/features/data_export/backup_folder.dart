@@ -9,7 +9,7 @@ import 'backup_service.dart' show backupAppFolder;
 /// `Download/BACKUP XPENC` unless the user picks another, like
 /// `Download/backup/xpenc`, to keep backups out of the downloads clutter.
 ///
-/// Only inside Download: that is where Android lets XPENC create and manage
+/// Only inside Download: that is where Android lets MONMan create and manage
 /// files with no storage permission at all (MediaStore). The choice belongs
 /// to this phone, so it lives in a small file of the app's own — never in a
 /// backup, where it would follow the data onto another phone.

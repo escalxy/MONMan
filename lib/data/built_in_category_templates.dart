@@ -1,6 +1,6 @@
 import 'category_template_file.dart';
 
-/// Ready-made category templates XPENC offers on Category templates (GitHub
+/// Ready-made category templates MONMan offers on Category templates (GitHub
 /// #187). Names reuse the default categories wherever they can, so switching
 /// to one moves the categories you already have into place, history and
 /// all, instead of starting new ones beside them.

@@ -147,7 +147,7 @@ class ShareTargetsChannel(private val activity: Activity) {
         for (mime in listOf(MIME_IMAGE, MIME_PDF)) {
             for (info in shareActivities(mime)) {
                 val a = info.activityInfo ?: continue
-                // XPENC takes images itself (screenshot intake).
+                // MONMan takes images itself (screenshot intake).
                 if (a.packageName == activity.packageName) continue
                 val target = found.getOrPut("${a.packageName}/${a.name}") {
                     val appLabel = appLabels.getOrPut(a.packageName) {

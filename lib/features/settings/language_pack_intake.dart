@@ -5,7 +5,7 @@ import '../../core/l10n/l10n.dart';
 import '../../core/l10n/language_pack.dart';
 import '../../data/category_template_file.dart';
 
-/// What a JSON file opened with XPENC turned out to be (GitHub #191): a
+/// What a JSON file opened with MONMan turned out to be (GitHub #191): a
 /// language pack from xpenc.in/languages, or something else, with a pointer
 /// to where that does belong.
 sealed class OpenedFile {
@@ -28,7 +28,7 @@ class OpenedOtherFile extends OpenedFile {
 /// that opening a huge file can't stall the app.
 const maxOpenedFileBytes = 4 * 1024 * 1024;
 
-/// Reads the file at [path] — the opening app's file, copied into XPENC's
+/// Reads the file at [path] — the opening app's file, copied into MONMan's
 /// cache — and deletes that copy. Never throws.
 Future<OpenedFile> readOpenedFile(String path) async {
   final file = File(path);
@@ -71,7 +71,7 @@ OpenedFile classifyOpenedFile(String text, {bool truncated = false}) {
       OpenedOtherFile(tr("That isn't a MONMan language pack."));
 }
 
-/// A backup or a category template opened by mistake — XPENC's own files,
+/// A backup or a category template opened by mistake — MONMan's own files,
 /// imported from their own screens.
 OpenedOtherFile? _elsewhere(String text, {required bool truncated}) {
   // A backup starts with these keys (AppDatabase.exportAll), so the

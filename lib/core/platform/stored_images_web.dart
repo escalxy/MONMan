@@ -9,7 +9,7 @@ import 'package:flutter/painting.dart';
 /// path never does.
 const _prefix = 'xpenc-web-image:';
 
-/// An IndexedDB database of XPENC's own, next to the one drift keeps the
+/// An IndexedDB database of MONMan's own, next to the one drift keeps the
 /// ledger in: the same storage, so wherever the ledger can be saved its
 /// photos can too, and the browser keeps (or clears) them together.
 const _dbName = 'xpenc-images';

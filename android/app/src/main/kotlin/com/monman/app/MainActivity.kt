@@ -10,7 +10,7 @@ import io.flutter.plugin.common.MethodChannel
 private const val SCREEN_SECURITY_CHANNEL = "monman/screen_security"
 
 /**
- * Host activity for the XPENC Flutter app.
+ * Host activity for the MONMan Flutter app.
  *
  * SMS capture — paused, not deleted
  * ---------------------------------

@@ -3,7 +3,7 @@
 //
 //   DEMO_OUT=build/demo flutter test tool/demo_seed/demo_seed_test.dart
 //   adb push build/demo/money_manager.sqlite /data/local/tmp/
-//   adb shell run-as com.yash.xpenc cp /data/local/tmp/money_manager.sqlite app_flutter/
+//   adb shell run-as com.monman.app cp /data/local/tmp/money_manager.sqlite app_flutter/
 //
 // Lives outside test/ so CI's `flutter test` never runs it.
 //

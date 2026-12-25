@@ -1,7 +1,7 @@
 /// What a Connector upload records about itself, in its commit message's
 /// trailer lines — the format the Connector app writes and reads
 /// (`CONECTR/lib/core/backup/backup_meta.dart`), kept identical so the
-/// phones and XPENC web read each other's uploads. `test/connector_sync_test`
+/// phones and MONMan web read each other's uploads. `test/connector_sync_test`
 /// checks a commit message the app wrote.
 class BackupMeta {
   const BackupMeta({

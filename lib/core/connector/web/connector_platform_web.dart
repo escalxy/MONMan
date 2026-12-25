@@ -8,7 +8,7 @@ import '../sync/github_backup_api.dart';
 import 'fetch_transport.dart';
 import 'local_storage_store.dart';
 
-/// XPENC web's built-in Connector — only in a build given both its sign-in
+/// MONMan web's built-in Connector — only in a build given both its sign-in
 /// address and anon key.
 ConnectorPlatform? createConnectorPlatform(String authUrl, String anonKey) =>
     authUrl.isEmpty || anonKey.isEmpty

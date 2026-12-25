@@ -241,7 +241,7 @@ class EncryptedBackup {
 
   /// [decoded] (a backup file's parsed JSON) as an encrypted backup, or null
   /// when it's a plain one. Throws [FormatException] when it's marked
-  /// encrypted but can't be one this version of XPENC opens.
+  /// encrypted but can't be one this version of MONMan opens.
   static EncryptedBackup? tryParse(Object? decoded) {
     if (decoded is! Map || decoded['xpenc'] != BackupCrypto.marker) {
       return null;

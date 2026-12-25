@@ -102,7 +102,7 @@ abstract interface class InboxLedger {
   /// A backup of the data as it is, before it's replaced.
   Future<void> saveSafetyCopy();
 
-  /// XPENC's own import: validated, all-or-nothing.
+  /// MONMan's own import: validated, all-or-nothing.
   Future<void> replaceWith(String backupJson);
 }
 

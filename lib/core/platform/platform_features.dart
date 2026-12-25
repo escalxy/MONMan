@@ -7,9 +7,9 @@ import 'package:flutter/foundation.dart';
 /// failing on its own with a `MissingPluginException`.
 ///
 /// iOS's gaps are each a missing native half, not a Dart limitation:
-/// home-screen widgets need a WidgetKit extension, share-to-XPENC a Share
+/// home-screen widgets need a WidgetKit extension, share-to-MONMan a Share
 /// extension, OCR a Vision-based plugin, and the rest are things iOS simply
-/// doesn't offer an app. XPENC web has every one of those gaps and a few
+/// doesn't offer an app. MONMan web has every one of those gaps and a few
 /// more of its own: a browser has no fingerprint unlock, phone dialer,
 /// contacts or notifications that outlive the tab.
 abstract final class PlatformFeatures {
@@ -17,7 +17,7 @@ abstract final class PlatformFeatures {
   @visibleForTesting
   static bool? debugIsIOS;
 
-  /// Pretends to be (or not to be) XPENC web — same reason.
+  /// Pretends to be (or not to be) MONMan web — same reason.
   @visibleForTesting
   static bool? debugIsWeb;
 
@@ -33,7 +33,7 @@ abstract final class PlatformFeatures {
   /// Home-screen widgets (Android's AppWidgets — see `HomeWidgetService`).
   static bool get homeWidgets => _android;
 
-  /// Picking XPENC from another app's Share sheet (see `ShareIntakeService`).
+  /// Picking MONMan from another app's Share sheet (see `ShareIntakeService`).
   static bool get shareIntake => _android;
 
   /// On-device text recognition — the Tesseract plugin is Android-only.
@@ -68,7 +68,7 @@ abstract final class PlatformFeatures {
   static bool get durableBackupFolder => _android;
 
   /// Reminders, budget alerts and the rest of `NotificationService`. A web
-  /// page's notifications die with its tab, so XPENC web shows none.
+  /// page's notifications die with its tab, so MONMan web shows none.
   static bool get notifications => !isWeb;
 
   /// Fingerprint / face unlock (`local_auth`).
@@ -85,7 +85,7 @@ abstract final class PlatformFeatures {
   static bool get connectorHandoff => _android;
 
   /// Reading Connector friends from the Connector app on this phone (see
-  /// `connector_friends_source.dart`). XPENC web reads them itself, through
+  /// `connector_friends_source.dart`). MONMan web reads them itself, through
   /// its built-in Connector, when that's on.
   static bool get connectorFriendsApp => _android;
 }

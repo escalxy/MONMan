@@ -12,9 +12,9 @@ import '../../data/providers.dart';
 import 'connector_controller.dart';
 import '../../core/l10n/l10n.dart';
 
-/// Settings → Connector, in XPENC web: sync this browser with XPENC on your
+/// Settings → Connector, in MONMan web: sync this browser with MONMan on your
 /// phones (through the Connector app) via a private GitHub repo of yours.
-/// Off — and XPENC web reaching nothing but xpenc.in — until connected.
+/// Off — and MONMan web reaching nothing but xpenc.in — until connected.
 class ConnectorScreen extends ConsumerWidget {
   const ConnectorScreen({super.key});
 

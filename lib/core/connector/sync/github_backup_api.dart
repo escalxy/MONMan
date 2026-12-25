@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-/// One HTTP exchange. XPENC web's is the browser's `fetch`
-/// (`web/fetch_transport.dart`) — the only network code XPENC has, and only
+/// One HTTP exchange. MONMan web's is the browser's `fetch`
+/// (`web/fetch_transport.dart`) — the only network code MONMan has, and only
 /// ever reached once Connector is switched on. Tests use a fake.
 abstract interface class HttpTransport {
   Future<HttpReply> send(

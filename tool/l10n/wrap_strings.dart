@@ -1,4 +1,4 @@
-// Wraps XPENC's user-facing English strings for translation (GitHub #191).
+// Wraps MONMan's user-facing English strings for translation (GitHub #191).
 //
 //   dart run tool/l10n/wrap_strings.dart            # dry run: report only
 //   dart run tool/l10n/wrap_strings.dart --write    # rewrite lib/

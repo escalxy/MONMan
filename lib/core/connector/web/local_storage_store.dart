@@ -3,7 +3,7 @@ import 'dart:js_interop';
 
 import '../sync/connector_state.dart';
 
-/// [ConnectorState] in the browser's local storage, under XPENC's own key.
+/// [ConnectorState] in the browser's local storage, under MONMan's own key.
 /// The same origin storage as the ledger: clearing the site's data forgets
 /// both together.
 class LocalStorageStore implements ConnectorStore {

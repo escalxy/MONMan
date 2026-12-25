@@ -119,7 +119,7 @@ class DataSettingsScreen extends ConsumerWidget {
     try {
       await ref.read(backupServiceProvider).createBackup();
       await ref.read(dbProvider).clearAllData();
-      // XPENC web: the wiped ledger mustn't sync out over GitHub's backup.
+      // MONMan web: the wiped ledger mustn't sync out over GitHub's backup.
       if (connectorPlatform != null) {
         ref.read(connectorProvider.notifier).ledgerCleared();
       }

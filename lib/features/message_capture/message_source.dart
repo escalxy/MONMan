@@ -22,7 +22,7 @@ abstract interface class MessageSource {
   });
 }
 
-/// Where no inbox can be read: iPhone, XPENC web, a build without READ_SMS.
+/// Where no inbox can be read: iPhone, MONMan web, a build without READ_SMS.
 /// Capture simply does nothing.
 class NullMessageSource implements MessageSource {
   const NullMessageSource();

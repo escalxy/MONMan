@@ -4,7 +4,7 @@ import '../../core/money.dart';
 import '../../data/tables.dart';
 import '../../core/l10n/l10n.dart';
 
-/// XPENC Score — a 0–100 read on how well money is being managed, built only
+/// MONMan Score — a 0–100 read on how well money is being managed, built only
 /// from what's already in the ledger. Pure: [computeXpencScore] takes a plain
 /// [XpencScoreInput] snapshot so every rule is unit-testable without a
 /// database (the provider that assembles the snapshot lives in

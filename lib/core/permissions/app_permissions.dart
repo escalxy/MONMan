@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart';
 import '../../core/l10n/l10n.dart';
 
-/// A runtime permission XPENC asks for, and why — what Settings > Permissions
+/// A runtime permission MONMan asks for, and why — what Settings > Permissions
 /// lists. Each one is optional: the feature that needs it degrades, nothing
 /// else breaks.
 enum AppPermission {

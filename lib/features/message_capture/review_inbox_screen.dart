@@ -506,7 +506,7 @@ class _ApproveSheetState extends ConsumerState<_ApproveSheet> {
     _suggestCategory();
   }
 
-  /// Preselects the category the user taught XPENC for this payee
+  /// Preselects the category the user taught MONMan for this payee
   /// ("Remember this merchant"), if there is one. Only ever a starting
   /// point — tapping another replaces it, and nothing is added until
   /// "Add transaction".

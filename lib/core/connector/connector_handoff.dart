@@ -4,9 +4,9 @@ import 'package:crypto/crypto.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Connector is a separate, online Android app that carries XPENC's backups
-/// between phones through the user's GitHub; XPENC itself never touches the
+/// between phones through the user's GitHub; MONMan itself never touches the
 /// network. The two meet only in `Download/BACKUP XPENC` — Connector reads
-/// the backups XPENC writes there, and drops the one it pulls from another
+/// the backups MONMan writes there, and drops the one it pulls from another
 /// phone beside them under this name, for "Import from file".
 const connectorPulledFileName = 'xpenc_backup.json';
 

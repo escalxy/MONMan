@@ -146,7 +146,7 @@ class SettingsScreen extends ConsumerWidget {
               subtitle: tr('Recalculate balances, clear all data'),
               onTap: () => context.push('/more/settings/data'),
             ),
-            // XPENC web only; phones have the Connector app.
+            // MONMan web only; phones have the Connector app.
             if (connectorPlatform != null)
               _ModuleTile(
                 icon: Icons.sync_alt_rounded,
@@ -259,7 +259,7 @@ class _ModuleTile extends StatelessWidget {
   }
 }
 
-/// "More from us": the ExoSynk Labs apps, XPENC among them. One tap target
+/// "More from us": this app, then the ExoSynk Labs apps. One tap target
 /// — the whole card opens their page, where each app has its links. CONECTR
 /// isn't open source, so F-Droid's build leaves it out
 /// ([Distribution.promotesConectr]).
@@ -368,7 +368,7 @@ class _LabsApp {
     this.openSource = true,
   }) : _blurb = blurb, _tag = tag;
 
-  /// Null: XPENC, which wears its own mark.
+  /// Null: MONMan, which wears its own mark.
   final IconData? icon;
   final String name;
   final String _blurb;

@@ -1,4 +1,4 @@
-/// Someone the user is friends with on Connector — what a person in XPENC
+/// Someone the user is friends with on Connector — what a person in MONMan
 /// can be linked to (`Persons.remoteFriendId`, `Persons.remoteUsername`).
 class ConnectorFriend {
   const ConnectorFriend({
@@ -60,6 +60,6 @@ final class FriendsLoaded extends FriendsLookup {
   final List<ConnectorFriend> friends;
 
   /// When the Connector app last refreshed the list it shares. Null when it
-  /// was read live (XPENC web).
+  /// was read live (MONMan web).
   final DateTime? updatedAt;
 }

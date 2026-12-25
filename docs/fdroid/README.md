@@ -1,5 +1,12 @@
 # F-Droid submission kit
 
+> **Upstream reference, not MONMan's kit.** This kit and its recipe
+> ([`metadata-com.yash.xpenc.yml`](metadata-com.yash.xpenc.yml)) belong to the
+> upstream app XPENC (`com.yash.xpenc`), kept as they were when MONMan was
+> forked. Everything below describes XPENC and its F-Droid listing; none of it
+> is used to build or release MONMan (`com.monman.app`). The steps for a
+> future MONMan submission are in the recipe's header comments.
+
 Everything needed to get XPENC onto [F-Droid](https://f-droid.org), verified against
 the [inclusion policy](https://f-droid.org/en/docs/Inclusion_Policy/), the
 [Flutter build template](https://gitlab.com/fdroid/fdroiddata/-/blob/master/templates/build-flutter.yml)

@@ -1,3 +1,32 @@
+# UPSTREAM REFERENCE: this is not MONMan's F-Droid recipe.
+#
+# This is the fdroiddata build recipe of the upstream app XPENC
+# (com.yash.xpenc; its author is credited in LICENSE and in the Author*
+# fields below), kept as it was when MONMan was forked. Every field below
+# (AutoName, Repo, each build's commit hash, Author*, WebSite, SourceCode,
+# IssueTracker, Changelog, CurrentVersion*) describes XPENC and builds
+# XPENC's own repository. It is not used to build or release MONMan
+# (com.monman.app).
+#
+# It stays in this repo, under its upstream file name, as:
+#   - a reference for a future MONMan submission (see docs/fdroid/README.md);
+#   - input to test/native_channel_test.dart and test/distribution_test.dart,
+#     which read this file's raw text to check that the F-Droid build passes
+#     neither the SMS-permission flag nor the distribution flag. Don't write
+#     those flag names anywhere in this file, comments included.
+#
+# Before MONMan is ever submitted to F-Droid:
+#   1. git mv this file to docs/fdroid/metadata-com.monman.app.yml (fdroiddata
+#      names the file after the applicationId), then update the path in both
+#      tests, in docs/fdroid/README.md and in .github/workflows/release.yml.
+#   2. Set AutoName to MONMan. Point Repo, SourceCode, IssueTracker and
+#      Changelog at MONMan's own public repository, and set MONMan's own
+#      Author*/WebSite fields or drop them.
+#   3. Replace Builds with MONMan's own tagged commits and versionCodes, and
+#      reset CurrentVersion/CurrentVersionCode. Don't carry over XPENC's.
+#   4. Keep License: MIT and the original copyright notice (see LICENSE).
+#   5. Delete these header comments when copying the file into fdroiddata.
+
 Categories:
   - Finance Manager
 License: MIT

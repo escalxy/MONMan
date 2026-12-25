@@ -6,8 +6,8 @@ import 'stored_images_io.dart'
     if (dart.library.js_interop) 'stored_images_web.dart'
     as impl;
 
-/// Receipt photos and person photos, kept in XPENC's own storage: a file in
-/// the app's documents folder on a phone, an IndexedDB entry in XPENC web.
+/// Receipt photos and person photos, kept in MONMan's own storage: a file in
+/// the app's documents folder on a phone, an IndexedDB entry in MONMan web.
 /// Either way the database holds only the reference [store] returns.
 ///
 /// A reference made on one platform means nothing on the other — a phone's

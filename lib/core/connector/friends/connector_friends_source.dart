@@ -6,7 +6,7 @@ import '../sync/connector_state.dart';
 import 'connector_friend.dart';
 import 'supabase_friends_api.dart';
 
-/// Where XPENC reads Connector friends from — a read, never a write: linking
+/// Where MONMan reads Connector friends from — a read, never a write: linking
 /// a person to a friend stays on this device (and in its backups).
 abstract interface class ConnectorFriendsSource {
   Future<FriendsLookup> load();
@@ -15,7 +15,7 @@ abstract interface class ConnectorFriendsSource {
 /// Android: the Connector app shares its friends list with XPENC — and only
 /// XPENC, checked by its signing certificate — through a ContentProvider
 /// (`CONECTR/android/.../XpencProvider.kt`); `ConnectorChannel.kt`
-/// reads it. On the device, app to app: XPENC still has no internet access.
+/// reads it. On the device, app to app: MONMan still has no internet access.
 class AndroidFriendsSource implements ConnectorFriendsSource {
   const AndroidFriendsSource();
 
@@ -82,7 +82,7 @@ FriendsLookup readAndroidReply(Map<String, Object?> reply) {
   );
 }
 
-/// XPENC web: friends read live from Connector's account, with the session
+/// MONMan web: friends read live from Connector's account, with the session
 /// the Connector sign-in handed back (Settings → Connector).
 class SessionFriendsSource implements ConnectorFriendsSource {
   SessionFriendsSource({

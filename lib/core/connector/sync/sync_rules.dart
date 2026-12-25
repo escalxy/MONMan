@@ -1,7 +1,7 @@
 import 'backup_meta.dart';
 
 /// The rule every device on one XPENC-BACKUP repo follows — the Connector
-/// app on each phone (`CONECTR/lib/core/backup/sync_rules.dart`) and XPENC
+/// app on each phone (`CONECTR/lib/core/backup/sync_rules.dart`) and MONMan
 /// web alike. Like `git push`, a device may only replace the backup on
 /// GitHub if that backup is one it already has: its own upload, or one it
 /// imported. Anything else holds data this device doesn't, and replacing it
@@ -36,7 +36,7 @@ enum UploadVerdict {
   emptyHere,
 }
 
-/// The upload rule for XPENC web, which has no backup files to date — it
+/// The upload rule for MONMan web, which has no backup files to date — it
 /// compares the ledger itself ([dataSha], see `ledgerFingerprint`) with what
 /// it last uploaded or imported ([baselineDataSha]). [hasData] is
 /// `ledgerHasData` of that same ledger.

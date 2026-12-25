@@ -12,9 +12,9 @@ import 'sync/github_backup_api.dart';
 const _authUrl = String.fromEnvironment('CONNECTOR_AUTH_URL');
 const _anonKey = String.fromEnvironment('CONNECTOR_ANON_KEY');
 
-/// Built-in Connector, where there is one — XPENC web, built with both
+/// Built-in Connector, where there is one — MONMan web, built with both
 /// values. Null on phones: there, the separate Connector app syncs, and
-/// XPENC itself stays offline.
+/// MONMan itself stays offline.
 final ConnectorPlatform? connectorPlatform = impl.createConnectorPlatform(
   _authUrl,
   _anonKey,

@@ -80,7 +80,7 @@ enum BackupLock {
 /// there every backup goes through [AppFolderBackups] instead, a folder of
 /// the app's own, and the Android-only `MediaStore` path is never touched.
 ///
-/// XPENC web has no folder at all: a backup is a file the browser downloads
+/// MONMan web has no folder at all: a backup is a file the browser downloads
 /// — the same JSON, under the same name — and restoring one is "Import from
 /// file", since a page can't open what it downloaded. Nothing is ever
 /// downloaded unasked, so automatic backups don't run there.
@@ -113,7 +113,7 @@ class BackupService {
   /// Android, where every backup goes through `MediaStore`, and on the web.
   final AppFolderBackups? _appFolder;
 
-  /// XPENC web: backups are downloads, see the class doc.
+  /// MONMan web: backups are downloads, see the class doc.
   final bool _browser;
 
   /// What restoring one of [listBackups]' entries tells the user on the web.
@@ -299,7 +299,7 @@ class BackupService {
 
   // ── Encryption (GitHub #41) ───────────────────────────────────────────────
 
-  /// Whether new backups are encrypted. Never on XPENC web, where a backup
+  /// Whether new backups are encrypted. Never on MONMan web, where a backup
   /// is a download and there's nowhere to keep a key.
   Future<bool> encryptsBackups() async =>
       !_browser && await _keys.active() != null;
@@ -438,10 +438,10 @@ class BackupService {
   static String _openWith((EncryptedBackup, BackupKey) args) =>
       args.$1.open(args.$2);
 
-  /// Connector may upload this file and build this phone on it; XPENC
+  /// Connector may upload this file and build this phone on it; MONMan
   /// remembers what data it held, to know later whether taking in another
   /// device's backup could lose anything (see `ConnectorInboxRunner`).
-  /// Best-effort: a failure here only means XPENC asks before importing.
+  /// Best-effort: a failure here only means MONMan asks before importing.
   Future<void> _rememberForConnector(
     List<int> bytes,
     Map<String, dynamic> dump,

@@ -544,7 +544,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
       settingsProvider.select((s) => s.value?.masterPhraseHash),
       (_, _) => _readEncryption(),
     );
-    // XPENC web: a backup is a download the page can't open again (see
+    // MONMan web: a backup is a download the page can't open again (see
     // `BackupService`), so there's no schedule, no "find" and no restoring
     // from the list — only Import from file.
     final web = PlatformFeatures.isWeb;

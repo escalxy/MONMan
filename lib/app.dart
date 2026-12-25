@@ -84,7 +84,7 @@ class _XpencAppState extends ConsumerState<XpencApp>
   }
 
   /// Following the phone's language, a change to it in the phone's
-  /// settings shows up the next time XPENC is opened.
+  /// settings shows up the next time MONMan is opened.
   @override
   void didChangeLocales(List<Locale>? locales) {
     if (mounted) setState(() {});
@@ -370,7 +370,7 @@ class _XpencAppState extends ConsumerState<XpencApp>
     }
   }
 
-  /// The user just shared a message into XPENC from another app — see
+  /// The user just shared a message into MONMan from another app — see
   /// `ShareIntakeService`. Ingested lands straight in the Review Inbox,
   /// since that is exactly where "filter it and add as expense or income"
   /// already happens; anything else gets a plain-language reason instead of
@@ -398,7 +398,7 @@ class _XpencAppState extends ConsumerState<XpencApp>
     }
   }
 
-  /// A JSON file the user opened with XPENC — normally a language pack
+  /// A JSON file the user opened with MONMan — normally a language pack
   /// downloaded from xpenc.in/languages (GitHub #191).
   Future<void> _handleOpenedFile(String path) async {
     switch (await readOpenedFile(path)) {
@@ -511,7 +511,7 @@ class _XpencAppState extends ConsumerState<XpencApp>
           .updateMonthSummary(next.income, next.expense);
     });
 
-    // XPENC web's built-in Connector syncs while the app is open — once the
+    // MONMan web's built-in Connector syncs while the app is open — once the
     // user has turned it on. Listened to, not watched: its every tick
     // shouldn't rebuild the app.
     if (connectorPlatform != null) ref.listen(connectorProvider, (_, _) {});

@@ -13,7 +13,7 @@ import '../routing/app_router.dart';
 typedef WidgetBudgetLine = ({String name, Money spent, Money limit});
 
 /// Bridges the app to the Android home-screen widgets — see
-/// `android/app/src/main/kotlin/com/yash/xpenc/` for the native side that
+/// `android/app/src/main/kotlin/com/monman/app/` for the native side that
 /// renders whatever this saves. Four widgets share this one service:
 /// Balance (net worth + shortcuts), Budgets (top budgets by usage), Quick
 /// Add (just the shortcuts, enlarged), and This Month (income vs expense

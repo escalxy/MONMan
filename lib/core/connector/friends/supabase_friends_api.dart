@@ -17,7 +17,7 @@ class ConnectorFriendsException implements Exception {
   String toString() => 'Connector error $statusCode: $message';
 }
 
-/// XPENC web's read of Connector friends: the same `profiles` and
+/// MONMan web's read of Connector friends: the same `profiles` and
 /// `friendships` tables the Connector app reads
 /// (`CONECTR/lib/core/friends/friends_repository.dart`), through Supabase's
 /// REST API, as the signed-in account. Row-level security limits every read

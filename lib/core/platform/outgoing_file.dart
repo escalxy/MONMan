@@ -99,9 +99,9 @@ class ShareTargetIcon {
 /// take the file, so only the message text went.
 enum ShareAppResult { sent, textOnly, failed }
 
-/// A file XPENC made for the user to take away — an export, a statement, a
+/// A file MONMan made for the user to take away — an export, a statement, a
 /// share card, a backup. On a phone it goes to the system share sheet, so
-/// it leaves only when the user picks where; XPENC web downloads it.
+/// it leaves only when the user picks where; MONMan web downloads it.
 class OutgoingFile {
   const OutgoingFile({
     required this.name,

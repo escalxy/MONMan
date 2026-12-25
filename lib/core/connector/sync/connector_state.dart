@@ -1,6 +1,6 @@
 import 'backup_meta.dart';
 
-/// Everything XPENC web's Connector remembers, in one JSON blob (see
+/// Everything MONMan web's Connector remembers, in one JSON blob (see
 /// [ConnectorStore]). Off, with nothing in it, until the user connects.
 class ConnectorState {
   ConnectorState();

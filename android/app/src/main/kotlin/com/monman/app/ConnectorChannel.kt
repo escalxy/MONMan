@@ -32,11 +32,11 @@ private const val AUTHORITY = "com.yash.xpenc.conectr.friends"
  *   friends — what Connector last saw, queueing an add / edit / delete /
  *   answer, and asking it to sync now. `monman/connector/changes` fires when
  *   any of it (or the friends list) changes, while XPENC listens.
- * - `publishDues`: XPENC's upcoming dues (or null: stop sharing them), kept
+ * - `publishDues`: MONMan's upcoming dues (or null: stop sharing them), kept
  *   by Connector for PLANR's reminders — `core/connector/dues/dues_feed.dart`.
  * - `open`: opens Connector.
  *
- * App to app on the device — XPENC still has no INTERNET permission. Dart
+ * App to app on the device — MONMan still has no INTERNET permission. Dart
  * side: `lib/core/connector/friends/connector_friends_source.dart` and
  * `lib/core/connector/inbox/connector_inbox.dart`.
  */
@@ -83,7 +83,7 @@ class ConnectorChannel(private val context: Context) {
                     )
                     observer = watcher
                 } catch (e: SecurityException) {
-                    // Nothing to watch; XPENC still reads on resume.
+                    // Nothing to watch; MONMan still reads on resume.
                 }
             }
 

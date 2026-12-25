@@ -297,7 +297,7 @@ class PersonsSettingsScreen extends ConsumerWidget {
     );
   }
 
-  /// Explains *99# before anyone turns the beta on: what it is, what XPENC
+  /// Explains *99# before anyone turns the beta on: what it is, what MONMan
   /// can and can't automate, and what actually happens when they use it.
   Future<void> _showUssdPayInfoSheet(BuildContext context) {
     return showAppSheet<void>(

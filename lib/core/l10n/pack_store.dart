@@ -9,7 +9,7 @@ import 'language_pack.dart';
 
 /// Where imported language packs live: one `<code>.json` each in the app's
 /// own support folder — not in backups, since a pack is the phone's
-/// interface, not the person's money. Not on XPENC web, which has no folder
+/// interface, not the person's money. Not on MONMan web, which has no folder
 /// of its own to keep them in.
 abstract final class LanguagePackStore {
   static bool get supported => !PlatformFeatures.isWeb;

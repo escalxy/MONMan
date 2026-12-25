@@ -17,7 +17,7 @@ import 'backup_crypto.dart';
 /// Never the password either: only the key derived from it, in the same
 /// private storage that already holds the ledger itself in the clear.
 ///
-/// XPENC web has no such file; there nothing is remembered, and an
+/// MONMan web has no such file; there nothing is remembered, and an
 /// encrypted backup always asks for its password.
 class BackupKeys {
   BackupKeys({Future<Directory> Function()? root})

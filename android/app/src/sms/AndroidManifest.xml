@@ -4,7 +4,7 @@
          (SmsChannel.kt). Merged into a release build ONLY when it's built
          with dart-define MONMAN_SMS=on: see android/app/build.gradle.kts for
          why (Play Protect, Play's SMS declaration). Never RECEIVE_SMS —
-         messages are read when XPENC opens, nothing listens in the
+         messages are read when MONMan opens, nothing listens in the
          background. test/native_channel_test.dart guards this file. -->
     <uses-permission android:name="android.permission.READ_SMS"/>
 </manifest>

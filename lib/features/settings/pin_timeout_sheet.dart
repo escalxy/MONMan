@@ -5,7 +5,7 @@ import '../../core/widgets/app_surfaces.dart';
 import '../../data/providers.dart';
 import '../../core/l10n/l10n.dart';
 
-/// How long XPENC may sit backgrounded before the next resume asks for the
+/// How long MONMan may sit backgrounded before the next resume asks for the
 /// PIN again. See GitHub #60.
 class PinTimeoutSheet extends ConsumerWidget {
   const PinTimeoutSheet({super.key});

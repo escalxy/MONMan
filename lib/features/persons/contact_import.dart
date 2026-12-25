@@ -12,7 +12,7 @@ import 'person_photo_storage.dart';
 typedef PickedContact = ({String? name, String? phone, String? photoPath});
 
 /// Thrown by [pickContact] when contacts access is off (GitHub #167):
-/// XPENC doesn't open the address book at all without it.
+/// MONMan doesn't open the address book at all without it.
 class ContactsAccessOff implements Exception {
   const ContactsAccessOff();
 }
@@ -21,7 +21,7 @@ class ContactsAccessOff implements Exception {
 const contactsAccessOffMessage =
     'Contacts access is off. Turn it on in Settings → Permissions.';
 
-/// Whether contacts access is usable, from its [status] and whether XPENC
+/// Whether contacts access is usable, from its [status] and whether MONMan
 /// has [asked] before — see [Settings.contactsPermissionAsked]. A null
 /// [status] means no plugin (tests, desktop): nothing is hidden there.
 bool contactsAccessAllowed(PermissionStatus? status, {required bool asked}) =>
@@ -37,7 +37,7 @@ bool contactsAccessAllowed(PermissionStatus? status, {required bool asked}) =>
 
 /// Whether every "from contacts" button shows (GitHub #167). Re-checked
 /// whenever the app comes back to the front — access is turned on or off
-/// in system settings — and whenever XPENC asks.
+/// in system settings — and whenever MONMan asks.
 final contactsAccessProvider = FutureProvider<bool>((ref) async {
   if (!PlatformFeatures.contacts) return false;
   final listener = AppLifecycleListener(onResume: ref.invalidateSelf);

@@ -239,7 +239,7 @@ class _BuiltInTile extends ConsumerWidget {
 }
 
 /// Opens xpenc.in/templates: every template in the XPENC-Templates repo,
-/// community ones included, to preview and download. XPENC itself never goes
+/// community ones included, to preview and download. MONMan itself never goes
 /// online, so the file comes back in through Import from file.
 class _MoreTemplatesTile extends StatelessWidget {
   const _MoreTemplatesTile();
@@ -292,7 +292,7 @@ Future<void> _addTemplateFile(
     );
 }
 
-/// [template] as a file for the share sheet (a download on XPENC web):
+/// [template] as a file for the share sheet (a download on MONMan web):
 /// category names, colours, icons and nesting only.
 Future<void> _shareTemplate(
   BuildContext context,

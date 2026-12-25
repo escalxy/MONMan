@@ -9,7 +9,7 @@
          fails the build if it lands here. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <!-- WorkManager (pulled in transitively by flutter_local_notifications)
-         declares this by default for network-constrained jobs. XPENC is
+         declares this by default for network-constrained jobs. MONMan is
          offline-first and never sets a network constraint on any scheduled
          work, so strip it from the merged manifest (GitHub #27). -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"
@@ -81,7 +81,7 @@
               android:resource="@style/NormalTheme"
               />
             <!-- Off: Flutter would otherwise hand every launch intent's data
-                 URI to go_router as a page to open — "Open with XPENC" on a
+                 URI to go_router as a page to open — "Open with MONMan" on a
                  language pack became "no routes for content://media/…".
                  Opened files and widget taps reach the app through their
                  plugins (share_intake.dart, home_widget_service.dart), never
@@ -99,7 +99,7 @@
             <intent-filter>
                 <action android:name="es.antonborri.home_widget.action.LAUNCH"/>
             </intent-filter>
-            <!-- Puts XPENC in the system Share sheet for plain text (a bank
+            <!-- Puts MONMan in the system Share sheet for plain text (a bank
                  SMS, see share_intake.dart and GitHub #26) and for images (a
                  PhonePe/GPay/Paytm "payment successful" screenshot, OCR'd
                  on-device with Tesseract — see message_capture/ocr_service.dart,
@@ -113,8 +113,8 @@
                 <data android:mimeType="text/plain"/>
                 <data android:mimeType="image/*"/>
             </intent-filter>
-            <!-- "Open with XPENC" on a .json file — a language pack downloaded
-                 from xpenc.in/languages (GitHub #191): XPENC installs it and
+            <!-- "Open with MONMan" on a .json file — a language pack downloaded
+                 from xpenc.in/languages (GitHub #191): MONMan installs it and
                  switches to that language. See language_pack_intake.dart.
                  Any other JSON gets a pointer to where it does belong. -->
             <intent-filter>

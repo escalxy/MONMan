@@ -19,7 +19,7 @@ class GuideEntry {
   final IconData icon;
 
   /// A feature only the Android app has — left out of the guide on
-  /// iPhone and XPENC web.
+  /// iPhone and MONMan web.
   final bool androidOnly;
   final String _title;
   String get title => tr(_title);

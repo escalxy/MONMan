@@ -42,7 +42,7 @@ class ConnectorAuthException implements Exception {
   String toString() => message;
 }
 
-/// Connector's sign-in, as XPENC web does it: Supabase Auth with GitHub,
+/// Connector's sign-in, as MONMan web does it: Supabase Auth with GitHub,
 /// the same project and the same `repo` access the Connector app asks for.
 class SupabaseAuthApi {
   SupabaseAuthApi(this._http, {required this.authUrl, required this.anonKey});

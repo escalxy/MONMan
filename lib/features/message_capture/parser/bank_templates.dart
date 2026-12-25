@@ -1,4 +1,4 @@
-/// Which banks' SMS XPENC knows, and how a sender ID is matched.
+/// Which banks' SMS MONMan knows, and how a sender ID is matched.
 ///
 /// India's bank SMS come from a sender ID like `JD-HDFCBK-S`: a 2-letter
 /// operator/circle prefix (`JD-`, `AX-`, `VM-`…) that changes from message
@@ -32,7 +32,7 @@ class BankSmsTemplate {
   final bool exactShortCodes;
 }
 
-/// Banks XPENC tracks out of the box. Seeded into `sender_rules`, where the
+/// Banks MONMan tracks out of the box. Seeded into `sender_rules`, where the
 /// user can switch each off or add their own.
 ///
 /// To add one, take it from a "Bank support" issue — never guess a sender
@@ -102,7 +102,7 @@ String senderCode(String sender) => sender
 
 /// What the user typed as a sender to track (`AX-FEDBNK-S`, `fedbnk`), as
 /// it's stored (`FEDBNK`) — null when no usable code is left. A phone
-/// number never is one: XPENC doesn't read people's messages.
+/// number never is one: MONMan doesn't read people's messages.
 String? normalizeSenderPattern(String input) {
   final code = senderCode(input);
   if (!_code.hasMatch(code)) return null;

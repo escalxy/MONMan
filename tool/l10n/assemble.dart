@@ -1,5 +1,5 @@
 // Builds the interface translations from the sources in tool/l10n/tx/
-// (GitHub #191): assets/l10n/<code>.json for the languages XPENC ships, and
+// (GitHub #191): assets/l10n/<code>.json for the languages MONMan ships, and
 // website/languages/packs/xpenc-language-<code>.json — an importable
 // language pack — for every other one, plus website/languages/index.json,
 // which xpenc.in/languages lists them from.

@@ -10,7 +10,7 @@ import '../persons/contact_import.dart';
 import 'settings_common.dart';
 import '../../core/l10n/l10n.dart';
 
-/// Every permission XPENC holds or could ask for, and every one it never
+/// Every permission MONMan holds or could ask for, and every one it never
 /// asks for. Turning a permission on shows Android's own dialog; turning one
 /// off has to happen in system settings — Android gives apps no way to
 /// revoke their own grants — so the switch sends the user there.

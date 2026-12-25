@@ -11,7 +11,7 @@ import 'parser/bank_message.dart';
 import 'parser/message_parser.dart';
 import 'parser/screenshot_parser.dart';
 
-/// What sharing one message into XPENC did.
+/// What sharing one message into MONMan did.
 sealed class ShareIntakeResult {
   const ShareIntakeResult();
 }
@@ -41,7 +41,7 @@ class ShareIntakeRejected extends ShareIntakeResult {
   final String? recognizedText;
 }
 
-/// Bridges Android's Share sheet into message capture: the user picks XPENC
+/// Bridges Android's Share sheet into message capture: the user picks MONMan
 /// from Share on a bank SMS (in Messages, WhatsApp, wherever it landed), and
 /// it's parsed and queued exactly like an auto-captured one — a
 /// Play-compliant substitute for the READ_SMS scan this app can't ship, one
@@ -64,7 +64,7 @@ class ShareIntakeService {
   /// and one arriving while the app is already open — mirrors
   /// `HomeWidgetService.init`.
   ///
-  /// [onFile] gets a JSON file opened with XPENC ("Open with" — a language
+  /// [onFile] gets a JSON file opened with MONMan ("Open with" — a language
   /// pack from xpenc.in/languages, GitHub #191): a local copy's path, which
   /// the receiver may delete once read.
   void init(
@@ -89,7 +89,7 @@ class ShareIntakeService {
     void Function(String path)? onFile,
   ) async {
     for (final f in files) {
-      // Only what the manifest's intent-filters offer XPENC for is ever
+      // Only what the manifest's intent-filters offer MONMan for is ever
       // routed here (a shared text/plain or image/*, an opened
       // application/json); this switch is defence in depth, not the gate.
       switch (f.type) {

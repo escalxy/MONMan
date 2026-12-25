@@ -23,7 +23,7 @@ import 'screen_layout.dart';
 
 export 'screen_layout.dart';
 
-// XPENC on a big screen.
+// MONMan on a big screen.
 //
 // A phone gets nothing from this file: the bottom bar, every page full width.
 // A PC ([ScreenLayout.desktop], from [desktopMinWidth]) gets [DesktopFrame]'s
@@ -539,7 +539,7 @@ List<_Section> _sections(WidgetRef ref) {
   ].where((s) => s.items.isNotEmpty).toList();
 }
 
-/// XPENC web's built-in Connector (Settings → Connector on a phone-size
+/// MONMan web's built-in Connector (Settings → Connector on a phone-size
 /// screen).
 const _connector = _Destination(
   Icons.sync_alt_rounded,
@@ -630,7 +630,7 @@ _Destination? _currentOf(Iterable<_Destination> all, String location) {
   return current;
 }
 
-/// XPENC's name and version, atop the sidebar and the drawer.
+/// MONMan's name and version, atop the sidebar and the drawer.
 class _NavHeader extends StatelessWidget {
   const _NavHeader({required this.height, this.mark = 28});
 

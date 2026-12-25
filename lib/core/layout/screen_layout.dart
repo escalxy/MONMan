@@ -1,14 +1,14 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
-/// Which of XPENC's three layouts a screen gets.
+/// Which of MONMan's three layouts a screen gets.
 ///
 /// - [phone]: the bottom bar across the foot, every page full width.
 /// - [tablet]: a touch screen with room — a tablet, an unfolded foldable.
 ///   The tab bar floats as a compact capsule in the bottom-right corner,
 ///   within reach of the thumb holding the tablet; a ☰ in the top-left
 ///   corner opens every page the app has (see `showNavDrawer`).
-/// - [desktop]: a PC — XPENC web in a desktop browser, mostly. A sidebar
+/// - [desktop]: a PC — MONMan web in a desktop browser, mostly. A sidebar
 ///   beside every page (see `DesktopFrame`).
 enum ScreenLayout { phone, tablet, desktop }
 
@@ -34,7 +34,7 @@ const tabletRailMargin = 16.0;
 /// never sits over the page: its margin, its width, and a gap.
 const tabletRailGutter = tabletRailMargin + tabletRailWidth + 12;
 
-/// Whether this platform is driven by touch: Android and iOS, including XPENC
+/// Whether this platform is driven by touch: Android and iOS, including MONMan
 /// web opened on one (Flutter reads the browser's platform there).
 bool get isTouchPlatform => switch (defaultTargetPlatform) {
   TargetPlatform.android || TargetPlatform.iOS || TargetPlatform.fuchsia => true,

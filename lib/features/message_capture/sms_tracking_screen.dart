@@ -27,7 +27,7 @@ import 'sms_inbox.dart';
 /// Bank SMS become Review Inbox cards — read on the phone, only from the
 /// senders listed here (the bank templates people shared on GitHub, plus
 /// any the user adds). The list at the bottom shows exactly which messages
-/// that is, and what XPENC made of each, so capture is never a black box.
+/// that is, and what MONMan made of each, so capture is never a black box.
 class SmsTrackingScreen extends ConsumerStatefulWidget {
   const SmsTrackingScreen({super.key});
 

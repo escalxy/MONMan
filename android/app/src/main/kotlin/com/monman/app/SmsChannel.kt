@@ -55,7 +55,7 @@ internal fun declares(context: Context, permission: String): Boolean {
  * deletes, sends or listens for new messages (no RECEIVE_SMS). Only messages
  * from the sender codes Dart passes come back with their text, and never one
  * from a phone number. [senders] lists who has written so the user can pick
- * their bank. Nothing leaves the phone: XPENC has no internet permission.
+ * their bank. Nothing leaves the phone: MONMan has no internet permission.
  *
  * Works only in builds whose manifest declares READ_SMS
  * (android/app/build.gradle.kts adds it for `MONMAN_SMS=on`, and to debug

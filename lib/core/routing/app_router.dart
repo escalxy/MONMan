@@ -95,11 +95,11 @@ import 'app_shell.dart';
 
 final _rootKey = GlobalKey<NavigatorState>();
 
-/// A location no route matches — a stray deep link, an old bookmark on XPENC
+/// A location no route matches — a stray deep link, an old bookmark on MONMan
 /// web — never strands the user on an error page: they stay where they
 /// were, or land on the Dashboard when there is nowhere yet (a cold start).
 /// go_router's own error page was a dead end here — its Home button goes to
-/// `/`, which XPENC doesn't have either.
+/// `/`, which MONMan doesn't have either.
 void ignoreUnknownLocation(
   BuildContext context,
   GoRouterState state,
@@ -112,7 +112,7 @@ void ignoreUnknownLocation(
 }
 
 /// The root navigator's context, for a dialog raised from outside any screen
-/// (a file opened with XPENC — see `app.dart`). Null until the router is up.
+/// (a file opened with MONMan — see `app.dart`). Null until the router is up.
 BuildContext? get appRootContext => _rootKey.currentContext;
 
 /// Shows a SnackBar from outside any screen's own `BuildContext` — e.g. a
@@ -135,7 +135,7 @@ void showAppSnackBar(String message, {SnackBarAction? action}) {
     );
 }
 
-/// The raw text ML Kit recognised off a shared screenshot XPENC couldn't
+/// The raw text ML Kit recognised off a shared screenshot MONMan couldn't
 /// turn into a transaction. A rejected screenshot parse never reaches
 /// `PendingTxns`, so without this there is no way to see what OCR actually
 /// read — see `ShareIntakeRejected.recognizedText` and GitHub #25.
@@ -239,7 +239,7 @@ final appRouter = GoRouter(
                       parentNavigatorKey: _rootKey,
                       builder: (_, _) => const GeneralSettingsScreen(),
                     ),
-                    // XPENC web's built-in Connector.
+                    // MONMan web's built-in Connector.
                     GoRoute(
                       path: 'connector',
                       parentNavigatorKey: _rootKey,

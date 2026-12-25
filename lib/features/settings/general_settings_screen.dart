@@ -12,7 +12,7 @@ import 'theme_picker_sheet.dart';
 import '../../core/l10n/l10n.dart';
 
 /// Appearance — theme, font, colours, how amounts and weeks read, and the
-/// More page's layout: how XPENC looks, independent of app mode or any one
+/// More page's layout: how MONMan looks, independent of app mode or any one
 /// feature. (Language and Currency are Settings' own rows; the Dashboard
 /// and the bottom bar are edited in place, by holding them.)
 class GeneralSettingsScreen extends ConsumerWidget {

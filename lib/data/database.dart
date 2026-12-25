@@ -275,7 +275,7 @@ class AppDatabase extends _$AppDatabase {
             driftDatabase(
               name: 'money_manager',
               native: const DriftNativeOptions(shareAcrossIsolates: true),
-              // XPENC web: SQLite compiled to WebAssembly, in drift's
+              // MONMan web: SQLite compiled to WebAssembly, in drift's
               // worker, storing in the browser's own private storage. Both
               // files come from `tool/build_web_db_assets.sh`.
               web: DriftWebOptions(
@@ -8016,7 +8016,7 @@ class AppDatabase extends _$AppDatabase {
   /// Marks that the ledger changed since the last automatic backup — the
   /// durable "something to save" bit [isAutoBackupDue] checks for
   /// [AutoBackupFrequency.onChange] (GitHub #132). A plain boolean is
-  /// enough: XPENC has no background service and no sync, so the app being
+  /// enough: MONMan has no background service and no sync, so the app being
   /// open is the only way a change can happen, and this session always
   /// knows about it. Cheap to call after every write — it no-ops unless
   /// that schedule is actually the one in use.

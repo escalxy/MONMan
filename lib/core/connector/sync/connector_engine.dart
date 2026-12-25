@@ -32,7 +32,7 @@ abstract interface class ConnectorLedger {
     Map<String, dynamic>? knownLock,
   });
 
-  /// Replaces the whole ledger with [dump] — XPENC's own import, with its
+  /// Replaces the whole ledger with [dump] — MONMan's own import, with its
   /// validation and all-or-nothing transaction.
   Future<void> import(Map<String, dynamic> dump);
 
@@ -89,7 +89,7 @@ class RemoteWaiting extends SyncOutcome {
   final bool emptyHere;
 }
 
-/// One round of sync for XPENC web — the Connector app's rules, with the
+/// One round of sync for MONMan web — the Connector app's rules, with the
 /// browser's own ledger standing in for the backup folder. Every decision is
 /// [uploadVerdict]'s; this class only does the I/O around it.
 class ConnectorEngine {
@@ -198,7 +198,7 @@ class ConnectorEngine {
   /// from it, locking uploads the way it was locked.
   Future<void> importFetched(FetchedBackup backup) async {
     await ledger.import(backup.opened.dump);
-    // What the ledger now fingerprints as — XPENC keeps this browser's own
+    // What the ledger now fingerprints as — MONMan keeps this browser's own
     // theme and lock over the import, so it's never the file's own bytes.
     final baseline = ledgerFingerprint(await ledger.export());
     store.save(

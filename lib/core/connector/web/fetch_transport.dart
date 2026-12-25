@@ -3,7 +3,7 @@ import 'dart:typed_data';
 
 import '../sync/github_backup_api.dart';
 
-/// XPENC web's only network code: the browser's `fetch`, for Connector —
+/// MONMan web's only network code: the browser's `fetch`, for Connector —
 /// reached only once the user has switched Connector on, and only ever to
 /// api.github.com (backups, `GithubBackupApi`) and Connector's own Supabase
 /// project (friends, `SupabaseFriendsApi`). `no_network_test` allows this

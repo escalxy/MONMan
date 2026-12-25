@@ -26,7 +26,7 @@ class PendingBackup {
 
 /// What Connector shares about syncing: the backup waiting, if any, and
 /// which file this phone's data is built on — the backup Connector last
-/// uploaded from here, or the pulled one XPENC took in.
+/// uploaded from here, or the pulled one MONMan took in.
 class ConnectorInbox {
   const ConnectorInbox({this.pending, this.baseFileSha});
 
@@ -70,7 +70,7 @@ const _deviceOnly = {
 };
 
 /// A fingerprint of the data in [dump] (an `exportAll()`), the same for
-/// the same data whenever it's taken — what tells XPENC whether anything
+/// the same data whenever it's taken — what tells MONMan whether anything
 /// changed since a backup was written or taken in.
 String dataFingerprint(Map<String, dynamic> dump) => gitBlobSha(
   utf8.encode(
@@ -96,7 +96,7 @@ enum InboxAction {
 }
 
 /// What to do about [inbox], given this phone's data now
-/// ([currentFingerprint]) and what XPENC remembers ([memory]).
+/// ([currentFingerprint]) and what MONMan remembers ([memory]).
 /// [dismissedSha]: a backup the user said "Not now" to this session.
 InboxAction decideInbox({
   required ConnectorInbox inbox,

@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'l10n.dart';
 
-/// A language shared as a file (GitHub #191): a translation XPENC doesn't
+/// A language shared as a file (GitHub #191): a translation MONMan doesn't
 /// ship, or a newer one of a language it does — fixed wording without an
 /// app update. Imported from Settings → Language; packs are published on
 /// xpenc.in. Plain JSON, so anyone can make or fix one in a text editor:

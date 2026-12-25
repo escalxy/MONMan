@@ -443,7 +443,7 @@ class _HeaderCard extends ConsumerWidget {
   /// account actually holds and the difference is posted as one
   /// "Correction" transaction dated today (see
   /// [AppDatabase.correctAccountBalance]) — no fake spend, history left
-  /// alone, and it counts against the XPENC Score's Tracking habit.
+  /// alone, and it counts against the MONMan Score's Tracking habit.
   Future<void> _correctBalance(BuildContext context, WidgetRef ref) async {
     final label = _entersAsOwed ? tr('Actual outstanding') : tr('Actual balance');
     final shown = _entersAsOwed

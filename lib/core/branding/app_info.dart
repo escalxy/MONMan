@@ -79,7 +79,7 @@ class AppInfo {
 
   static const fdroidUrl = 'https://f-droid.org/packages/$packageId/';
 
-  /// What "Share XPENC" sends.
+  /// What "Share MONMan" sends.
   static const shareText =
       'I track my money with $name — offline, private, no ads. '
       'Get it on Google Play: $playStoreUrl';

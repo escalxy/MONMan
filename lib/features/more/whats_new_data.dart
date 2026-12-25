@@ -36,8 +36,8 @@ class WhatsNewEntry {
   /// builds that mustn't promote it ([Distribution.promotesConectr]).
   final bool aboutConectr;
 
-  /// News of what only the Android app has (sharing into XPENC, bank-SMS
-  /// tracking) — left out on iPhone and XPENC web.
+  /// News of what only the Android app has (sharing into MONMan, bank-SMS
+  /// tracking) — left out on iPhone and MONMan web.
   final bool androidOnly;
 
   /// News of bank-SMS reading — left out of every build that can't read SMS:

@@ -13839,7 +13839,7 @@ class SettingRow extends DataClass implements Insertable<SettingRow> {
   /// `AppDatabase.resolveQuickAddAccountId`.
   final int? quickAddAccountId;
 
-  /// Whether XPENC creates a backup on its own schedule, with no "Back up
+  /// Whether MONMan creates a backup on its own schedule, with no "Back up
   /// now" tap needed. Off by default.
   final bool autoBackupEnabled;
 
@@ -13889,7 +13889,7 @@ class SettingRow extends DataClass implements Insertable<SettingRow> {
   /// unset until the user picks a count.
   final int backupRetentionCount;
 
-  /// Blocks screenshots and hides XPENC from the recent-apps thumbnail —
+  /// Blocks screenshots and hides MONMan from the recent-apps thumbnail —
   /// applied natively as `FLAG_SECURE` on the Android window (see
   /// `ScreenSecurity`). Off by default: it's a privacy trade-off (no
   /// screenshotting a statement to share it) the user opts into.
@@ -13975,7 +13975,7 @@ class SettingRow extends DataClass implements Insertable<SettingRow> {
   /// then falls back to the parent currency (₹ → India).
   final String? countryCode;
 
-  /// Settings → Notifications → "Send dues to PLANR": XPENC's upcoming dues
+  /// Settings → Notifications → "Send dues to PLANR": MONMan's upcoming dues
   /// handed to the Connector app, which passes them to PLANR as reminders
   /// (`core/connector/dues/dues_feed.dart`). Off by default.
   final bool shareDuesWithPlanr;
@@ -14029,7 +14029,7 @@ class SettingRow extends DataClass implements Insertable<SettingRow> {
   /// picked — the accent blue stands in.
   final int? txIconColor;
 
-  /// Whether XPENC has ever asked for contacts access (GitHub #167). Android
+  /// Whether MONMan has ever asked for contacts access (GitHub #167). Android
   /// reports "never asked" and "turned off" the same way, so this is what
   /// tells them apart: once asked, contacts access that isn't granted means
   /// it's off, and every "from contacts" button hides.
@@ -23516,7 +23516,7 @@ class LoanDetailRow extends DataClass implements Insertable<LoanDetailRow> {
 
   /// When repayment began — needed to know how many installments have
   /// already elapsed for the prepayment-savings projection (rate-based
-  /// loans) and for the XPENC Score. Saved with or without a rate; null only
+  /// loans) and for the MONMan Score. Saved with or without a rate; null only
   /// on loans saved before that, which fall back to their creation date.
   final DateTime? startDate;
   const LoanDetailRow({

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Light-mode splash: the XPENC mark on white. The dark variant lives in
+<!-- Light-mode splash: the MONMan mark on white. The dark variant lives in
      res/drawable-night/. This window background is what the user looks at
      between process start and Flutter's first frame, so it carries the brand
      rather than a blank sheet.

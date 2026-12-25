@@ -30,7 +30,7 @@ final sharedBridgeProvider = Provider<SharedBridge?>(
 /// What Connector last shared, merged into this phone's entries each time
 /// it's read: statuses of entries sent from here, friends' entries accepted
 /// here recorded on their person, friendships that ended let go of. Kept
-/// live while XPENC is open; read again on every resume (see `app.dart`).
+/// live while MONMan is open; read again on every resume (see `app.dart`).
 class SharedEntriesController extends AsyncNotifier<SharedSnapshot> {
   SharedBridge? get _bridge => ref.read(sharedBridgeProvider);
   bool _disposed = false;
@@ -95,7 +95,7 @@ class SharedEntriesController extends AsyncNotifier<SharedSnapshot> {
 
   void _refreshQuietly() => refresh().catchError((Object _) {});
 
-  /// XPENC came back to the foreground: ask Connector for a fresh round,
+  /// MONMan came back to the foreground: ask Connector for a fresh round,
   /// and read what's there meanwhile.
   Future<void> onResume() async {
     final bridge = _bridge;
@@ -764,7 +764,7 @@ class _InboxFriend extends ConsumerWidget {
                   onPressed: () => _linkFriend(context, ref, known),
                   child: const Tr('Link'),
                 )
-              // Not in the friends list XPENC last read: Connector has
+              // Not in the friends list MONMan last read: Connector has
               // the fresh one.
               : TextButton(
                   onPressed: () => openConnectorForFriends(context),

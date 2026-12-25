@@ -46,7 +46,7 @@ enum CategoryKind { income, expense }
 /// app the account really holds a different amount (untracked spending,
 /// a forgotten refund…). They move the balance like income/expense do but
 /// are never income or expense — no category, no budget, no stats — and
-/// they count against the XPENC Score's Tracking habit.
+/// they count against the MONMan Score's Tracking habit.
 enum TxType {
   income,
   expense,
@@ -94,7 +94,7 @@ enum ReminderStatus { open, done, snoozed, dismissed }
 
 /// Where a captured message came from. The parser is source-agnostic so a
 /// notification listener can be swapped in without touching anything else.
-/// `shared`: the user picked XPENC from the Android Share sheet on a
+/// `shared`: the user picked MONMan from the Android Share sheet on a
 /// message from their SMS/bank app — see `share_intake.dart` and GitHub
 /// #26. `screenshot`: the user shared a payment-app screenshot (PhonePe/
 /// GPay/Paytm "payment successful" screen) instead of text — the image is
@@ -1355,7 +1355,7 @@ class Settings extends Table {
   IntColumn get quickAddAccountId =>
       integer().nullable().references(Accounts, #id)();
 
-  /// Whether XPENC creates a backup on its own schedule, with no "Back up
+  /// Whether MONMan creates a backup on its own schedule, with no "Back up
   /// now" tap needed. Off by default.
   BoolColumn get autoBackupEnabled =>
       boolean().withDefault(const Constant(false))();
@@ -1415,7 +1415,7 @@ class Settings extends Table {
   IntColumn get backupRetentionCount =>
       integer().withDefault(const Constant(0))();
 
-  /// Blocks screenshots and hides XPENC from the recent-apps thumbnail —
+  /// Blocks screenshots and hides MONMan from the recent-apps thumbnail —
   /// applied natively as `FLAG_SECURE` on the Android window (see
   /// `ScreenSecurity`). Off by default: it's a privacy trade-off (no
   /// screenshotting a statement to share it) the user opts into.
@@ -1510,7 +1510,7 @@ class Settings extends Table {
   /// then falls back to the parent currency (₹ → India).
   TextColumn get countryCode => text().nullable()();
 
-  /// Settings → Notifications → "Send dues to PLANR": XPENC's upcoming dues
+  /// Settings → Notifications → "Send dues to PLANR": MONMan's upcoming dues
   /// handed to the Connector app, which passes them to PLANR as reminders
   /// (`core/connector/dues/dues_feed.dart`). On by default: nothing leaves
   /// the phone, and only PLANR can read them from Connector.
@@ -1569,7 +1569,7 @@ class Settings extends Table {
   /// picked — the accent blue stands in.
   IntColumn get txIconColor => integer().nullable()();
 
-  /// Whether XPENC has ever asked for contacts access (GitHub #167). Android
+  /// Whether MONMan has ever asked for contacts access (GitHub #167). Android
   /// reports "never asked" and "turned off" the same way, so this is what
   /// tells them apart: once asked, contacts access that isn't granted means
   /// it's off, and every "from contacts" button hides.
@@ -1656,7 +1656,7 @@ class PendingTxns extends Table {
   ];
 }
 
-/// A user-submitted example of what XPENC's on-device OCR read from a
+/// A user-submitted example of what MONMan's on-device OCR read from a
 /// payment-app screenshot, and whether the parser's extraction was right —
 /// see Settings > Message Capture > OCR corrections and
 /// docs/superpowers/specs/2026-08-14-ocr-corrections-design.md. Never holds
@@ -1951,7 +1951,7 @@ class LoanDetails extends Table {
 
   /// When repayment began — needed to know how many installments have
   /// already elapsed for the prepayment-savings projection (rate-based
-  /// loans) and for the XPENC Score. Saved with or without a rate; null only
+  /// loans) and for the MONMan Score. Saved with or without a rate; null only
   /// on loans saved before that, which fall back to their creation date.
   DateTimeColumn get startDate => dateTime().nullable()();
 
@@ -2013,7 +2013,7 @@ class BudgetAlerts extends Table {
   ];
 }
 
-/// One backup file XPENC knows about, living in the public
+/// One backup file MONMan knows about, living in the public
 /// `Download/BACKUP XPENC` folder on the device (see `BackupService`).
 ///
 /// Android's scoped storage has no "list every file in a folder I created"

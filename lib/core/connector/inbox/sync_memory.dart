@@ -5,7 +5,7 @@ import 'package:path_provider/path_provider.dart';
 
 import '../connector_handoff.dart' show gitBlobSha;
 
-/// What XPENC remembers about the backup files Connector may build this
+/// What MONMan remembers about the backup files Connector may build this
 /// phone on: for each file it wrote or took in (by git blob sha), the
 /// fingerprint of the data it held (`dataFingerprint`), and when a taken-in
 /// one was taken in. Kept on this device only — never in a backup.
@@ -31,16 +31,16 @@ class SyncMemory {
           ),
       ]);
     } catch (_) {
-      // Unreadable: start over — at worst XPENC asks once before importing.
+      // Unreadable: start over — at worst MONMan asks once before importing.
       return const SyncMemorySnapshot([]);
     }
   }
 
-  /// XPENC wrote [bytes] as a backup of data fingerprinted [fingerprint].
+  /// MONMan wrote [bytes] as a backup of data fingerprinted [fingerprint].
   Future<void> recordWritten(List<int> bytes, String fingerprint) =>
       _record(_Entry(gitBlobSha(bytes), fingerprint, null));
 
-  /// XPENC took in [bytes] at [at]; its data fingerprints as [fingerprint]
+  /// MONMan took in [bytes] at [at]; its data fingerprints as [fingerprint]
   /// afterwards.
   Future<void> recordImported(
     List<int> bytes,
@@ -123,5 +123,5 @@ class FileSyncMemoryStore implements SyncMemoryStore {
   }
 }
 
-/// The one XPENC uses (Android, where Connector is).
+/// The one MONMan uses (Android, where Connector is).
 final connectorSyncMemory = SyncMemory(const FileSyncMemoryStore());

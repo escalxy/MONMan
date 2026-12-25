@@ -51,7 +51,7 @@ String buildOcrCorrectionsJson(List<OcrCorrectionRow> rows) {
 /// `about_screen.dart` already uses for external links — `canLaunchUrl`
 /// isn't reliable without extra `<queries>` manifest entries); falls back to
 /// the OS share sheet when the encoded `mailto:` URI is unsafely long or no
-/// mail app answers. XPENC's own code never makes a network call either
+/// mail app answers. MONMan's own code never makes a network call either
 /// way — see the privacy note in the design spec.
 Future<void> sendOcrCorrections(List<OcrCorrectionRow> rows) async {
   if (rows.isEmpty) return;

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate every XPENC brand asset from one geometric definition.
+"""Generate every MONMan brand asset from one geometric definition.
 
     python tool/generate_icons.py
 
@@ -336,11 +336,11 @@ def write_ios() -> None:
 
 
 def write_web() -> None:
-    """XPENC web's PWA icons (`web/icons`, named as Flutter's template and
+    """MONMan web's PWA icons (`web/icons`, named as Flutter's template and
     `web/manifest.json` expect) and favicon. Maskable icons are full-bleed,
     like iOS: the browser cuts its own shape, keeping the mark in the centre
     80% it promises never to crop."""
-    print("\nXPENC web")
+    print("\nMONMan web")
     for size in (192, 512):
         write(WEB / "icons" / f"Icon-{size}.png", icon(size))
         write(WEB / "icons" / f"Icon-maskable-{size}.png",

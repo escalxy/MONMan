@@ -16,7 +16,7 @@ import 'shared_entries.dart';
 import '../../core/l10n/l10n.dart';
 
 /// Where Connector friends come from here, if anywhere: the Connector app on
-/// Android, the built-in Connector on XPENC web (built with an anon key).
+/// Android, the built-in Connector on MONMan web (built with an anon key).
 final connectorFriendsSourceProvider = Provider<ConnectorFriendsSource?>((ref) {
   if (PlatformFeatures.connectorFriendsApp) return const AndroidFriendsSource();
   final platform = connectorPlatform;
@@ -31,7 +31,7 @@ final connectorFriendsProvider = FutureProvider.autoDispose<FriendsLookup>((
 ) async {
   final source = ref.watch(connectorFriendsSourceProvider);
   if (source == null) return const FriendsHidden();
-  // XPENC web: connecting or disconnecting changes the answer.
+  // MONMan web: connecting or disconnecting changes the answer.
   if (PlatformFeatures.isWeb) {
     ref.watch(connectorProvider.select((v) => v.state.connected));
   }
@@ -54,7 +54,7 @@ bool friendsShownIn(AsyncValue<FriendsLookup> lookup) => switch (lookup) {
   _ => true,
 };
 
-/// Opens wherever friends are managed: the Connector app, or XPENC web's
+/// Opens wherever friends are managed: the Connector app, or MONMan web's
 /// Settings → Connector.
 Future<void> openConnectorForFriends(BuildContext context) async {
   if (PlatformFeatures.connectorFriendsApp) {

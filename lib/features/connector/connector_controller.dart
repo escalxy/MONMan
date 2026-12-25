@@ -29,7 +29,7 @@ class ConnectorView {
     this.message,
   });
 
-  /// False everywhere but XPENC web — phones have the Connector app.
+  /// False everywhere but MONMan web — phones have the Connector app.
   final bool available;
   final ConnectorState state;
   final bool busy;
@@ -59,7 +59,7 @@ class ConnectorView {
   );
 }
 
-/// XPENC web's built-in Connector: off until the user connects GitHub, then
+/// MONMan web's built-in Connector: off until the user connects GitHub, then
 /// syncing while the app is open — shortly after it starts, about 20 s after
 /// changes settle (2 minutes at most, however busy), and every 10 minutes
 /// for backups from other devices.
@@ -338,10 +338,10 @@ final connectorProvider = NotifierProvider<ConnectorController, ConnectorView>(
   ConnectorController.new,
 );
 
-/// The ledger as Connector sees it: XPENC's own backup dump, and its own
+/// The ledger as Connector sees it: MONMan's own backup dump, and its own
 /// import — the same validation and all-or-nothing replace as Import from
 /// file. A lock is a [BackupKey]'s JSON: the key an encrypted backup
-/// opened with, which XPENC web keeps nowhere but [ConnectorState.lock].
+/// opened with, which MONMan web keeps nowhere but [ConnectorState.lock].
 class _AppLedger implements ConnectorLedger {
   _AppLedger(this._ref);
 

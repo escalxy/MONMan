@@ -9,7 +9,7 @@ import 'package:intl/intl.dart' hide TextDirection;
 import 'language_pack.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
-// XPENC's interface languages (GitHub #191, #202).
+// MONMan's interface languages (GitHub #191, #202).
 //
 // The English text *is* the key: `tr('Add funds')` looks the sentence up in
 // the current language's table (`assets/l10n/<code>.json`, English → that
@@ -23,7 +23,7 @@ import 'language_pack.dart';
 // tables in step with the code.
 // ─────────────────────────────────────────────────────────────────────────────
 
-/// One language XPENC's interface can be shown in.
+/// One language MONMan's interface can be shown in.
 @immutable
 class AppLanguage {
   const AppLanguage(this.code, this.englishName, this.nativeName);
@@ -38,7 +38,7 @@ class AppLanguage {
   final String nativeName;
 }
 
-/// The interface languages XPENC ships, English first. Any other language
+/// The interface languages MONMan ships, English first. Any other language
 /// comes as an imported pack (see `LanguagePack`) — a right-to-left one
 /// (Arabic, Urdu, …) mirrors the layout, see [L10n.textDirection].
 const appLanguages = <AppLanguage>[
@@ -50,7 +50,7 @@ const appLanguages = <AppLanguage>[
 ];
 
 /// The [AppLanguage] for [code] — built in or imported as a pack — or null
-/// when XPENC doesn't have it.
+/// when MONMan doesn't have it.
 AppLanguage? appLanguageFor(String? code) {
   for (final l in L10n.languages) {
     if (l.code == code) return l;
@@ -67,7 +67,7 @@ abstract final class L10n {
   static final _packs = <String, LanguagePack>{};
 
   /// Every language that can be picked: the built-in ones, then any
-  /// imported as a pack that XPENC doesn't ship.
+  /// imported as a pack that MONMan doesn't ship.
   static List<AppLanguage> get languages => [
     ...appLanguages,
     for (final p in _packs.values)
@@ -77,7 +77,7 @@ abstract final class L10n {
   /// The imported pack for [code], if there is one.
   static LanguagePack? packFor(String code) => _packs[code];
 
-  /// Whether XPENC ships [code] itself (so removing its pack keeps it).
+  /// Whether MONMan ships [code] itself (so removing its pack keeps it).
   static bool isBuiltIn(String code) => appLanguages.any((l) => l.code == code);
 
   /// Makes an imported pack available — see `LanguagePackStore`.
@@ -95,7 +95,7 @@ abstract final class L10n {
   static TextDirection textDirection([String? code]) =>
       _rtl.contains(code ?? _code) ? TextDirection.rtl : TextDirection.ltr;
 
-  /// The phone's own language when XPENC has it, else English — what
+  /// The phone's own language when MONMan has it, else English — what
   /// "Phone's language" in Settings resolves to.
   static String get systemCode {
     for (final locale in PlatformDispatcher.instance.locales) {

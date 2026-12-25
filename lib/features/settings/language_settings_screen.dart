@@ -22,11 +22,11 @@ final languageChoiceProvider = Provider<String?>((ref) {
 
 /// Settings → Language (GitHub #191, #202). "Phone's language" follows the
 /// phone — and is what a new install starts on — or pick any language
-/// XPENC has; the whole app switches at once, no restart.
+/// MONMan has; the whole app switches at once, no restart.
 ///
 /// Each language is listed in its own script first, so someone who can't
 /// read the current one still finds theirs. Below the list, a language
-/// pack (from xpenc.in, or made by anyone) adds a language XPENC doesn't
+/// pack (from xpenc.in, or made by anyone) adds a language MONMan doesn't
 /// ship, or updates the wording of one it does.
 class LanguageSettingsScreen extends ConsumerStatefulWidget {
   const LanguageSettingsScreen({super.key});
@@ -272,7 +272,7 @@ class _LanguageSettingsScreenState
               child: Column(
                 children: [
                   // xpenc.in/languages: download a pack, open it with
-                  // XPENC, and it becomes the app's language (see
+                  // MONMan, and it becomes the app's language (see
                   // language_pack_intake.dart).
                   AppListTile(
                     key: const Key('language-more'),

@@ -8,10 +8,10 @@ import '../../../data/tables.dart';
 import '../../money.dart';
 import '../../platform/platform_features.dart';
 
-/// XPENC's upcoming dues, for PLANR's reminders — "Send dues to PLANR" in
+/// MONMan's upcoming dues, for PLANR's reminders — "Send dues to PLANR" in
 /// Settings → Notifications.
 ///
-/// XPENC and PLANR are both offline; the Connector app sits between them.
+/// MONMan and PLANR are both offline; the Connector app sits between them.
 /// XPENC hands this feed to Connector (`XpencProvider.call("dues")`), and
 /// PLANR reads it back from Connector (`PlanrProvider`) and keeps one
 /// reminder per due. Only what a reminder needs goes out — a name, an
@@ -57,7 +57,7 @@ typedef RuleTarget = ({bool loan, String name});
 typedef PersonDue = ({int personId, String name, Money balance, DateTime? due});
 
 /// Pure: the feed for these rows, as of [now]. [money] formats an amount
-/// the way XPENC shows it.
+/// the way MONMan shows it.
 Map<String, Object?> buildDuesFeed({
   required DateTime now,
   required List<ReminderRow> reminders,
@@ -206,7 +206,7 @@ String _iso(DateTime d) =>
 
 /// Reads what's due from [db] and hands it to Connector, if the user turned
 /// "Send dues to PLANR" on. Quiet everywhere else (no Connector, web, iOS).
-/// Run on launch, on resume, and when XPENC goes to the background, so
+/// Run on launch, on resume, and when MONMan goes to the background, so
 /// PLANR sees a reminder added a moment ago. True when Connector took them.
 Future<bool> publishDues(AppDatabase db) async {
   if (!PlatformFeatures.connectorFriendsApp) return false;

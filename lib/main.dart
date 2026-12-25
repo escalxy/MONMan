@@ -26,7 +26,7 @@ Future<void> main() async {
     const Duration(milliseconds: 600),
     onTimeout: () {},
   );
-  // XPENC web, back from Connector's GitHub sign-in with a one-time code in
+  // MONMan web, back from Connector's GitHub sign-in with a one-time code in
   // the address: taken (and wiped from it) before the router reads it.
   connectorLoginReturn = connectorPlatform?.takeLoginReturn();
   // Imported language packs, so a pack's language can be the one the app

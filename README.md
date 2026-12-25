@@ -80,6 +80,12 @@ XPENC is free, open source, and has no ads, trackers or paid tier.
 
 Can't sponsor? A ⭐, a bug report, or [a bank SMS template](../../issues/new?template=bank_support.yml) helps just as much.
 
+## Credits & License
+
+**MONMan** is developed by **[escalxy](https://github.com/escalxy)**. It is based on **[XPENC](https://github.com/PATILYASHH/XPENC)** by **Yash Patil** ([ExoSynk Labs](https://github.com/ExoSynkLabs)).
+
+Released under the **[MIT License](LICENSE)**. The original copyright notice, `Copyright (c) 2026 Yash Patil`, is kept as the license requires, followed by `Copyright (c) 2026 escalxy`.
+
 ---
 
 <div align="center">

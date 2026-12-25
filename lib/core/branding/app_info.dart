@@ -29,11 +29,23 @@ class AppInfo {
   static const versionLabel = '$version (build $buildNumber)';
 
   // ── Developer ──────────────────────────────────────────────────────────────
-  static const developer = 'Yash Patil';
-  static const developerRole = 'Design & engineering';
+  /// Who develops MONMan. The GitHub account is the owner of this repo
+  /// (github.com/escalxy/MONMan).
+  static const developer = 'escalxy';
+  static const developerRole = 'Developer $name';
 
-  static const githubHandle = 'PATILYASHH';
-  static const githubUrl = 'https://github.com/PATILYASHH';
+  static const githubHandle = 'escalxy';
+  static const githubUrl = 'https://github.com/escalxy';
+
+  // ── Original project: XPENC by Yash Patil (MIT License) ────────────────────
+  /// MONMan is based on XPENC. The contacts below belong to that project and
+  /// its developer; the About screen lists them under "Original project",
+  /// never as MONMan's own.
+  static const upstreamName = 'XPENC';
+  static const upstreamDeveloper = 'Yash Patil';
+
+  static const upstreamGithubHandle = 'PATILYASHH';
+  static const upstreamGithubUrl = 'https://github.com/PATILYASHH';
 
   static const linkedinHandle = 'patilyasshh';
   static const linkedinUrl = 'https://www.linkedin.com/in/patilyasshh/';
@@ -41,10 +53,10 @@ class AppInfo {
   static const sponsorUrl = 'https://github.com/sponsors/PATILYASHH';
 
   /// For bug reports, feedback and suggestions about XPENC (or any other
-  /// project) — not the developer's personal inbox.
+  /// project) — not the original developer's personal inbox.
   static const feedbackEmail = 'feedback.yashpatil@gmail.com';
 
-  /// The developer's personal contact, for anything that isn't
+  /// The original developer's personal contact, for anything that isn't
   /// project feedback.
   static const personalEmail = 'patilyasshh@gmail.com';
 
@@ -87,7 +99,8 @@ class AppInfo {
   static const licenseName = 'MIT License';
   static const licenseUrl = '$repoUrl/blob/master/LICENSE';
 
-  static const copyright = '© 2026 Yash Patil';
+  /// Mirrors the two copyright lines in LICENSE.
+  static const copyright = '© 2026 Yash Patil · escalxy';
 
   // ── ExoSynk Labs ───────────────────────────────────────────────────────────
   /// The ExoSynk team's apps — XPENC, CONECTR, FITNS. Spelt as their page
@@ -95,7 +108,7 @@ class AppInfo {
   static const labsName = 'ExoSynk Labs';
   static const labsUrl = 'https://exosynk.com/exosynk-labs';
 
-  // ── Community ──────────────────────────────────────────────────────────────
+  // ── Community (XPENC's channels) ───────────────────────────────────────────
   static const instagramHandle = 'xpenc.in';
   static const instagramUrl = 'https://www.instagram.com/xpenc.in/';
 

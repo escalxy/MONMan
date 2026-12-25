@@ -157,6 +157,14 @@ void main() {
   testWidgets('Onboarding renders', (tester) async {
     await pump(tester, const OnboardingScreen());
     expect(tester.takeException(), isNull);
+    // MONMan's developer, with XPENC's original author still credited.
+    expect(
+      find.text(
+        'MONMan is developed by escalxy, based on XPENC by Yash Patil '
+        '(PATILYASHH).',
+      ),
+      findsOneWidget,
+    );
     await unmount(tester);
   });
 
@@ -1107,6 +1115,10 @@ void main() {
     // Sits below the fold at phone size — bring it into the viewport first.
     await tester.scrollUntilVisible(find.text('Backup & Restore'), 240);
     expect(find.text('Backup & Restore'), findsOneWidget);
+    // About's subtitle names MONMan's developer.
+    final about = find.text('Version ${AppInfo.version} · escalxy');
+    await tester.scrollUntilVisible(about, 240);
+    expect(about, findsOneWidget);
     await unmount(tester);
   });
 
@@ -1363,14 +1375,13 @@ void main() {
   ) async {
     await pump(tester, const AboutScreen());
     expect(tester.takeException(), isNull);
-    // The MONMan wordmark, with the original developer still credited.
+    // The MONMan wordmark and its developer.
     expect(find.text('MONMan'), findsOneWidget);
-    expect(find.text(AppInfo.developer), findsOneWidget);
+    expect(AppInfo.developer, 'escalxy');
+    expect(find.text('escalxy'), findsOneWidget);
+    expect(find.text('Developer MONMan'), findsOneWidget);
+    expect(find.text('@escalxy'), findsOneWidget);
     expect(find.text('Version ${AppInfo.versionLabel}'), findsOneWidget);
-    expect(find.text('@${AppInfo.githubHandle}'), findsOneWidget);
-    expect(find.text('/in/${AppInfo.linkedinHandle}'), findsOneWidget);
-    expect(find.text(AppInfo.feedbackEmail), findsOneWidget);
-    expect(find.text(AppInfo.personalEmail), findsOneWidget);
     // Store + share buttons under the version pill (Play production launch).
     expect(find.text('Google Play'), findsOneWidget);
     expect(
@@ -1380,9 +1391,22 @@ void main() {
       ),
       findsOneWidget,
     );
+    // The original XPENC developer stays credited (MIT License), with the
+    // contacts that are his, not MONMan's developer's. Below the fold at
+    // phone size, so bring them into the viewport first.
+    await tester.scrollUntilVisible(find.text('Yash Patil'), 240);
+    expect(find.text('ORIGINAL PROJECT'), findsOneWidget);
+    expect(find.text('Yash Patil'), findsOneWidget);
+    expect(
+      find.text('Based on XPENC by Yash Patil (MIT License)'),
+      findsOneWidget,
+    );
+    expect(find.text('@PATILYASHH'), findsOneWidget);
+    expect(find.text('/in/${AppInfo.linkedinHandle}'), findsOneWidget);
+    expect(find.text(AppInfo.feedbackEmail), findsOneWidget);
+    expect(find.text(AppInfo.personalEmail), findsOneWidget);
     // Project links — the source-code link once pointed at a repo that
-    // doesn't exist publicly; these keep the shipped links real. They sit
-    // below the fold at phone size, so bring them into the viewport first.
+    // doesn't exist publicly; these keep the shipped links real.
     await tester.scrollUntilVisible(find.text('PATILYASHH/XPENC'), 240);
     expect(find.text('xpenc.in'), findsOneWidget);
     expect(find.text('PATILYASHH/XPENC'), findsOneWidget);

@@ -6,6 +6,7 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 import '../../core/branding/app_info.dart';
+import '../../core/branding/brand_mark.dart' show BrandGeometry;
 import '../../core/currency.dart';
 import '../../core/money.dart';
 
@@ -539,9 +540,11 @@ class PdfKit {
     child: pw.Text(text, style: style(size: 9, color: muted)),
   );
 
-  /// The pre-fork XPENC mark, drawn as vectors: a squircle tile with the X
-  /// knocked out of it, the ascending stroke on top of a seam. Not yet
-  /// ported to `BrandGeometry`'s M (lib/core/branding/brand_mark.dart).
+  /// The MONMan mark, drawn as vectors: a squircle tile with the M knocked
+  /// out of it. The M reads its numbers straight from [BrandGeometry]
+  /// (lib/core/branding/brand_mark.dart), so it is the app's logo: one
+  /// stroke through five points with round caps and joins, laid down here as
+  /// one filled pill per segment, which is exactly that stroke.
   pw.Widget brandMark(
     double size, {
     required PdfColor tile,
@@ -570,12 +573,33 @@ class PdfKit {
           ..setFillColor(tile)
           ..fillPath();
 
-        // y points up here, so the screen's descending stroke is -45°.
-        final thick = w * 0.128;
-        final gap = w * 0.030;
-        _stadium(canvas, c, w * 0.56, thick, -math.pi / 4, ink);
-        _stadium(canvas, c, w * 0.56, thick + 2 * gap, math.pi / 4, tile);
-        _stadium(canvas, c, w * 0.56, thick, math.pi / 4, ink);
+        // y points up here, but BrandGeometry measures heights down from
+        // the top: a height h sits at (1 - h), or the M would print as a W.
+        final h = s.y;
+        final thick = w * BrandGeometry.thickness;
+        final left = w * (0.5 - BrandGeometry.halfWidth);
+        final right = w * (0.5 + BrandGeometry.halfWidth);
+        final top = h * (1 - BrandGeometry.top);
+        final bottom = h * (1 - BrandGeometry.bottom);
+        final points = [
+          PdfPoint(left, bottom),
+          PdfPoint(left, top),
+          PdfPoint(w / 2, h * (1 - BrandGeometry.vertex)),
+          PdfPoint(right, top),
+          PdfPoint(right, bottom),
+        ];
+        for (var i = 0; i < points.length - 1; i++) {
+          final p = points[i], q = points[i + 1];
+          final dx = q.x - p.x, dy = q.y - p.y;
+          _stadium(
+            canvas,
+            PdfPoint((p.x + q.x) / 2, (p.y + q.y) / 2),
+            math.sqrt(dx * dx + dy * dy) + thick,
+            thick,
+            math.atan2(dy, dx),
+            ink,
+          );
+        }
       },
     ),
   );

@@ -88,31 +88,10 @@ class AboutScreen extends StatelessWidget {
             AppCard(
               child: Column(
                 children: [
-                  AppListTile(
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 16),
-                    leading: CircleAvatar(
-                      backgroundColor: cs.onSurface,
-                      child: Text(
-                        'YP',
-                        style: TextStyle(
-                          color: cs.surface,
-                          fontWeight: FontWeight.w700,
-                          fontSize: 14,
-                        ),
-                      ),
-                    ),
-                    title: Text(
-                      AppInfo.developer,
-                      style: theme.textTheme.bodyLarge?.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    subtitle: Text(
-                      AppInfo.developerRole,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: cs.onSurfaceVariant,
-                      ),
-                    ),
+                  const _PersonTile(
+                    initials: 'ES',
+                    name: AppInfo.developer,
+                    role: AppInfo.developerRole,
                   ),
                   Divider(height: 1, indent: 60),
                   _LinkTile(
@@ -120,6 +99,33 @@ class AboutScreen extends StatelessWidget {
                     label: tr('GitHub'),
                     value: '@${AppInfo.githubHandle}',
                     url: AppInfo.githubUrl,
+                  ),
+                ],
+              ),
+            ),
+
+            // MONMan is based on XPENC (MIT License): its developer, and the
+            // contacts and links that belong to that project, stay credited
+            // here rather than under MONMan's developer.
+            _sectionLabel(context, tr('Original project')),
+            AppCard(
+              child: Column(
+                children: [
+                  _PersonTile(
+                    initials: 'YP',
+                    name: AppInfo.upstreamDeveloper,
+                    role: tr('Based on {0} by {1} ({2})', [
+                      AppInfo.upstreamName,
+                      AppInfo.upstreamDeveloper,
+                      AppInfo.licenseName,
+                    ]),
+                  ),
+                  Divider(height: 1, indent: 60),
+                  _LinkTile(
+                    icon: Icons.alternate_email_rounded,
+                    label: tr('GitHub'),
+                    value: '@${AppInfo.upstreamGithubHandle}',
+                    url: AppInfo.upstreamGithubUrl,
                   ),
                   Divider(height: 1, indent: 60),
                   _LinkTile(
@@ -151,11 +157,32 @@ class AboutScreen extends StatelessWidget {
                     url: 'mailto:${AppInfo.personalEmail}',
                     copyValue: AppInfo.personalEmail,
                   ),
+                  Divider(height: 1, indent: 60),
+                  _LinkTile(
+                    icon: Icons.language_rounded,
+                    label: tr('Website'),
+                    value: 'xpenc.in',
+                    url: AppInfo.websiteUrl,
+                  ),
+                  Divider(height: 1, indent: 60),
+                  _LinkTile(
+                    icon: Icons.code_rounded,
+                    label: tr('Source code'),
+                    value: 'PATILYASHH/XPENC',
+                    url: AppInfo.repoUrl,
+                  ),
+                  Divider(height: 1, indent: 60),
+                  _LinkTile(
+                    icon: Icons.bug_report_outlined,
+                    label: tr('Report a bug'),
+                    value: tr('Open an issue on GitHub'),
+                    url: AppInfo.issuesUrl,
+                  ),
                 ],
               ),
             ),
 
-            _sectionLabel(context, tr('Community')),
+            _sectionLabel(context, tr('{0} community', [AppInfo.upstreamName])),
             AppCard(
               child: Column(
                 children: [
@@ -181,13 +208,6 @@ class AboutScreen extends StatelessWidget {
                   ),
                   Divider(height: 1, indent: 60),
                   _LinkTile(
-                    icon: Icons.star_rate_rounded,
-                    label: tr('Review on Google Play'),
-                    value: tr('Rate {0} — it helps others find it', [AppInfo.name]),
-                    onTap: () => _openPlayStore(context),
-                  ),
-                  Divider(height: 1, indent: 60),
-                  _LinkTile(
                     icon: Icons.rate_review_outlined,
                     label: tr('Leave feedback'),
                     value: tr('Public testimonial page'),
@@ -201,20 +221,6 @@ class AboutScreen extends StatelessWidget {
             AppCard(
               child: Column(
                 children: [
-                  _LinkTile(
-                    icon: Icons.language_rounded,
-                    label: tr('Website'),
-                    value: 'xpenc.in',
-                    url: AppInfo.websiteUrl,
-                  ),
-                  Divider(height: 1, indent: 60),
-                  _LinkTile(
-                    icon: Icons.code_rounded,
-                    label: tr('Source code'),
-                    value: 'PATILYASHH/XPENC',
-                    url: AppInfo.repoUrl,
-                  ),
-                  Divider(height: 1, indent: 60),
                   _LinkTile(
                     icon: Icons.system_update_alt_rounded,
                     label: tr('Latest release'),
@@ -230,10 +236,10 @@ class AboutScreen extends StatelessWidget {
                   ),
                   Divider(height: 1, indent: 60),
                   _LinkTile(
-                    icon: Icons.bug_report_outlined,
-                    label: tr('Report a bug'),
-                    value: tr('Open an issue on GitHub'),
-                    url: AppInfo.issuesUrl,
+                    icon: Icons.star_rate_rounded,
+                    label: tr('Review on Google Play'),
+                    value: tr('Rate {0} — it helps others find it', [AppInfo.name]),
+                    onTap: () => _openPlayStore(context),
                   ),
                   Divider(height: 1, indent: 60),
                   _LinkTile(
@@ -282,6 +288,52 @@ class AboutScreen extends StatelessWidget {
           color: theme.colorScheme.onSurfaceVariant,
           fontWeight: FontWeight.w700,
           letterSpacing: 1.1,
+        ),
+      ),
+    );
+  }
+}
+
+/// A person credited on the About screen: initials, name, and their part.
+class _PersonTile extends StatelessWidget {
+  const _PersonTile({
+    required this.initials,
+    required this.name,
+    required this.role,
+  });
+
+  final String initials;
+  final String name;
+  final String role;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+
+    return AppListTile(
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+      leading: CircleAvatar(
+        backgroundColor: cs.onSurface,
+        child: Text(
+          initials,
+          style: TextStyle(
+            color: cs.surface,
+            fontWeight: FontWeight.w700,
+            fontSize: 14,
+          ),
+        ),
+      ),
+      title: Text(
+        name,
+        style: theme.textTheme.bodyLarge?.copyWith(
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+      subtitle: Text(
+        role,
+        style: theme.textTheme.bodySmall?.copyWith(
+          color: cs.onSurfaceVariant,
         ),
       ),
     );

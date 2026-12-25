@@ -42,8 +42,18 @@ void main() {
   });
 
   group('developer identity', () {
+    test('MONMan is credited to its developer, XPENC to Yash Patil', () {
+      expect(AppInfo.developer, 'escalxy');
+      expect(AppInfo.githubUrl, 'https://github.com/escalxy');
+      expect(AppInfo.upstreamName, 'XPENC');
+      expect(AppInfo.upstreamDeveloper, 'Yash Patil');
+      expect(AppInfo.licenseName, 'MIT License');
+      expect(AppInfo.copyright, contains('Yash Patil'));
+      expect(AppInfo.copyright, contains('escalxy'));
+    });
+
     test('links point at the real profiles', () {
-      expect(AppInfo.githubUrl, 'https://github.com/PATILYASHH');
+      expect(AppInfo.upstreamGithubUrl, 'https://github.com/PATILYASHH');
       expect(AppInfo.linkedinUrl, 'https://www.linkedin.com/in/patilyasshh/');
       expect(AppInfo.sponsorUrl, 'https://github.com/sponsors/PATILYASHH');
       // The public repo and website — a wrong link here ships to every phone.
@@ -54,6 +64,7 @@ void main() {
     test('every advertised link is an absolute https URL', () {
       for (final url in [
         AppInfo.githubUrl,
+        AppInfo.upstreamGithubUrl,
         AppInfo.linkedinUrl,
         AppInfo.sponsorUrl,
         AppInfo.repoUrl,

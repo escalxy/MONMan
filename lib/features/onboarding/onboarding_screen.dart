@@ -476,7 +476,13 @@ class _WelcomeStep extends StatelessWidget {
           _FeatureRow(
             icon: Icons.code_rounded,
             color: AppColors.transfer,
-            text: tr('Built and maintained by Yash Patil (PATILYASHH).'),
+            text: tr('{0} is developed by {1}, based on {2} by {3} ({4}).', [
+              AppInfo.name,
+              AppInfo.developer,
+              AppInfo.upstreamName,
+              AppInfo.upstreamDeveloper,
+              AppInfo.upstreamGithubHandle,
+            ]),
           ),
         ],
       ),

@@ -228,7 +228,10 @@ class MoreScreen extends ConsumerWidget {
           Icons.info_outline_rounded,
           'About ${AppInfo.name}',
           route: '/more/about',
-          subtitle: tr('Version {0} · Yash Patil', [AppInfo.version]),
+          subtitle: tr('Version {0} · {1}', [
+            AppInfo.version,
+            AppInfo.developer,
+          ]),
         ),
       ]),
     ];

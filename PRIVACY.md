@@ -15,10 +15,11 @@ the app's manifest); only developer debug/profile builds add it.
 
 ## What is stored, and where
 
-Accounts, transactions, budgets, persons and their dues, reminders, receipts
-you attach and app settings are kept in a private SQLite database inside the
-app's own storage, which Android keeps away from other apps. The developer
-cannot see, access or recover it.
+Accounts, transactions, budgets, persons and their dues, reminders and app
+settings are kept in a private SQLite database inside the app's own storage.
+Receipt and person photos you attach are saved as image files in that same
+private app storage, not inside the database. Android keeps this storage
+away from other apps. The developer cannot see, access or recover it.
 
 ## Permissions
 
@@ -67,12 +68,11 @@ MONMan. Only if it is installed on the same Android phone:
 - MONMan can read your Connector friends list on the phone, to link a person;
 - an entry you choose to share with a linked person is handed to Connector,
   which stores it on its own server so that friend can see it;
-- MONMan can take in a backup Connector pulled from your other phone;
-- MONMan hands Connector a list of upcoming dues (names, amounts, dates —
-  never balances). This is on by default and currently has no switch in the
-  app.
+- MONMan can take in a backup Connector pulled from your other phone.
 
-If Connector is not installed, none of this happens.
+If Connector is not installed, none of this happens. Your upcoming dues
+(bills, reminders, what people owe) are never handed to Connector or any
+other app; they stay on your phone.
 
 ## Web build
 

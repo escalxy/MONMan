@@ -1133,7 +1133,7 @@
   "Upload anyway",
   "Disconnect GitHub?",
   "This browser stops syncing and forgets the GitHub sign-in. Your data here and your backups on GitHub both stay.",
-  "Off now: MONMan web talks to nothing but its own site.",
+  "Off now: MONMan web connects to nothing until you connect it.",
   "Once connected, your backup — the same JSON file MONMan makes — goes to {0} on GitHub, private to you. If your phones encrypt their backups, this browser locks its uploads the same way; otherwise they aren't encrypted there.",
   "Sign-in is GitHub's own, through the same sign-in the Connector app uses. It asks for access to your repositories, to create and update that one.",
   "Connect GitHub",

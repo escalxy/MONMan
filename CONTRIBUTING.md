@@ -72,13 +72,15 @@ dart run build_runner build --force-jit --delete-conflicting-outputs
 These are invariants, not preferences. PRs that break them will not be merged,
 and most of them are guarded by tests:
 
-1. **Amounts are integer paise.** Never `double`. `₹12.50` is stored as `1250`.
+1. **Amounts are integer minor units** (1/100 of the currency unit). Never
+   `double`. `12.50` is stored as `1250`.
 2. **Net worth = Σ account balances.** Transfers keep it unchanged; income
    raises it; expense lowers it.
 3. **Transfers and person (due/owe) movements are neither income nor expense.**
    They must never appear in budgets or income/expense reports.
-4. **Debit cards & UPI are linked instruments, not accounts.** They spend their
-   bank's money and hold no balance of their own — otherwise rupees get counted twice.
+4. **Debit cards & linked payment methods are linked instruments, not accounts.**
+   They spend their bank's money and hold no balance of their own — otherwise
+   money gets counted twice.
 5. **Auto-Approve only fires from a learned rule** (exact match), never a fresh
    guess — and **Undo must reverse the posted transaction**, not just hide the card.
 6. **Nothing auto-posts silently.** Cash Reminders confirm with the user;
@@ -106,7 +108,7 @@ templates in config — not code):
    (replace account digits, amounts and names — keep the structure).
 2. Add the sender IDs + patterns to the bank templates.
 3. Add parser tests: amount, direction (Money In / Money Out), account hint
-   (`A/c XX1234`), merchant, and — critically — **dedupe** (UPI often sends
+   (`A/c XX1234`), merchant, and — critically — **dedupe** (banks often send
    two SMS for one payment).
 4. Noise must be discarded: OTPs, promos, balance-only and declined messages.
 

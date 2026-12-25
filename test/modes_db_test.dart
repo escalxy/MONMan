@@ -504,7 +504,18 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 50));
 
       final cats = c.read(pickerCategoriesProvider((CategoryKind.expense, id)));
-      expect(cats.map((x) => x.id).toSet(), {own, food});
+      final descendants = (await db.watchCategories(CategoryKind.expense).first)
+          .where((category) => category.parentId == food)
+          .map((category) => category.id)
+          .toSet();
+      expect(
+        cats.map((x) => x.id).toSet(),
+        {
+          own,
+          food,
+          ...descendants,
+        },
+      );
       final everyday = c.read(
         pickerCategoriesProvider((CategoryKind.expense, null)),
       );

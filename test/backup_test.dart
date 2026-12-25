@@ -55,7 +55,7 @@ void main() {
       type: TxType.income,
       amount: Money.fromRupees(50000),
       accountId: bank,
-      categoryId: await catId(CategoryKind.income, 'Salary'),
+      categoryId: await catId(CategoryKind.income, 'Part-time Job'),
       date: DateTime(2026, 7, 1),
     );
     await db.addTransaction(

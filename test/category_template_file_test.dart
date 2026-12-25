@@ -68,7 +68,7 @@ void main() {
         'expense',
       });
       final first = (json['expense'] as List).first as Map;
-      expect(first.keys.toSet(), {'name', 'icon', 'color'});
+      expect(first.keys.toSet(), {'name', 'icon', 'color', 'children'});
       expect(first['color'], matches(RegExp(r'^#[0-9A-F]{6}$')));
     });
 
@@ -145,8 +145,13 @@ void main() {
         categoryId: rent.id,
         date: DateTime(2026, 11, 1),
       );
+      final templateIncomeNames = template.income
+          .map((c) => c.name.toLowerCase())
+          .toSet();
       final incomeBefore = {
-        for (final c in await active(CategoryKind.income)) c.id,
+        for (final c in await active(CategoryKind.income))
+          if (templateIncomeNames.contains(c.name.toLowerCase()))
+            c.name: c.id,
       };
 
       final id = await db.importCategoryTemplate(template);
@@ -159,9 +164,16 @@ void main() {
       expect(rents.single.id, rent.id, reason: 'the same Rent, moved');
       expect(rents.single.parentId, needs.id);
       expect((await db.transactionById(txId))!.categoryId, rent.id);
-      expect({
-        for (final c in await active(CategoryKind.income)) c.id,
-      }, incomeBefore);
+      final incomeAfter = await active(CategoryKind.income);
+      for (final entry in incomeBefore.entries) {
+        expect(
+          incomeAfter
+              .singleWhere((c) => c.name == entry.key)
+              .id,
+          entry.value,
+          reason: '${entry.key} keeps its category id',
+        );
+      }
     });
   });
 

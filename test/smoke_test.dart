@@ -82,7 +82,7 @@ void main() {
         type: TxType.income,
         amount: Money.fromRupees(50000),
         accountId: cash,
-        categoryId: await categoryId(CategoryKind.income, 'Salary'),
+        categoryId: await categoryId(CategoryKind.income, 'Part-time Job'),
         date: DateTime.now(),
       );
       await db.addTransaction(
@@ -280,9 +280,12 @@ void main() {
   testWidgets('Budgets renders the expense categories', (tester) async {
     await pump(tester, const BudgetsScreen());
     expect(tester.takeException(), isNull);
-    // Assert on the first rows only — the list is lazy, so categories below the
-    // fold (EMI, Entertainment…) are never built.
-    expect(find.text('Rent'), findsWidgets);
+    expect(find.text('College'), findsWidgets);
+    await tester.scrollUntilVisible(
+      find.text('Food'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Food'), findsWidgets);
     await unmount(tester);
   });

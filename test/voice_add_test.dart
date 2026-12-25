@@ -215,7 +215,7 @@ void main() {
       speech.say('I took a taxi for 250 rupees');
       await settle(tester);
       expect(find.text('I took a taxi for 250 rupees'), findsOneWidget);
-      expect(find.textContaining('Transport'), findsOneWidget);
+      expect(find.textContaining('Cab & Auto'), findsOneWidget);
 
       await tester.tap(
         glass ? find.byTooltip('Continue') : find.text('Continue'),
@@ -229,7 +229,7 @@ void main() {
       expect(screen.initialNote, 'Taxi');
       final transport = (await tester.runAsync(
         () => db.watchCategories(CategoryKind.expense).first,
-      ))!.firstWhere((c) => c.name == 'Transport');
+      ))!.firstWhere((c) => c.name == 'Cab & Auto');
       expect(screen.initialCategoryId, transport.id);
       expect(speech.stops, 1);
       expect(tester.takeException(), isNull);

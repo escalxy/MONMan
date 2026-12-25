@@ -232,14 +232,16 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text(food).last);
       await tester.pumpAndSettle();
+      await tester.tap(find.text('All $food').last);
+      await tester.pumpAndSettle();
       final chip = find.ancestor(
         of: find.text('Asha', skipOffstage: false),
         matching: find.byType(FilterChip, skipOffstage: false),
       );
       await tester.ensureVisible(chip);
-      await tester.pump();
-      await tester.tap(chip);
-      await tester.pump();
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Asha', skipOffstage: false));
+      await tester.pumpAndSettle();
       expect(find.textContaining('each, you paid'), findsOneWidget);
       await tester.tap(find.text('Save'));
       await settle(tester);

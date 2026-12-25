@@ -212,7 +212,7 @@ void main() {
 
     test('uses the loan category first', () async {
       final loanCat = (await expenseCat('rent')).id;
-      final ruleCat = (await expenseCat('bills')).id;
+      final ruleCat = (await expenseCat('laptop')).id;
       final tx = await postOneEmi(
         loanCategoryId: loanCat,
         ruleCategoryId: ruleCat,
@@ -221,7 +221,7 @@ void main() {
     });
 
     test('falls back to the rule category', () async {
-      final ruleCat = (await expenseCat('bills')).id;
+      final ruleCat = (await expenseCat('laptop')).id;
       final tx = await postOneEmi(ruleCategoryId: ruleCat);
       expect(tx.categoryId, ruleCat);
     });
@@ -232,11 +232,16 @@ void main() {
     });
 
     test('recreates EMI when the user deleted it', () async {
-      final emi = await expenseCat('emi');
-      await (db.delete(db.categories)..where((c) => c.id.equals(emi.id))).go();
+      final emiId = await db.addCategory(
+        name: 'EMI',
+        kind: CategoryKind.expense,
+        colorValue: 0xFF78716C,
+        iconKey: 'emi',
+      );
+      await (db.delete(db.categories)..where((c) => c.id.equals(emiId))).go();
       final tx = await postOneEmi();
       expect(tx.categoryId, isNotNull);
-      expect(tx.categoryId, isNot(emi.id));
+      expect(tx.categoryId, isNot(emiId));
     });
   });
 }

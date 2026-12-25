@@ -858,6 +858,8 @@ void main() {
       await pump(tester, const ReadyToAssignScreen());
       expect(tester.takeException(), isNull);
 
+      await tester.ensureVisible(find.text('Food').first);
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Food').first);
       await tester.pumpAndSettle();
       // Only one pool account so far — no need to ask which one.
@@ -878,6 +880,8 @@ void main() {
       await pump(tester, const ReadyToAssignScreen());
       expect(tester.takeException(), isNull);
 
+      await tester.ensureVisible(find.text('Food').first);
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Food').first);
       await tester.pumpAndSettle();
       expect(find.text('Account'), findsOneWidget);

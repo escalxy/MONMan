@@ -206,7 +206,7 @@ void main() {
         type: TxType.income,
         amount: Money.fromRupees(1000),
         accountId: cash,
-        categoryId: await catId(CategoryKind.income, 'Salary'),
+        categoryId: await catId(CategoryKind.income, 'Part-time Job'),
         date: DateTime(2026, 7, 1),
       );
 

@@ -29,7 +29,7 @@ void main() {
       type: TxType.income,
       amount: amount,
       accountId: await cashId(),
-      categoryId: await catId(CategoryKind.income, 'Salary'),
+      categoryId: await catId(CategoryKind.income, 'Part-time Job'),
       date: DateTime(2026, 7, 1),
     );
   }

@@ -60,8 +60,4 @@ Released under the **[MIT License](LICENSE)**. The original copyright notice, `C
 
 ---
 
-<div align="center">
-
-**[MIT](LICENSE) © 2026 Yash Patil** — GitHub [@PATILYASHH](https://github.com/PATILYASHH) · LinkedIn [in/patilyasshh](https://www.linkedin.com/in/patilyasshh/)
-
 </div>

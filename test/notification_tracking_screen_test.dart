@@ -62,7 +62,7 @@ void main() {
   tearDown(() => db.close());
 
   Future<void> pump(WidgetTester tester) async {
-    // Tall enough for the whole page: ListView only builds what's on screen.
+    // A tall screen; ListView still only builds what's on or near it.
     tester.view.physicalSize = const Size(1080, 6000);
     tester.view.devicePixelRatio = 3.0;
     addTearDown(tester.view.resetPhysicalSize);
@@ -124,6 +124,9 @@ void main() {
     final search = find.byKey(const Key('app-picker-search'));
     Finder tile(String text) => find.widgetWithText(AppListTile, text);
 
+    // The last row of its card; the lazy ListView may not have built it yet.
+    await tester.scrollUntilVisible(tile('Add an app'), 200);
+    await tester.pump();
     await tester.tap(tile('Add an app'));
     await settleUntil(tester, () => search.evaluate().isNotEmpty);
     expect(search, findsOneWidget, reason: 'the picker opens');

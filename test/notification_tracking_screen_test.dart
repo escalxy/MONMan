@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:monman/core/theme/app_theme.dart';
+import 'package:monman/core/widgets/app_surfaces.dart';
 import 'package:monman/data/database.dart';
 import 'package:monman/data/providers.dart';
 import 'package:monman/features/message_capture/notification_bridge.dart';
@@ -120,18 +121,28 @@ void main() {
   testWidgets('an app can be added and removed', (tester) async {
     await pump(tester);
 
-    await tester.tap(find.text('Add an app'));
-    await settle(tester);
-    expect(find.text('BCA mobile'), findsNothing, reason: 'already built in');
-    await tester.tap(find.text('Contoh Bank'));
-    await settle(tester);
-    expect(bridge.custom, ['com.example.bank']);
-    expect(find.text('com.example.bank'), findsOneWidget);
+    final search = find.byKey(const Key('app-picker-search'));
+    Finder tile(String text) => find.widgetWithText(AppListTile, text);
 
-    await tester.tap(find.byTooltip('Remove'));
-    await settle(tester);
+    await tester.tap(tile('Add an app'));
+    await settleUntil(tester, () => search.evaluate().isNotEmpty);
+    expect(search, findsOneWidget, reason: 'the picker opens');
+    expect(find.text('BCA mobile'), findsNothing, reason: 'already built in');
+
+    await tester.tap(tile('Contoh Bank'));
+    // The closing picker shows the same package name until it's gone.
+    await settleUntil(tester, () => search.evaluate().isEmpty);
+    expect(search, findsNothing, reason: 'the picker closes');
+    expect(bridge.custom, ['com.example.bank']);
+    expect(tile('com.example.bank'), findsOneWidget);
+
+    final remove = find.byTooltip('Remove');
+    await tester.ensureVisible(remove);
+    await tester.pump();
+    await tester.tap(remove);
+    await settleUntil(tester, () => bridge.custom.isEmpty);
     expect(bridge.custom, isEmpty);
-    expect(find.text('com.example.bank'), findsNothing);
+    expect(tile('com.example.bank'), findsNothing);
     await unmount(tester);
   });
 }
@@ -146,4 +157,13 @@ Future<void> settle(WidgetTester tester) async {
     await tester.pump(const Duration(milliseconds: 50));
   }
   await tester.pump(const Duration(milliseconds: 400));
+}
+
+/// [settle]s until [done], a few times at most; the caller's `expect` reports
+/// a condition that never came true.
+Future<void> settleUntil(WidgetTester tester, bool Function() done) async {
+  for (var i = 0; i < 5; i++) {
+    await settle(tester);
+    if (done()) return;
+  }
 }

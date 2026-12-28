@@ -175,7 +175,7 @@ class _XpencAppState extends ConsumerState<XpencApp>
     // Captures from here on arrive as they happen; `_scanMessages` takes the
     // ones already waiting.
     _notificationBridge = ref.read(notificationBridgeProvider)
-      ..listen(_takeNotifications);
+      ?..listen(_takeNotifications);
     await _scanMessages();
     await _runAutoBackup();
   }

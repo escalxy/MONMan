@@ -18,6 +18,7 @@ import '../features/data_export/backup_password.dart';
 import '../features/data_export/backup_service.dart';
 import '../features/message_capture/capture_service.dart';
 import '../features/message_capture/message_source.dart';
+import '../features/message_capture/notification_bridge.dart';
 import '../features/message_capture/share_intake.dart';
 import '../features/message_capture/sms_inbox.dart';
 import '../features/transactions/transaction_filters.dart';
@@ -1622,6 +1623,11 @@ final captureServiceProvider = Provider<CaptureService>(
     db: ref.watch(dbProvider),
     source: ref.watch(messageSourceProvider),
   ),
+);
+
+/// Bank and e-wallet notifications captured on Android. Overridden in tests.
+final notificationBridgeProvider = Provider<NotificationBridge>(
+  (ref) => const NotificationBridge(),
 );
 
 final shareIntakeServiceProvider = Provider<ShareIntakeService>(

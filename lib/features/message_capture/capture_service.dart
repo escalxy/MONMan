@@ -1,10 +1,16 @@
+import 'package:flutter/foundation.dart' show FlutterError, FlutterErrorDetails;
+
 import '../../data/database.dart';
 import '../../data/modes_db.dart';
 import '../../data/tables.dart';
 import 'message_source.dart';
+import 'notification_bridge.dart';
+import 'notification_message.dart';
 import 'parser/bank_message.dart';
 import 'parser/bank_templates.dart';
 import 'parser/message_parser.dart';
+
+enum _Outcome { rejected, seen, queued, autoFilled }
 
 /// What a scan did. Surfaced to the user so capture is never a black box.
 class CaptureResult {
@@ -29,7 +35,8 @@ class CaptureResult {
   bool get didRun => reason == null;
 }
 
-/// Scans the message inbox, parses, dedupes, and queues review cards.
+/// Scans the message inbox or takes in captured notifications, parses,
+/// dedupes, and queues review cards.
 ///
 /// Auto-Approve only ever fires from a **learned merchant rule** with a
 /// confident parse and a known account. Never from a fresh guess — a wrong
@@ -85,18 +92,16 @@ class CaptureService {
         continue;
       }
 
-      final result = parser.parse(msg);
-      if (result is! ParsedMessage) {
-        rejected++;
-        continue;
-      }
-
-      final id = await db.ingestMessage(msg, result);
-      if (id == null) continue; // already seen — re-scan is idempotent
-      ingested++;
-
-      if (settings.autoApprove && await _tryAutoApprove(id, result)) {
-        autoFilled++;
+      switch (await _capture(msg, autoApprove: settings.autoApprove)) {
+        case _Outcome.rejected:
+          rejected++;
+        case _Outcome.seen:
+          break;
+        case _Outcome.queued:
+          ingested++;
+        case _Outcome.autoFilled:
+          ingested++;
+          autoFilled++;
       }
     }
 
@@ -124,6 +129,73 @@ class CaptureService {
       skippedSender: skippedSender,
       rejected: rejected,
     );
+  }
+
+  /// Queues notifications the Android listener captured. The listener already
+  /// kept only allowed apps, so SMS sender rules don't apply, and the SMS
+  /// scan's watermark is left alone. While capture is off they are dropped.
+  ///
+  /// The caller has taken these out of the native queue, so one that fails
+  /// must not take the rest with it.
+  Future<CaptureResult> ingestNotifications(
+    List<BankNotification> notifications,
+  ) async {
+    final settings = await db.getSettings();
+    if (!settings.messageCaptureEnabled) {
+      return const CaptureResult(reason: 'Message capture is off');
+    }
+
+    var ingested = 0;
+    var autoFilled = 0;
+    var rejected = 0;
+
+    for (final n in notifications) {
+      try {
+        final outcome = await _capture(
+          rawMessageFor(n),
+          autoApprove: settings.autoApprove,
+        );
+        switch (outcome) {
+          case _Outcome.rejected:
+            rejected++;
+          case _Outcome.seen:
+            break;
+          case _Outcome.queued:
+            ingested++;
+          case _Outcome.autoFilled:
+            ingested++;
+            autoFilled++;
+        }
+      } catch (e, stack) {
+        // The type only: a database error's text can quote the notification.
+        FlutterError.reportError(
+          FlutterErrorDetails(
+            exception: 'Notification capture failed: ${e.runtimeType}',
+            stack: stack,
+          ),
+        );
+      }
+    }
+
+    return CaptureResult(
+      scanned: notifications.length,
+      ingested: ingested,
+      autoFilled: autoFilled,
+      rejected: rejected,
+    );
+  }
+
+  Future<_Outcome> _capture(RawMessage msg, {required bool autoApprove}) async {
+    final result = parser.parse(msg);
+    if (result is! ParsedMessage) return _Outcome.rejected;
+
+    final id = await db.ingestMessage(msg, result);
+    if (id == null) return _Outcome.seen; // already seen — idempotent
+
+    if (autoApprove && await _tryAutoApprove(id, result)) {
+      return _Outcome.autoFilled;
+    }
+    return _Outcome.queued;
   }
 
   /// Returns true when the card was auto-filled and posted.

@@ -19,12 +19,14 @@ import 'core/widgets/app_surfaces.dart';
 import 'core/widgets/error_view.dart';
 import 'core/widgets/money_text.dart';
 import 'data/modes_db.dart';
+import 'data/tables.dart';
 import 'data/providers.dart';
 import 'core/connector/connector_platform.dart';
 import 'core/connector/inbox/connector_inbox.dart' show PendingBackup;
 import 'core/platform/platform_features.dart';
 import 'features/connector/connector_controller.dart';
 import 'features/connector/connector_inbox_runner.dart';
+import 'features/message_capture/notification_bridge.dart';
 import 'features/message_capture/parser/bank_message.dart';
 import 'features/message_capture/share_intake.dart';
 import 'features/settings/language_pack_intake.dart';
@@ -94,6 +96,12 @@ class _XpencAppState extends ConsumerState<XpencApp>
   /// whenever the app is in the foreground.
   DateTime? _pausedAt;
 
+  /// Kept so [dispose] can unsubscribe without reading [ref].
+  NotificationBridge? _notificationBridge;
+
+  /// The notification take-ins, one after another.
+  Future<void> _notificationIntake = Future.value();
+
   @override
   void initState() {
     super.initState();
@@ -103,6 +111,7 @@ class _XpencAppState extends ConsumerState<XpencApp>
 
   @override
   void dispose() {
+    _notificationBridge?.listen(null);
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
@@ -162,6 +171,11 @@ class _XpencAppState extends ConsumerState<XpencApp>
     await notifications.checkBudgets();
 
     await _runRecurring();
+    if (!mounted) return;
+    // Captures from here on arrive as they happen; `_scanMessages` takes the
+    // ones already waiting.
+    _notificationBridge = ref.read(notificationBridgeProvider)
+      ..listen(_takeNotifications);
     await _scanMessages();
     await _runAutoBackup();
   }
@@ -354,7 +368,34 @@ class _XpencAppState extends ConsumerState<XpencApp>
     await ref.read(backupServiceProvider).runAutoBackupIfDue();
   }
 
+  /// Moves captured bank notifications into the Review Inbox.
+  Future<void> _takeNotifications() {
+    return _notificationIntake = _notificationIntake
+        .then((_) async {
+          if (!mounted) return;
+          final bridge = ref.read(notificationBridgeProvider);
+          final capture = ref.read(captureServiceProvider);
+          final db = ref.read(dbProvider);
+          final notifications = ref.read(notificationServiceProvider);
+          final taken = await bridge.take();
+          if (taken.isEmpty) return;
+          final result = await capture.ingestNotifications(taken);
+          if (result.ingested == result.autoFilled) return;
+          // All that's waiting, not just this batch: each alert replaces the
+          // last, and notifications mostly arrive one at a time.
+          final cards = await db.watchPendingCards().first;
+          await notifications.notifyDetected(
+            cards.where((c) => c.status == PendingStatus.pending).length,
+          );
+        })
+        .catchError((Object e) {
+          debugPrint('Notification intake failed: ${e.runtimeType}');
+        });
+  }
+
   Future<void> _scanMessages() async {
+    await _takeNotifications();
+    if (!mounted) return;
     final result = await ref.read(captureServiceProvider).scan();
     if (!result.didRun) return;
 

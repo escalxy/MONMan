@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:monman/core/money.dart';
@@ -5,6 +7,8 @@ import 'package:monman/data/database.dart';
 import 'package:monman/data/tables.dart';
 import 'package:monman/features/message_capture/capture_service.dart';
 import 'package:monman/features/message_capture/message_source.dart';
+import 'package:monman/features/message_capture/notification_bridge.dart';
+import 'package:monman/features/message_capture/notification_message.dart';
 import 'package:monman/features/message_capture/parser/bank_message.dart';
 
 /// Drives scan -> parse -> dedupe -> auto-approve without touching Android.
@@ -46,6 +50,70 @@ void main() {
   const swiggy =
       'Rs.320.00 debited from A/c XX1234 at SWIGGY on 09-07-26. '
       'Ref no 998877665544. Avl Bal Rs.3,000.00';
+
+  group('notifications', () {
+    BankNotification n(
+      String text, {
+      String packageName = 'com.bca',
+      String title = 'm-BCA',
+    }) => BankNotification(
+      packageName: packageName,
+      title: title,
+      text: text,
+      postTime: now,
+    );
+
+    test('are dropped while capture is off', () async {
+      final r = await svc([]).ingestNotifications([n(swiggy)]);
+      expect(r.didRun, isFalse);
+      expect(await db.watchAllPendingTxns().first, isEmpty);
+    });
+
+    test('queue once for review, without SMS sender rules', () async {
+      await db.setMessageCaptureEnabled(true);
+      // The fake source has no permission: notifications don't need it.
+      final service = svc([], granted: false);
+
+      final first = await service.ingestNotifications([n(swiggy)]);
+      final again = await service.ingestNotifications([n(swiggy)]);
+
+      expect(first.ingested, 1);
+      expect(again.ingested, 0);
+      final card = (await db.watchPendingCards().first).single;
+      expect(card.source, MessageSourceKind.notification);
+      expect(card.sender, 'BCA');
+      expect((await db.getSettings()).lastMessageScanAt, isNull);
+    });
+
+    test('auto-approve from a remembered payee', () async {
+      await db.setMessageCaptureEnabled(true);
+      await db.setAutoApprove(true);
+      await bankWithLast4('1234');
+      await db.upsertMerchantRule(pattern: 'SWIGGY', categoryId: await foodId());
+
+      final r = await svc([]).ingestNotifications([n(swiggy)]);
+
+      expect(r.autoFilled, 1);
+    });
+
+    test('every built-in app has a sender name', () {
+      final kotlin = File(
+        'android/app/src/main/kotlin/com/monman/app/'
+        'BankNotificationListenerService.kt',
+      ).readAsStringSync();
+      final list = kotlin.substring(
+        kotlin.indexOf('val DEFAULT_PACKAGES'),
+        kotlin.indexOf('fun isAllowedPackage'),
+      );
+      final packages = {
+        for (final m in RegExp('^\\s*"([^"]+)",', multiLine: true)
+            .allMatches(list))
+          m[1]!,
+      };
+      expect(packages, isNotEmpty);
+      expect(kNotificationSenders.keys.toSet(), packages);
+    });
+  });
 
   group('gates', () {
     test('does nothing while capture is off', () async {

@@ -1601,17 +1601,12 @@ final expenseReminderProvider = Provider<ExpenseReminderSettings>((ref) {
 
 // ── Message auto-capture ────────────────────────────────────────────────────
 
-/// The phone's SMS inbox (Auto money tracking). Overridden in tests.
+/// The phone's SMS inbox. Overridden in tests.
 final smsInboxProvider = Provider<SmsInbox>((ref) => const ChannelSmsInbox());
 
-/// Whether this build may read SMS at all — Android builds made with
-/// MONMAN_SMS=on, and debug builds (android/app/build.gradle.kts).
-final smsDeclaredProvider = FutureProvider<bool>(
-  (ref) => ref.watch(smsInboxProvider).declared(),
-);
-
-/// Bank SMS on Android; nothing elsewhere. A build that doesn't declare
-/// READ_SMS reports itself unsupported, so capture stays a no-op there.
+/// The SMS source for [CaptureService.scan]. No build declares READ_SMS, so it
+/// reports itself unsupported; notifications come in through
+/// [notificationBridgeProvider] instead.
 final messageSourceProvider = Provider<MessageSource>(
   (ref) => PlatformFeatures.smsCapture
       ? SmsMessageSource(ref.watch(smsInboxProvider))

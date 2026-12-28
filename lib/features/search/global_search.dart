@@ -166,13 +166,13 @@ List<SearchPage> searchPages({bool indonesiaTools = true}) => [
     ),
   if (PlatformFeatures.smsCapture)
     const SearchPage(
-      label: 'Auto money tracking',
-      icon: Icons.sms_rounded,
+      label: 'Notification tracking',
+      icon: Icons.notifications_active_rounded,
       route: '/more/settings/advanced/sms',
       keywords: [
         'Settings',
         'Advanced Features',
-        'Bank SMS, messages, auto capture',
+        'Bank notifications, e-wallet, auto capture',
       ],
     ),
   const SearchPage(

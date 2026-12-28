@@ -130,7 +130,7 @@ class SettingsScreen extends ConsumerWidget {
               _ModuleTile(
                 icon: Icons.science_outlined,
                 title: tr('Advanced Features'),
-                subtitle: tr('Auto money tracking from bank SMS'),
+                subtitle: tr('Notification tracking for bank apps'),
                 beta: true,
                 onTap: () => context.push('/more/settings/advanced'),
               ),

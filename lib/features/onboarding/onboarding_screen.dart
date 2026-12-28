@@ -834,7 +834,7 @@ class _AutoGoalsLoansStep extends StatelessWidget {
           color: cs.primary,
           text:
               tr('Auto rules capture recurring transactions and can read '
-              'bank SMS/notifications for you.'),
+              'bank notifications for you.'),
         ),
         _FeatureRow(
           icon: Icons.flag_outlined,

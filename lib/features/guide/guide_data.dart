@@ -412,18 +412,18 @@ const guideSections = <GuideSection>[
       location: 'More → Tags',
     ),
     GuideEntry(
-      icon: Icons.sms_outlined,
-      title: 'Auto money tracking (BETA)',
+      icon: Icons.notifications_active_outlined,
+      title: 'Notification tracking (BETA)',
       androidOnly: true,
       whatItDoes:
-          'Reads bank SMS from the senders you choose, on this phone, and '
-          'turns each payment into a card in Review Inbox. Nothing is added '
-          'until you approve it — unless you turn on auto-add for payees '
-          'you have already taught MONMan.',
+          'Reads payment notifications from your bank and e-wallet apps, on '
+          'this phone, and turns each payment into a card in Review Inbox. '
+          'Nothing is added until you approve it — unless you turn on '
+          'auto-add for payees you have already taught MONMan.',
       howToUse:
-          'Settings → Advanced Features → Auto money tracking: turn it on '
-          'and allow SMS. Pick your bank from the senders list (or add its '
-          'sender ID). New messages are read each time you open MONMan.',
+          'Settings → Advanced Features → Notification tracking: turn it on '
+          'and allow Notification Access. Add any bank app that is missing. '
+          'Open MONMan now and then to take in waiting notifications.',
       location: 'Settings → Advanced Features',
     ),
     GuideEntry(

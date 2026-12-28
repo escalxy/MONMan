@@ -47,12 +47,12 @@ class AdvancedFeaturesScreen extends ConsumerWidget {
                       horizontal: 16,
                       vertical: 4,
                     ),
-                    leading: const AppIcon(Icons.sms_outlined),
+                    leading: const AppIcon(Icons.notifications_active_outlined),
                     title: Row(
                       children: [
                         Flexible(
                           child: Text(
-                            tr('Auto money tracking'),
+                            tr('Notification tracking'),
                             style: const TextStyle(fontWeight: FontWeight.w600),
                           ),
                         ),
@@ -60,7 +60,7 @@ class AdvancedFeaturesScreen extends ConsumerWidget {
                         const BetaBadge(),
                       ],
                     ),
-                    subtitle: Text(_smsSubtitle(ref), style: muted),
+                    subtitle: Text(_captureSubtitle(ref), style: muted),
                     trailing: AppIcon(
                       Icons.chevron_right_rounded,
                       color: cs.onSurfaceVariant,
@@ -75,16 +75,11 @@ class AdvancedFeaturesScreen extends ConsumerWidget {
     );
   }
 
-  String _smsSubtitle(WidgetRef ref) {
-    final declared = ref.watch(smsDeclaredProvider).valueOrNull;
-    if (declared == false) return tr('Not in this version of MONMan');
+  String _captureSubtitle(WidgetRef ref) {
     final on =
         ref.watch(settingsProvider).valueOrNull?.messageCaptureEnabled ?? false;
-    if (!on) return tr('Reads bank SMS from the senders you pick · Off');
-    final banks = {
-      for (final r in ref.watch(senderRulesProvider).valueOrNull ?? const [])
-        if (r.enabled) r.bankName,
-    }.length;
-    return plural(banks, 'On · 1 bank', 'On · {0} banks');
+    return on
+        ? tr('Reads bank and e-wallet notifications · On')
+        : tr('Reads bank and e-wallet notifications · Off');
   }
 }

@@ -43,9 +43,9 @@ abstract final class PlatformFeatures {
   /// on-device (`SpeechChannel.kt`) — no model needed.
   static bool get voiceAdd => _android;
 
-  /// Auto money tracking from bank SMS (Settings → Advanced Features).
-  /// iOS gives apps no SMS access at all. Whether *this* build may read
-  /// SMS is decided when it's built — see `SmsInbox.declared`.
+  /// Message capture: notification tracking (Settings → Advanced Features),
+  /// and the SMS source no build currently enables (`SmsInbox.declared`).
+  /// iOS gives apps access to neither.
   static bool get smsCapture => _android;
 
   /// The standing quick-add notification. iOS has no ongoing notifications,

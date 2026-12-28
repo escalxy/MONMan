@@ -28,7 +28,7 @@ Income, expenses, transfers, budgets and dues — all on-device. Nothing is ever
 - 👥 **Persons** — dues/loans with running balances, group splits and settle-up
 - 🧮 **Indonesian calculators** — PPh 21, PPN, deposito/time deposit with the 20% final interest tax, loans with flat or effective interest
 - 📊 **Insights** — pie/trend charts, per-account reports, downloadable PDF
-- 📨 **Auto money tracking** (BETA, not in current builds: no MONMan build requests the SMS permission) — reads Indonesian bank/e-wallet SMS only from the senders you pick, using the [bank templates](../../issues/new?template=bank_support.yml) people share
+- 📨 **Notification tracking** (BETA) — reads payment notifications from Indonesian bank and e-wallet apps, plus apps you add, on-device; every payment waits in Review Inbox
 - 💾 **Backup & export** — JSON backup + spreadsheet-ready CSV, with auto-backup and retention
 - 🎨 **Classic, Noir and Glass themes**, 📱 **home screen widgets**, ➕ customizable bottom nav
 

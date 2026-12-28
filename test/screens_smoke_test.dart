@@ -21,7 +21,7 @@ import 'package:monman/features/data_export/backup_screen.dart';
 import 'package:monman/features/data_export/download_data_screen.dart';
 import 'package:monman/features/guide/guide_data.dart';
 import 'package:monman/features/guide/guide_screen.dart';
-import 'package:monman/features/message_capture/sms_tracking_screen.dart';
+import 'package:monman/features/message_capture/notification_tracking_screen.dart';
 import 'package:monman/features/message_capture/review_inbox_screen.dart';
 import 'package:monman/features/message_capture/share_intake.dart';
 import 'package:monman/features/more/more_screen.dart';
@@ -1531,20 +1531,20 @@ void main() {
     await unmount(tester);
   });
 
-  // No SMS channel under `flutter test`: the "not in this version" state.
-  testWidgets('Auto money tracking renders without a platform channel', (
+  // No Android channel under `flutter test`: access reads as not allowed.
+  testWidgets('Notification tracking renders without a platform channel', (
     tester,
   ) async {
-    await pump(tester, const SmsTrackingScreen());
+    await pump(tester, const NotificationTrackingScreen());
     expect(tester.takeException(), isNull);
-    expect(find.text('Not in this version'), findsOneWidget);
+    expect(find.text('Track bank notifications'), findsOneWidget);
     await unmount(tester);
   });
 
   testWidgets('Advanced Features renders', (tester) async {
     await pump(tester, const AdvancedFeaturesScreen());
     expect(tester.takeException(), isNull);
-    expect(find.text('Auto money tracking'), findsOneWidget);
+    expect(find.text('Notification tracking'), findsOneWidget);
     expect(find.text('BETA'), findsOneWidget);
     await unmount(tester);
   });

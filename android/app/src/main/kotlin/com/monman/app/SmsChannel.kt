@@ -51,7 +51,7 @@ internal fun declares(context: Context, permission: String): Boolean {
  * The message capture channel. Notification capture methods are handled by
  * [NotificationMethods]; the rest is SMS:
  *
- * Auto money tracking (Settings → Advanced Features) — reads bank SMS for
+ * Reads bank SMS for
  * `lib/features/message_capture/sms_inbox.dart`.
  *
  * Read-only: it queries the inbox and does nothing else — never writes,
@@ -60,9 +60,8 @@ internal fun declares(context: Context, permission: String): Boolean {
  * from a phone number. [senders] lists who has written so the user can pick
  * their bank. Nothing leaves the phone: MONMan has no internet permission.
  *
- * Works only in builds whose manifest declares READ_SMS
- * (android/app/build.gradle.kts adds it for `MONMAN_SMS=on`, and to debug
- * builds); everywhere else each read answers "absent".
+ * Works only in a build whose manifest declares READ_SMS. No MONMan build
+ * does, so each read answers "absent".
  */
 class SmsChannel(private val context: Context) {
     private val worker = Executors.newSingleThreadExecutor()

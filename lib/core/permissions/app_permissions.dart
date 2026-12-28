@@ -63,8 +63,8 @@ enum PermissionState {
   /// No Android host (tests, desktop dev runs).
   unavailable,
 
-  /// This build doesn't ask for it at all (READ_SMS outside builds made
-  /// with MONMAN_SMS=on), so nothing can grant it.
+  /// This build doesn't ask for it at all (READ_SMS, in every MONMan
+  /// build), so nothing can grant it.
   notDeclared,
 }
 

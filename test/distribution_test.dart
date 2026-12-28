@@ -34,9 +34,7 @@ void main() {
     expect(all.length, greaterThan(titles.length));
   });
 
-  test("What's new doesn't tell a build that can't read SMS about bank-SMS "
-      'tracking', () {
-    // Tests build without MONMAN_SMS, like stable, Play and F-Droid.
+  test("What's new no longer announces SMS reading", () {
     final titles = [for (final e in whatsNewEntries) e.title];
     expect(titles, isNot(contains('Auto money tracking (BETA)')));
     expect(titles, contains('Sharing in, made smarter'));

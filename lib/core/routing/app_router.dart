@@ -39,7 +39,7 @@ import '../../features/dashboard/total_money_screen.dart';
 import '../../features/data_export/backup_screen.dart';
 import '../../features/data_export/csv_import_screen.dart';
 import '../../features/data_export/download_data_screen.dart';
-import '../../features/message_capture/sms_tracking_screen.dart';
+import '../../features/message_capture/notification_tracking_screen.dart';
 import '../../features/message_capture/ocr_feedback/ocr_correction_capture_screen.dart';
 import '../../features/message_capture/ocr_feedback/ocr_correction_screen.dart';
 import '../../features/message_capture/review_inbox_screen.dart';
@@ -335,7 +335,7 @@ final appRouter = GoRouter(
                         GoRoute(
                           path: 'sms',
                           parentNavigatorKey: _rootKey,
-                          builder: (_, _) => const SmsTrackingScreen(),
+                          builder: (_, _) => const NotificationTrackingScreen(),
                         ),
                       ],
                     ),
@@ -381,7 +381,7 @@ final appRouter = GoRouter(
                   // still live under it.
                   path: 'capture',
                   parentNavigatorKey: _rootKey,
-                  builder: (_, _) => const SmsTrackingScreen(),
+                  builder: (_, _) => const NotificationTrackingScreen(),
                   routes: [
                     GoRoute(
                       path: 'ocr-feedback',

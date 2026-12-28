@@ -327,11 +327,10 @@ Microphone
 Voice add: double-tap ➕ and say it. Your phone turns it into text on the phone; nothing is recorded or sent
 SMS
 Auto money tracking: reads bank messages from the senders you pick, on this phone. Never your other messages
-Auto money tracking (BETA)
-Reads bank SMS from the senders you choose, on this phone, and turns each payment into a card in Review Inbox. Nothing is added until you approve it — unless you turn on auto-add for payees you have already taught MONMan.
-Settings → Advanced Features → Auto money tracking: turn it on and allow SMS. Pick your bank from the senders list (or add its sender ID). New messages are read each time you open MONMan.
+Notification tracking (BETA)
+Reads payment notifications from your bank and e-wallet apps, on this phone, and turns each payment into a card in Review Inbox. Nothing is added until you approve it — unless you turn on auto-add for payees you have already taught MONMan.
+Settings → Advanced Features → Notification tracking: turn it on and allow Notification Access. Add any bank app that is missing. Open MONMan now and then to take in waiting notifications.
 Settings → Advanced Features
-MONMan can read bank SMS again — only from the bank senders you pick, only on this phone. Each payment waits in Review Inbox for you to approve. Sender IDs and formats come from the bank templates people shared on GitHub.
 Message capture is off
 Not supported on this device
 SMS permission not granted

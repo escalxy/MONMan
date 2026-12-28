@@ -28,7 +28,7 @@ Income, expenses, transfers, budgets and dues — all on-device. Nothing is ever
 - 👥 **Persons** — dues/loans with running balances, group splits and settle-up
 - 🧮 **Indonesian calculators** — PPh 21, PPN, deposito/time deposit with the 20% final interest tax, loans with flat or effective interest
 - 📊 **Insights** — pie/trend charts, per-account reports, downloadable PDF
-- 📨 **Auto money tracking** (BETA, SMS build) — reads Indonesian bank/e-wallet SMS only from the senders you pick, using the [bank templates](../../issues/new?template=bank_support.yml) people share
+- 📨 **Auto money tracking** (BETA, not in current builds: no MONMan build requests the SMS permission) — reads Indonesian bank/e-wallet SMS only from the senders you pick, using the [bank templates](../../issues/new?template=bank_support.yml) people share
 - 💾 **Backup & export** — JSON backup + spreadsheet-ready CSV, with auto-backup and retention
 - 🎨 **Classic, Noir and Glass themes**, 📱 **home screen widgets**, ➕ customizable bottom nav
 
@@ -42,7 +42,7 @@ Grab an APK from [GitHub Releases](https://github.com/escalxy/MONMan/releases/la
 
 ## Privacy
 
-Everything lives in the app's private on-device SQLite database. No server, no analytics; release builds don't request the `INTERNET` permission, and `READ_SMS` is only in the separate SMS build. [PRIVACY.md](PRIVACY.md) · [SECURITY.md](SECURITY.md)
+Everything lives in the app's private on-device SQLite database. No server, no analytics; release builds don't request the `INTERNET` permission, and no build requests an SMS permission. [PRIVACY.md](PRIVACY.md) · [SECURITY.md](SECURITY.md)
 
 ## Contributing
 

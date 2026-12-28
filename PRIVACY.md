@@ -32,7 +32,7 @@ away from other apps. The developer cannot see, access or recover it.
 | `RECORD_AUDIO` (asked at runtime) | Only for voice add, using Android's on-device recognizer (Android 12+). Audio is not saved or sent. Voice add is offered only for supported home countries, which today does not include Indonesia. |
 | `READ_EXTERNAL_STORAGE` / `WRITE_EXTERNAL_STORAGE` | Only on old Android versions (up to 12 / up to 10), for the backup folder. |
 | Biometric | Added by the biometric-unlock library, used only if you turn on fingerprint/face unlock. MONMan only learns whether the check passed. |
-| `READ_SMS` | **Only in the separate SMS build** (Auto money tracking, BETA). It reads messages only from the bank/e-wallet senders you switch on, never sends, changes or deletes a message, and does not listen in the background (no `RECEIVE_SMS`). The standard APK does not request it. |
+| `READ_SMS` / `RECEIVE_SMS` | **Not requested by any MONMan build.** MONMan cannot read your SMS inbox, so Auto money tracking (BETA) shows that it isn't in this version. You can still share a bank message into MONMan yourself. |
 
 Libraries may add standard install-time permissions (for example to deliver
 reminders on time); none of them gives access to your data. You can review the

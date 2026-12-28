@@ -2,33 +2,21 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-/// Guards where the SMS permission may ship.
+/// Guards that no MONMan build requests an SMS permission.
 ///
 /// READ_SMS is what Google acts on — not whether Auto money tracking is
 /// switched on. Play Protect blocks APKs installed from a browser or file
 /// manager that request it (India and other regions; it made 1.1.0 drop
 /// SMS capture), and Play accepts it only with an approved SMS declaration.
-/// So it never sits in the main manifest: android/app/build.gradle.kts merges
-/// src/sms/AndroidManifest.xml into a release build only with
-/// `--dart-define=MONMAN_SMS=on`, and debug builds carry it for testing.
-/// (The flag was called XPENC_SMS before the MONMan rename; Gradle no longer
-/// reads that name, so a stale one must not linger in any workflow.)
+/// So no manifest declares it — not main, debug, profile, nor the obsolete
+/// src/sms overlay — and android/app/build.gradle.kts no longer has a
+/// `MONMAN_SMS` (formerly `XPENC_SMS`) switch that merged one in.
 ///
 /// The Dart tests drive capture through fakes, so nothing else would fail if
-/// a release workflow quietly started passing MONMAN_SMS=on. Whoever ships it
-/// to a channel adds it to `shipsSms` here *deliberately* — after deciding on
-/// the Play Protect block for that channel's installs and, for Play, filing
-/// the SMS declaration.
+/// a manifest, Gradle or a workflow quietly brought the SMS build back.
+/// Bringing it back is a deliberate decision: the Play Protect block for
+/// sideloaded installs and, for Play, an approved SMS declaration.
 void main() {
-  // Release channels that may carry READ_SMS. The beta pre-release does, as
-  // a separate opt-in APK (xpenc-beta-sms-arm64-v8a.apk) next to normal
-  // ones that don't — see the test below and the workflow's aapt2 gate.
-  // build-apk.yml is MONMan's CI artifact APK (uploaded as a workflow
-  // artifact, not a Play or F-Droid release). It carries READ_SMS on
-  // purpose, so automatic tracking can read Indonesian bank and e-wallet
-  // SMS/notifications.
-  const shipsSms = <String>{'beta-release.yml', 'build-apk.yml'};
-
   String read(String path) => File(path).readAsStringSync();
 
   test('the main manifest requests no SMS permission', () {
@@ -36,48 +24,45 @@ void main() {
     expect(
       manifest.contains('android.permission.READ_SMS'),
       isFalse,
-      reason: 'READ_SMS belongs in src/sms/AndroidManifest.xml, merged per '
-          'build — in the main manifest every build, Play included, gets it.',
+      reason: 'In the main manifest every build, Play included, gets it.',
     );
   });
 
-  test('no build ever requests RECEIVE_SMS', () {
-    for (final dir in Directory('android/app/src').listSync()) {
+  test('no manifest in any source set requests an SMS permission', () {
+    final dirs = Directory(
+      'android/app/src',
+    ).listSync().whereType<Directory>().toList();
+    final names = {for (final d in dirs) d.path.split(RegExp(r'[/\\]')).last};
+    // The source sets this guard was written for; a missing one would mean
+    // the loop below silently checks less than it claims to.
+    expect(names, containsAll(<String>['main', 'debug', 'profile', 'sms']));
+    for (final dir in dirs) {
       final manifest = File('${dir.path}/AndroidManifest.xml');
       if (!manifest.existsSync()) continue;
-      expect(
-        manifest.readAsStringSync().contains('android.permission.RECEIVE_SMS'),
-        isFalse,
-        reason: '${manifest.path}: messages are read when XPENC opens; '
-            'nothing listens in the background, and RECEIVE_SMS is even more '
-            'restricted than READ_SMS.',
-      );
+      final text = manifest.readAsStringSync();
+      for (final permission in [
+        'android.permission.READ_SMS',
+        'android.permission.RECEIVE_SMS',
+      ]) {
+        expect(
+          text.contains(permission),
+          isFalse,
+          reason: '${manifest.path} declares $permission: no MONMan build '
+              'may. Play Protect blocks sideloaded installs that ask for it '
+              'and Play needs an approved SMS declaration.',
+        );
+      }
     }
   });
 
-  test('the SMS overlay holds READ_SMS and nothing else', () {
-    final overlay = read('android/app/src/sms/AndroidManifest.xml');
-    final permissions = RegExp(r'<uses-permission[^>]*android:name="([^"]+)"')
-        .allMatches(overlay)
-        .map((m) => m[1])
-        .toList();
-    expect(permissions, ['android.permission.READ_SMS']);
-  });
-
-  test('release builds get it only with MONMAN_SMS=on', () {
+  test('Gradle has no switch that merges an SMS manifest', () {
     final gradle = read('android/app/build.gradle.kts');
-    expect(gradle, contains('dartDefines["MONMAN_SMS"] == "on"'));
+    expect(gradle.contains('MONMAN_SMS'), isFalse);
     expect(gradle.contains('XPENC_SMS'), isFalse);
-    expect(
-      gradle,
-      contains(
-        'sourceSets.getByName("release").manifest.srcFile('
-        '"src/sms/AndroidManifest.xml")',
-      ),
-    );
+    expect(gradle.contains('src/sms/AndroidManifest.xml'), isFalse);
   });
 
-  test('which release channels ship READ_SMS is a deliberate decision', () {
+  test('no release channel builds with an SMS flag', () {
     final channels = <String, String>{
       for (final f in Directory('.github/workflows').listSync())
         if (f is File && f.path.endsWith('.yml'))
@@ -85,65 +70,51 @@ void main() {
       'F-Droid recipe': read('docs/fdroid/metadata-com.yash.xpenc.yml'),
       'Play AAB checklist': read('docs/playstore/release-checklist.md'),
     };
+    expect(
+      channels.keys,
+      containsAll(<String>['beta-release.yml', 'build-apk.yml', 'release.yml']),
+    );
     for (final MapEntry(key: channel, value: text) in channels.entries) {
-      // The old name no longer reaches Gradle: wherever it still appears, a
-      // build that meant to carry READ_SMS silently ships without it.
-      expect(
-        text.contains('XPENC_SMS'),
-        isFalse,
-        reason: '$channel still passes the old XPENC_SMS flag, which '
-            'android/app/build.gradle.kts no longer reads: use MONMAN_SMS.',
-      );
-      if (shipsSms.contains(channel)) continue;
-      expect(
-        text.contains('MONMAN_SMS'),
-        isFalse,
-        reason: '$channel now builds with MONMAN_SMS: its installs request '
-            'READ_SMS. Browser/file-manager installs get blocked by Play '
-            'Protect, and Play needs an approved SMS declaration. If that is '
-            'decided, add "$channel" to shipsSms in this test.',
-      );
+      for (final flag in ['MONMAN_SMS', 'XPENC_SMS', 'allow-read-sms']) {
+        expect(
+          text.contains(flag),
+          isFalse,
+          reason: '$channel mentions $flag: no MONMan build ships the SMS '
+              'permission any more.',
+        );
+      }
     }
   });
 
-  test('the MONMan build-apk artifact builds with MONMAN_SMS=on on purpose',
-      () {
+  test('the MONMan build-apk artifact is still a workflow artifact', () {
     final apk = read('.github/workflows/build-apk.yml');
-    expect(apk, contains('--dart-define=MONMAN_SMS=on'));
     // Still a downloadable workflow artifact, not a store release.
     expect(apk, contains('upload-artifact'));
+    expect(apk, contains('name: monman-release-apk'));
   });
 
-  test('the beta keeps its normal APKs SMS-free', () {
+  test('the beta ships only its normal APKs, all SMS-free', () {
     final beta = read('.github/workflows/beta-release.yml');
     final builds = beta
         .split('\n')
         .where((l) => l.contains('flutter build apk'))
         .toList();
-    final sms = builds.where((l) => l.contains('MONMAN_SMS=on')).toList();
-    expect(sms, hasLength(1), reason: 'one opt-in SMS build, no more');
-    expect(sms.single, contains('--target-platform android-arm64'));
-    expect(
-      builds.where((l) => !l.contains('MONMAN_SMS')),
-      hasLength(1),
-      reason: 'the normal APKs are built without the SMS permission',
-    );
-    // The SMS build ships under its own name, never as a normal asset.
-    expect(beta, contains('release/xpenc-beta-sms-arm64-v8a.apk'));
-    expect(beta, contains('Verify the SMS permission (only in the SMS APK)'));
-    // verify_apk.sh lets READ_SMS through for that one file only.
-    final allow = beta
-        .split('\n')
-        .where((l) => l.contains('--allow-read-sms'))
-        .toList();
-    expect(allow, hasLength(1));
-    expect(allow.single, contains('release/xpenc-beta-sms-arm64-v8a.apk)'));
-    expect(read('tool/verify_apk.sh'), contains('READ_SMS declared -- only'));
-    // Stable releases never carry it, nor let it through.
-    final stable = read('.github/workflows/release.yml');
-    expect(stable.contains('MONMAN_SMS'), isFalse);
-    expect(stable.contains('XPENC_SMS'), isFalse);
-    expect(stable.contains('allow-read-sms'), isFalse);
+    expect(builds, hasLength(1), reason: 'one normal split-per-abi build');
+    expect(builds.single, contains('--split-per-abi'));
+    for (final asset in [
+      'release/xpenc-beta-arm64-v8a.apk',
+      'release/xpenc-beta-armeabi-v7a.apk',
+      'release/xpenc-beta-x86_64.apk',
+    ]) {
+      expect(beta, contains(asset));
+    }
+    expect(beta.contains('xpenc-beta-sms'), isFalse);
+    expect(beta, contains('Verify no APK requests an SMS permission'));
+    // verify_apk.sh fails any APK that declares READ_SMS, with no exception.
+    final verify = read('tool/verify_apk.sh');
+    expect(verify, contains('READ_SMS declared -- no MONMan build may'));
+    expect(verify, contains('RECEIVE_SMS declared'));
+    expect(verify.contains('allow-read-sms'), isFalse);
   });
 
   test('MainActivity carries no SMS code', () {

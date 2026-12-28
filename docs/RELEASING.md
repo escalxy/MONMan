@@ -38,13 +38,13 @@ bump version → commit → tag vX.Y.Z → push tag
 ```
 
 Every push to `BETA` does the same into the rolling `beta` pre-release
-(`beta-release.yml`): `xpenc-beta-*.apk`, then `xpenc-beta-ios.ipa`. It also
-builds one opt-in `xpenc-beta-sms-arm64-v8a.apk` with `--dart-define=MONMAN_SMS=on`
-— the only shipped file that requests `READ_SMS` (Auto money tracking). An
-aapt2 step fails the run if a normal APK has an SMS permission or the SMS one
-lacks READ_SMS. Don't add `MONMAN_SMS` to `release.yml` or the Play build
-without updating PRIVACY.md and Play's Data safety + SMS declaration first;
-`test/native_channel_test.dart` enforces it.
+(`beta-release.yml`): `xpenc-beta-*.apk`, then `xpenc-beta-ios.ipa`. No
+MONMan build requests an SMS permission: an aapt2 step and
+`tool/verify_apk.sh` fail the run if any APK declares `READ_SMS` or
+`RECEIVE_SMS`, and `test/native_channel_test.dart` fails if a manifest,
+`android/app/build.gradle.kts` or a workflow brings the old SMS build back.
+Bringing it back means updating PRIVACY.md and Play's Data safety + SMS
+declaration first.
 
 If the iOS step fails, the Android release is already out. Fix it and re-run
 *Release iOS* by hand (Actions → Release iOS → Run workflow, with the tag).

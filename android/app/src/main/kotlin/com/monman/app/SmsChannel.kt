@@ -48,6 +48,9 @@ internal fun declares(context: Context, permission: String): Boolean {
 }
 
 /**
+ * The message capture channel. Notification capture methods are handled by
+ * [NotificationMethods]; the rest is SMS:
+ *
  * Auto money tracking (Settings → Advanced Features) — reads bank SMS for
  * `lib/features/message_capture/sms_inbox.dart`.
  *
@@ -65,8 +68,14 @@ class SmsChannel(private val context: Context) {
     private val worker = Executors.newSingleThreadExecutor()
     private val main = Handler(Looper.getMainLooper())
 
+    private val notifications = NotificationMethods(context)
+    private var channel: MethodChannel? = null
+
     fun attach(messenger: BinaryMessenger) {
-        MethodChannel(messenger, SMS_CHANNEL).setMethodCallHandler { call, result ->
+        val channel = MethodChannel(messenger, SMS_CHANNEL)
+        this.channel = channel
+        NotificationRelay.attach(channel)
+        channel.setMethodCallHandler { call, result ->
             when (call.method) {
                 "declared" -> result.success(declares(context, READ_SMS_PERMISSION))
                 "messages" -> read(result) {
@@ -83,9 +92,17 @@ class SmsChannel(private val context: Context) {
                         samples = call.argument<Int>("samples") ?: 3,
                     )
                 }
-                else -> result.notImplemented()
+                else -> notifications.handle(call, result)
             }
         }
+    }
+
+    fun detach() {
+        channel?.let {
+            NotificationRelay.detach(it)
+            it.setMethodCallHandler(null)
+        }
+        channel = null
     }
 
     /** Runs [query] off the main thread, once SMS is declared and allowed. */

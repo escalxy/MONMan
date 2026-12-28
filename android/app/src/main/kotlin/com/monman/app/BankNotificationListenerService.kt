@@ -15,8 +15,8 @@ import android.util.Log
  *
  * Android only binds this service after the user grants notification access
  * in system settings (BIND_NOTIFICATION_LISTENER_SERVICE in the manifest).
- * Nothing leaves the device: no network, and for now nothing leaves this
- * class either. Everything that is not a plausible transaction from an
+ * Nothing leaves the device: captures go only to the app's own Flutter side
+ * through [NotificationRelay]. Everything that is not a plausible transaction from an
  * allowlisted app is dropped here: other apps, ongoing/foreground and group
  * summary notifications, empty ones, OTPs and promos. See [NotificationFilter].
  */
@@ -94,7 +94,7 @@ class BankNotificationListenerService : NotificationListenerService() {
             Log.d(TAG, "Captured ${captured.packageName}: ${captured.title} | ${captured.text}")
         }
 
-        // TODO(Task 3): forward to Flutter via MethodChannel/EventChannel
+        NotificationRelay.publish(captured)
     }
 
     /**
@@ -158,7 +158,7 @@ class BankNotificationListenerService : NotificationListenerService() {
         /**
          * String-set key in [PREFS_NAME]: Android application IDs (for example
          * "com.example.bank") whose notifications are read in addition to the
-         * built-in defaults. Writers (a future MethodChannel) should store the
+         * built-in defaults. Writers ([NotificationMethods]) should store the
          * whole set with putStringSet on a fresh HashSet. Readers trim entries,
          * drop blanks and invalid IDs and MONMan's own ID; case is preserved.
          * Changes are picked up live by the running listener (it caches the

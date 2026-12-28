@@ -65,6 +65,7 @@ private const val SCREEN_SECURITY_CHANNEL = "monman/screen_security"
  */
 class MainActivity : FlutterFragmentActivity() {
     private val permissions = PermissionsChannel(this)
+    private var messageCapture: SmsChannel? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -99,6 +100,12 @@ class MainActivity : FlutterFragmentActivity() {
         window.attributes = attrs
     }
 
+    override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        messageCapture?.detach()
+        messageCapture = null
+        super.cleanUpFlutterEngine(flutterEngine)
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         permissions.attach(flutterEngine.dartExecutor.binaryMessenger)
@@ -108,8 +115,9 @@ class MainActivity : FlutterFragmentActivity() {
             .attach(flutterEngine.dartExecutor.binaryMessenger)
         SpeechChannel(applicationContext)
             .attach(flutterEngine.dartExecutor.binaryMessenger)
-        SmsChannel(applicationContext)
-            .attach(flutterEngine.dartExecutor.binaryMessenger)
+        messageCapture = SmsChannel(applicationContext).also {
+            it.attach(flutterEngine.dartExecutor.binaryMessenger)
+        }
         MethodChannel(
             flutterEngine.dartExecutor.binaryMessenger,
             SCREEN_SECURITY_CHANNEL,

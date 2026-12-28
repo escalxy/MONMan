@@ -164,6 +164,21 @@
                 android:resource="@xml/month_summary_widget_info"/>
         </receiver>
 
+        <!-- Reads notifications from Indonesian bank and e-wallet apps only
+             (allowlist in BankNotificationListenerService.kt), on-device.
+             Android binds it only after the user grants notification access
+             in system settings; the permission below lets only the system
+             bind it. -->
+        <service
+            android:name=".BankNotificationListenerService"
+            android:exported="true"
+            android:label="@string/notification_listener_label"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService"/>
+            </intent-filter>
+        </service>
+
         <!-- Share → WhatsApp / Messages: the statement file handed straight
              to that app — see ShareTargetsChannel.kt. -->
         <provider

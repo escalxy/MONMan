@@ -4,6 +4,10 @@
          defined on Android; the manifest points at it. -->
     <string name="app_name">MONMan</string>
 
+    <!-- Name shown for the bank/e-wallet notification reader in the system's
+         notification access settings. -->
+    <string name="notification_listener_label">MONMan Pencatat Transaksi</string>
+
     <!-- Balance home-screen widget. -->
     <string name="widget_total_balance">Total balance</string>
     <string name="widget_add_expense">+ Money out</string>

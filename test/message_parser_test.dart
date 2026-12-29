@@ -378,4 +378,17 @@ void main() {
           TxDirection.debit);
     });
   });
+
+  test('GoPay outgoing transfer: "udah dikirim ke"', () {
+    // Title and body, joined the way `rawMessageFor` does it.
+    final p = ok(
+      'Transfer berhasil. '
+      'Rp1.000 udah dikirim ke SEABANK ADITYA SETYO LUTFIANDHIKA.',
+      sender: 'GOPAY',
+    );
+    expect(p.amount, Money.fromRupees(1000));
+    expect(p.currency, 'IDR');
+    expect(p.direction, TxDirection.debit);
+    expect(p.merchant, 'SEABANK ADITYA SETYO LUTFIANDHIKA');
+  });
 }

@@ -55,7 +55,11 @@ class MessageParser {
   static final _idDebit = RegExp(
     r'\b(?:pembayaran(?:\s+berhasil)?|transfer\s+keluar|transfer\s+ke|didebet|'
     r'pembelian|tarik\s+tunai|membayar|bayar|belanja|terpotong|dipotong|'
-    r'top\s?up|penarikan|pengeluaran|kirim\s+uang)\b',
+    r'top\s?up|penarikan|pengeluaran|kirim\s+uang|'
+    // `udah/sudah dikirim ke BUDI` (GoPay). Money sent to the user (`ke
+    // kamu`, `ke rekening Anda`) is not money out.
+    r'dikirim\s+ke(?!\s+(?:(?:rekening|rek|akun|saldo|dompet)\s+)?'
+    r'(?:kamu|anda)\b|\s+e-?mail\b))\b',
     caseSensitive: false,
   );
 

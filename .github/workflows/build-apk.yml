@@ -32,9 +32,17 @@ jobs:
       - name: Build release APK
         run: flutter build apk --release --no-tree-shake-icons
 
+      # MONMan-v<version>.apk, with the version from pubspec.yaml (build number dropped).
+      - name: Name the APK
+        run: |
+          version=$(sed -nE 's/^version:[[:space:]]*([0-9A-Za-z.-]+).*/\1/p' pubspec.yaml)
+          test -n "$version"
+          echo "APK_NAME=MONMan-v$version.apk" >> "$GITHUB_ENV"
+          cp build/app/outputs/flutter-apk/app-release.apk "build/app/outputs/flutter-apk/MONMan-v$version.apk"
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: monman-release-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: build/app/outputs/flutter-apk/${{ env.APK_NAME }}
           retention-days: 14

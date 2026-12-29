@@ -50,6 +50,15 @@ List<WhatsNewEntry> get whatsNewEntries => [
 
 const _whatsNewEntries = <WhatsNewEntry>[
   WhatsNewEntry(
+    icon: Icons.notifications_active_outlined,
+    title: 'Notification tracking replaces SMS reading',
+    androidOnly: true,
+    location: 'Settings → Advanced Features → Notification tracking',
+    description:
+        'MONMan no longer reads SMS. With Notification Access, it turns bank '
+        'and e-wallet notifications into Review Inbox cards, on this phone.',
+  ),
+  WhatsNewEntry(
     icon: Icons.account_balance_wallet_outlined,
     title: 'Where your money is',
     location: 'Dashboard → tap Total money',

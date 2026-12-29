@@ -38,6 +38,7 @@ void main() {
     final titles = [for (final e in whatsNewEntries) e.title];
     expect(titles, isNot(contains('Auto money tracking (BETA)')));
     expect(titles, contains('Sharing in, made smarter'));
+    expect(titles.first, 'Notification tracking replaces SMS reading');
   });
 
   for (final promotes in [false, true]) {

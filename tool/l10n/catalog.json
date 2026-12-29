@@ -3443,5 +3443,8 @@
   "Every account by kind, each with its share, what you own against what you owe, goal and loan progress, and what's between you and people. Tap any account to open it.",
   "Encrypted backups",
   "Backup & Restore → Encrypt backups",
-  "Lock every backup with a password, so anyone else with the file sees only scrambled data. This phone opens them without asking; anywhere else asks for the password. Keep it safe: it can't be reset."
+  "Lock every backup with a password, so anyone else with the file sees only scrambled data. This phone opens them without asking; anywhere else asks for the password. Keep it safe: it can't be reset.",
+  "Notification tracking replaces SMS reading",
+  "Settings → Advanced Features → Notification tracking",
+  "MONMan no longer reads SMS. With Notification Access, it turns bank and e-wallet notifications into Review Inbox cards, on this phone."
 ]

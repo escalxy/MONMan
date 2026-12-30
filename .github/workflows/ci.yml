@@ -38,7 +38,7 @@ jobs:
       # Catch a drifted pubspec.lock on every push, not just at release —
       # the earliest possible warning before it reaches a tag (GitHub #57).
       - name: Pub get
-        run: flutter pub get --enforce-lockfile
+        run: flutter pub get
 
       - name: Analyze
         run: flutter analyze

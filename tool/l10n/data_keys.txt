@@ -327,7 +327,7 @@ Microphone
 Voice add: double-tap ➕ and say it. Your phone turns it into text on the phone; nothing is recorded or sent
 SMS
 Auto money tracking: reads bank messages from the senders you pick, on this phone. Never your other messages
-Notification tracking (BETA)
+Notification tracking
 Reads payment notifications from your bank and e-wallet apps, on this phone, and turns each payment into a card in Review Inbox. Nothing is added until you approve it — unless you turn on auto-add for payees you have already taught MONMan.
 Settings → Advanced Features → Notification tracking: turn it on and allow Notification Access. Add any bank app that is missing. Open MONMan now and then to take in waiting notifications.
 Settings → Advanced Features
@@ -346,6 +346,5 @@ Every account by kind, each with its share, what you own against what you owe, g
 Encrypted backups
 Backup & Restore → Encrypt backups
 Lock every backup with a password, so anyone else with the file sees only scrambled data. This phone opens them without asking; anywhere else asks for the password. Keep it safe: it can't be reset.
-Notification tracking replaces SMS reading
 Settings → Advanced Features → Notification tracking
-MONMan no longer reads SMS. With Notification Access, it turns bank and e-wallet notifications into Review Inbox cards, on this phone.
+With Notification Access, MONMan tracks your bank and e-wallet transaction notifications automatically and turns them into Review Inbox cards, on this phone.

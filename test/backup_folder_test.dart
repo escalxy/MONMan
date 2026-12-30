@@ -5,7 +5,7 @@ import 'package:monman/features/data_export/backup_folder.dart';
 import 'package:monman/features/data_export/backup_service.dart';
 
 /// GitHub #200: backups can go to a folder of the user's choosing inside
-/// Download, like `Download/backup/xpenc`, instead of `Download/BACKUP XPENC`.
+/// Download, like `Download/backup/xpenc`, instead of `Download/MONMan`.
 void main() {
   late Directory dir;
   setUp(() {

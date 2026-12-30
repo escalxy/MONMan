@@ -19,26 +19,17 @@ void main() {
     expect(Distribution.promotesConectr, isFalse);
   });
 
-  test("What's new leaves CONECTR's entries out unless the build may "
-      'promote it', () {
-    final titles = [for (final e in whatsNewEntries) e.title];
-    expect(titles, isNot(contains('Connector friends in Persons')));
-    expect(
-      titles,
-      isNot(contains('Backups from Connector come in by themselves')),
-    );
-
-    Distribution.debugPromotesConectr = true;
-    final all = [for (final e in whatsNewEntries) e.title];
-    expect(all, contains('Connector friends in Persons'));
-    expect(all.length, greaterThan(titles.length));
-  });
-
-  test("What's new no longer announces SMS reading", () {
-    final titles = [for (final e in whatsNewEntries) e.title];
-    expect(titles, isNot(contains('Auto money tracking (BETA)')));
-    expect(titles, contains('Sharing in, made smarter'));
-    expect(titles.first, 'Notification tracking replaces SMS reading');
+  test("What's new announces only notification tracking", () {
+    for (final promotes in [false, true]) {
+      Distribution.debugPromotesConectr = promotes;
+      expect(
+        [for (final e in whatsNewEntries) e.title],
+        ['Notification tracking'],
+      );
+      final entry = whatsNewEntries.single;
+      expect(entry.description, isNot(contains('SMS')));
+      expect(entry.description, isNot(contains('BETA')));
+    }
   });
 
   for (final promotes in [false, true]) {

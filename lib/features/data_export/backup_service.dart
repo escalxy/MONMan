@@ -20,10 +20,10 @@ import 'report_pdf.dart';
 import 'statement_pdf.dart';
 import '../../core/l10n/l10n.dart';
 
-/// The public folder every backup lives in: `Download/BACKUP XPENC`. Not the
+/// The public folder every backup lives in: `Download/MONMan`. Not the
 /// app's own (sandboxed, uninstall-wiped) storage — see [BackupService]'s
 /// class doc for why.
-const backupAppFolder = 'BACKUP XPENC';
+const backupAppFolder = 'MONMan';
 
 /// A backup's filename carries only a date, not a time — `DDMMYYXPENCEBACKUP`
 /// — because a backup taken later the same day is meant to replace, not pile
@@ -63,7 +63,7 @@ enum BackupLock {
 
 /// Export, share, back up and restore.
 ///
-/// Backups live in the public `Download/BACKUP XPENC` folder via Android's
+/// Backups live in the public `Download/MONMan` folder via Android's
 /// `MediaStore` (see `media_store_plus`) — not the app's own sandboxed
 /// storage — specifically so they survive the app being uninstalled. No
 /// storage permission is needed: `MediaStore` lets an app manage files it
@@ -109,7 +109,7 @@ class BackupService {
   /// Null (tests, mostly): such a backup can't be restored.
   final BackupPasswordPrompt? _askPassword;
 
-  /// Where backups live when there's no `Download/BACKUP XPENC` — null on
+  /// Where backups live when there's no `Download/MONMan` — null on
   /// Android, where every backup goes through `MediaStore`, and on the web.
   final AppFolderBackups? _appFolder;
 
@@ -123,7 +123,7 @@ class BackupService {
 
   static bool _mediaStoreReady = false;
 
-  /// Points MediaStore at the backup folder — `Download/BACKUP XPENC`, or
+  /// Points MediaStore at the backup folder — `Download/MONMan`, or
   /// the one picked in Backup & Restore (GitHub #200). Set on every call, so
   /// a new pick applies to the very next backup.
   static Future<void> _ensureMediaStoreReady() async {
@@ -164,7 +164,7 @@ class BackupService {
     }
   }
 
-  /// Associates the app with `Download/BACKUP XPENC` right away, at first
+  /// Associates the app with `Download/MONMan` right away, at first
   /// launch — not lazily the first time something is actually written there.
   /// Cheap and idempotent (see `_mediaStoreReady`), so callable on every
   /// startup without worrying about repeating the work.
@@ -179,7 +179,7 @@ class BackupService {
   }
 
   /// Checks whether a backup from one of the last [lookbackDays] already
-  /// sits in `Download/BACKUP XPENC`, for onboarding's "we found a backup on
+  /// sits in `Download/MONMan`, for onboarding's "we found a backup on
   /// this phone" prompt — **without** the folder-picker consent dialog
   /// [resyncFromDevice] needs. [MediaStore.isFileExist] only asks "does this
   /// exact file exist", which Android answers for a file this app's own
@@ -216,7 +216,7 @@ class BackupService {
 
   // ── Backup ────────────────────────────────────────────────────────────────
 
-  /// Writes a full JSON snapshot to `Download/BACKUP XPENC` (on the web:
+  /// Writes a full JSON snapshot to `Download/MONMan` (on the web:
   /// downloads it) and records it.
   Future<BackupRecordRow> createBackup() async {
     final folder = _appFolder;
@@ -648,7 +648,7 @@ class BackupService {
   }
 
   /// Rebuilds the local backup index from what's actually in
-  /// `Download/BACKUP XPENC` on the device — the recovery path after a
+  /// `Download/MONMan` on the device — the recovery path after a
   /// reinstall (or if the index and the folder ever drift apart for any
   /// other reason).
   ///

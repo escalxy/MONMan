@@ -39,14 +39,14 @@ class MessageParser {
   /// format (GitHub #165), so a bare "sent" counts.
   static final _debit = RegExp(
     r'\b(debited|debit|spent|withdrawn|withdrawal|paid|purchase|'
-    r'deducted|transferred to|sent\b|dr\b)',
+    r'deducted|transferred to|sent\b|dr\b|made\s+a\s+transaction)',
     caseSensitive: false,
   );
 
   /// Money in. Refunds and reversals are credits, not expenses.
   static final _credit = RegExp(
     r'\b(credited|credit|received|deposited|refund(ed)?|reversed|'
-    r'added to|cr\b)',
+    r'added to|money\s+in(?=\s*(?::|rp\b))|cr\b)',
     caseSensitive: false,
   );
 
@@ -59,7 +59,17 @@ class MessageParser {
     // `udah/sudah dikirim ke BUDI` (GoPay). Money sent to the user (`ke
     // kamu`, `ke rekening Anda`) is not money out.
     r'dikirim\s+ke(?!\s+(?:(?:rekening|rek|akun|saldo|dompet)\s+)?'
-    r'(?:kamu|anda)\b|\s+e-?mail\b))\b',
+    r'(?:kamu|anda)\b|\s+e-?mail\b)|'
+    // The user as the sender: `Kamu Berhasil Mengirimkan`, `Kamu baru
+    // melakukan transfer`. `BUDI mengirim Rp5.000 ke kamu` doesn't match.
+    r'(?:kamu|anda)\s+(?:(?:baru|saja|telah|sudah|berhasil)\s+)*'
+    r'(?:mengirim(?:kan)?|melakukan\s+transfer)|'
+    // An outgoing QRIS payment, unless it reports money received.
+    r'transaksi\s+qris(?![^!?]*\bditerima)|'
+    // `Rp100.000 ke BUDI berhasil`. A destination of the user's own
+    // (`ke GoPay kamu`) is money in, not out.
+    r'(?:rp\.?|idr)\s*\d[\d.,]*\s+ke(?!\s+(?:\w+\s+){0,2}(?:kamu|anda)\b)'
+    r'(?=\s[^!?]{2,60}?\bberhasil))\b',
     caseSensitive: false,
   );
 
@@ -67,7 +77,8 @@ class MessageParser {
   /// [_idWeakCredit].
   static final _idCredit = RegExp(
     r'\b(?:transfer\s+masuk|dana\s+masuk|dikredit|kredit|diterima|menerima|'
-    r'setor\s+tunai|setoran|cashback|terima\s+uang|pemasukan)\b',
+    r'setor\s+tunai|setoran|cashback|terima\s+uang|pemasukan|nerima|'
+    r'uang\s+masuk|(?:saldo|cash)(?:\s+\w+){0,2}\s+bertambah)\b',
     caseSensitive: false,
   );
 
@@ -104,6 +115,27 @@ class MessageParser {
     caseSensitive: false,
   );
 
+  /// Emoji (`… detailnya 🤑`), which would otherwise end a name unreadably.
+  static final _emoji = RegExp(
+    r'[\p{Extended_Pictographic}\u{1F3FB}-\u{1F3FF}\u{FE0F}\u{200D}]',
+    unicode: true,
+  );
+
+  /// The user's own default pocket (Superbank), never the counterparty.
+  static final _ownPocket = RegExp(
+    r'^tabungan\s+utama\b',
+    caseSensitive: false,
+  );
+
+  /// Help, security and "tap for details" footers (`Need help? Contact … at 1500 746`, `Jika
+  /// kamu tidak melakukan ini, … hubungi 1500130`). Their phone numbers must
+  /// never be read as a payee, account or amount.
+  static final _supportFooter = RegExp(
+    r'\b(?:need\s+help\?|jika\s+(?:kamu|anda)\s+(?:tidak|tdk)\s+'
+    r'(?:merasa\s+)?melakukan|klik\s+untuk\s+(?:lihat|melihat|cek))[\s\S]*$',
+    caseSensitive: false,
+  );
+
   // ── Fields ───────────────────────────────────────────────────────────────
 
   /// The digits of an amount with any `.`/`,` separators; see [_parseNumber].
@@ -128,7 +160,7 @@ class MessageParser {
   /// `Avl Bal Rs.5000`, `Available Balance: INR 5,000.00`,
   /// `BAL-Rs.1050.95` (GitHub #211).
   static final _availableBalance = RegExp(
-    r'(?:avl\.?\s*bal|available\s*balance|a/?c\s*bal|bal(?:ance)?|saldo)'
+    r'(?:avl\.?\s*bal|available\s*balance|a/?c\s*bal|bal(?:ance)?|(?<!\btransfer\s)saldo(?!(?:\s+\w+){0,2}\s+bertambah\b))'
     r'[\s:.\-a-z]*?(?:(?<![a-z])(?:rp\.?|idr)|rs\.?|inr|₹)\s*'
     '$_num',
     caseSensitive: false,
@@ -136,14 +168,16 @@ class MessageParser {
 
   /// `Ref no 9988…`, `UTR 1234…`, `(UPI 123456789012)` (GitHub #165).
   static final _reference = RegExp(
-    r'(?:ref(?:erence)?(?:\s*(?:no|id|num))?|txn(?:\s*id)?|utr|\(upi)'
-    r'[\s.:#no]*([A-Za-z0-9]{6,20})',
+    r'(?:ref(?:erence)?(?:[\s.]*(?:number|num|no|id)\b)?|txn(?:\s*id)?|utr|\(upi)'
+    // At least one digit, so a label word is never taken as the reference.
+    r'[\s.:#no]*((?=[A-Za-z]*\d)[A-Za-z0-9]{6,40})',
     caseSensitive: false,
   );
 
   static const _idName = r'([A-Za-z][A-Za-z0-9 &._-]{2,40}?)'
       r'(?:\s+(?:pada|tgl|tanggal|berhasil|dengan|ref|saldo|sisa|ke|via|no|jam|'
-      r'pukul|di)\b|[.,;]|\s*$)';
+      r'pukul|di|sebesar|senilai|sejumlah)\b|'
+      r'[.,;*]|\s*$)';
 
   /// Merchant / counterparty. Ordered: most specific pattern first.
   static final _merchantPatterns = <RegExp>[
@@ -157,19 +191,36 @@ class MessageParser {
         caseSensitive: false),
     RegExp(r'\bto\s+([A-Za-z0-9 &._-]{3,40}?)(?:\s+on|\.|,|$)',
         caseSensitive: false),
+    // `received Rp 100.000 from BUDI` (Bank Jago).
+    RegExp('\\breceived\\s+(?:rp\\.?|idr)\\s*[\\d.,]+\\s+from\\s+$_idName',
+        caseSensitive: false),
     // Indonesian: `di INDOMARET berhasil`, `kepada BUDI`, `dari BUDI SANTOSO`,
-    // `ke GOPAY`. `ke rek 123…` is an account, not a name.
-    RegExp('\\b(?:di|kepada|dari|ke(?!\\s+rek))\\s+$_idName', caseSensitive: false),
+    // `ke GOPAY`. `ke rek 123…` is an account and `ke GoPay kamu` is the
+    // user's own, not a name.
+    RegExp(
+        '\\b(?:di|kepada|dari|'
+        'ke(?!\\s+(?:rek|(?:\\w+\\s+){0,2}(?:kamu|anda)\\b)))\\s+$_idName',
+        caseSensitive: false),
+    // `Rp12.002 untuk BUDI SANTOSO` (Aladin). Only right after the amount,
+    // and not `untuk pembayaran …`, which names a purpose.
+    RegExp(
+        r'\b(?:rp\.?|idr)\s*[\d.,]+\s+untuk\s+'
+        r'(?!(?:pembayaran|pembelian|tagihan|transaksi)\b)'
+        '$_idName',
+        caseSensitive: false),
     RegExp(r'\binfo[:\s]+([A-Za-z0-9 &._*-]{3,40})', caseSensitive: false),
   ];
 
   // ── Entry point ──────────────────────────────────────────────────────────
 
   ParseResult parse(RawMessage msg) {
-    final body = msg.body;
-
-    if (_otp.hasMatch(body)) return const Rejected(RejectReason.otp);
-    if (_declined.hasMatch(body)) return const Rejected(RejectReason.declined);
+    if (_otp.hasMatch(msg.body)) return const Rejected(RejectReason.otp);
+    if (_declined.hasMatch(msg.body)) {
+      return const Rejected(RejectReason.declined);
+    }
+    final body = msg.body
+        .replaceAll(_emoji, '')
+        .replaceFirst(_supportFooter, '');
 
     final found = _extractAmount(body);
     final amount = found?.amount;
@@ -349,6 +400,7 @@ class MessageParser {
       final cleaned = raw.replaceAll(RegExp(r'[.,;]+$'), '').trim();
       // Reject things that are obviously not a name.
       if (cleaned.length < 3) continue;
+      if (_ownPocket.hasMatch(cleaned)) continue;
       if (RegExp(r'^\d+$').hasMatch(cleaned)) continue;
       if (RegExp(r'^(your|the|a/?c|account)$', caseSensitive: false)
           .hasMatch(cleaned)) {

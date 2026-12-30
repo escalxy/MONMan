@@ -7,7 +7,6 @@ import '../../core/countries.dart';
 import '../../data/providers.dart';
 import '../../core/platform/platform_features.dart';
 import '../../core/widgets/app_surfaces.dart';
-import '../../core/widgets/beta_badge.dart';
 import '../../core/l10n/l10n.dart';
 
 /// Settings' front door — a menu of modules, each its own page. Splitting it
@@ -124,14 +123,13 @@ class SettingsScreen extends ConsumerWidget {
                 onTap: () => context.push('/more/settings/permissions'),
               ),
           ]),
-          // BETA features that may still change. Android only, for now.
+          // Android only, for now.
           if (PlatformFeatures.smsCapture)
             _ModuleGroup(title: tr('Advanced'), [
               _ModuleTile(
                 icon: Icons.science_outlined,
                 title: tr('Advanced Features'),
                 subtitle: tr('Notification tracking for bank apps'),
-                beta: true,
                 onTap: () => context.push('/more/settings/advanced'),
               ),
             ]),
@@ -208,7 +206,6 @@ class _ModuleTile extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.onTap,
-    this.beta = false,
   });
 
   final IconData icon;
@@ -216,29 +213,13 @@ class _ModuleTile extends StatelessWidget {
   final String subtitle;
   final VoidCallback onTap;
 
-  /// Shows a [BetaBadge] after the title.
-  final bool beta;
-
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     return AppListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       leading: AppIcon(icon),
-      title: beta
-          ? Row(
-              children: [
-                Flexible(
-                  child: Text(
-                    title,
-                    style: const TextStyle(fontWeight: FontWeight.w600),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                const BetaBadge(),
-              ],
-            )
-          : Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
+      title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
       subtitle: Text(
         subtitle,
         style: Theme.of(

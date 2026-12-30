@@ -1545,7 +1545,7 @@ void main() {
     await pump(tester, const AdvancedFeaturesScreen());
     expect(tester.takeException(), isNull);
     expect(find.text('Notification tracking'), findsOneWidget);
-    expect(find.text('BETA'), findsOneWidget);
+    expect(find.text('BETA'), findsNothing);
     await unmount(tester);
   });
 

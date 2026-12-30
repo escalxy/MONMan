@@ -2012,7 +2012,7 @@ class BudgetAlerts extends Table {
 }
 
 /// One backup file MONMan knows about, living in the public
-/// `Download/BACKUP XPENC` folder on the device (see `BackupService`).
+/// `Download/MONMan` folder on the device (see `BackupService`).
 ///
 /// Android's scoped storage has no "list every file in a folder I created"
 /// call without a fresh, user-granted SAF permission — so this table *is*

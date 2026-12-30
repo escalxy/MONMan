@@ -11,6 +11,7 @@ const kNotificationSenders = <String, String>{
   'com.jago.digitalBanking': 'JAGO',
   'id.co.bankbkemobile.digitalbank': 'SEABANK',
   'com.bcadigital.blu': 'BLU',
+  'id.co.bankfama.android': 'SUPERBANK',
   'id.aladinbank.mobile': 'ALADIN',
   'com.bca': 'BCA',
   'com.bca.mybca.omni.android': 'BCA',

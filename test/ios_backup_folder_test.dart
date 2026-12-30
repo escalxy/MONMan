@@ -22,8 +22,8 @@ class _FakePathProvider extends PathProviderPlatform
   Future<String?> getTemporaryPath() async => temp;
 }
 
-/// iOS backups: no `Download/BACKUP XPENC` there, so [BackupService] keeps
-/// them in a `BACKUP XPENC` folder of the app's own via [AppFolderBackups].
+/// iOS backups: no `Download/MONMan` there, so [BackupService] keeps
+/// them in a `MONMan` folder of the app's own via [AppFolderBackups].
 /// Runs on the host by pointing that folder at a temp directory.
 void main() {
   late Directory root;
@@ -67,7 +67,7 @@ void main() {
     for (final a in await db.watchAccounts().first) a.name,
   ];
 
-  test('a backup lands in BACKUP XPENC, recorded by name only', () async {
+  test('a backup lands in MONMan, recorded by name only', () async {
     final record = await service.createBackup();
 
     expect(filesInFolder(), [record.fileName]);

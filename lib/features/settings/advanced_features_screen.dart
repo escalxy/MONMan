@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import '../../core/l10n/l10n.dart';
 import '../../core/platform/platform_features.dart';
 import '../../core/widgets/app_surfaces.dart';
-import '../../core/widgets/beta_badge.dart';
 import '../../data/providers.dart';
 
 /// Settings → Advanced Features: what still runs as a BETA — it works, but
@@ -48,17 +47,9 @@ class AdvancedFeaturesScreen extends ConsumerWidget {
                       vertical: 4,
                     ),
                     leading: const AppIcon(Icons.notifications_active_outlined),
-                    title: Row(
-                      children: [
-                        Flexible(
-                          child: Text(
-                            tr('Notification tracking'),
-                            style: const TextStyle(fontWeight: FontWeight.w600),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        const BetaBadge(),
-                      ],
+                    title: Text(
+                      tr('Notification tracking'),
+                      style: const TextStyle(fontWeight: FontWeight.w600),
                     ),
                     subtitle: Text(_captureSubtitle(ref), style: muted),
                     trailing: AppIcon(

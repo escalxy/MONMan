@@ -85,7 +85,7 @@ class DataSettingsScreen extends ConsumerWidget {
     final backupWhere = PlatformFeatures.isWeb
         ? tr('as a download')
         : PlatformFeatures.durableBackupFolder
-        ? tr('to Download/BACKUP XPENC')
+        ? tr('to Download/MONMan')
         : tr('on this iPhone');
     final confirmed = await showAppDialog<bool>(
       context: context,

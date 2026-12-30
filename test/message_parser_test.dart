@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:monman/core/money.dart';
 import 'package:monman/data/tables.dart';
+import 'package:monman/features/message_capture/notification_bridge.dart';
+import 'package:monman/features/message_capture/notification_message.dart';
 import 'package:monman/features/message_capture/parser/bank_message.dart';
 import 'package:monman/features/message_capture/parser/bank_templates.dart';
 import 'package:monman/features/message_capture/parser/message_parser.dart';
@@ -21,6 +23,37 @@ RejectReason rejected(String body, {String sender = 'AD-BANKXX'}) {
   final r = run(body, sender: sender);
   expect(r, isA<Rejected>(), reason: 'expected a reject, got $r');
   return (r as Rejected).reason;
+}
+
+/// Parses a capture the way the app does, through [rawMessageFor].
+void expectNotification({
+  required String package,
+  required String title,
+  required String text,
+  required int rupiah,
+  required TxDirection direction,
+  String? merchant,
+  String? accountHint,
+  String? reference,
+}) {
+  final r = parser.parse(
+    rawMessageFor(
+      BankNotification(
+        packageName: package,
+        title: title,
+        text: text,
+        postTime: DateTime(2026, 12, 31),
+      ),
+    ),
+  );
+  expect(r, isA<ParsedMessage>(), reason: 'expected a parse, got $r');
+  final p = r as ParsedMessage;
+  expect(p.amount, Money.fromRupees(rupiah));
+  expect(p.currency, 'IDR');
+  expect(p.direction, direction);
+  expect(p.merchant, merchant);
+  expect(p.accountHint, accountHint);
+  expect(p.reference, reference);
 }
 
 void main() {
@@ -390,5 +423,621 @@ void main() {
     expect(p.currency, 'IDR');
     expect(p.direction, TxDirection.debit);
     expect(p.merchant, 'SEABANK ADITYA SETYO LUTFIANDHIKA');
+  });
+
+  group('real transfer notifications', () {
+    test('blu credit', () {
+      expectNotification(
+        package: 'com.bcadigital.blu',
+        title: 'Kamu Menerima Dana Nih!',
+        text: 'Hore! Ada dana masuk Rp 12.001 dari Aditya Setyo Lutfiandhika',
+        rupiah: 12001,
+        direction: TxDirection.credit,
+        merchant: 'Aditya Setyo Lutfiandhika',
+      );
+    });
+
+    test('blu debit', () {
+      expectNotification(
+        package: 'com.bcadigital.blu',
+        title: 'Kamu Berhasil Mengirimkan...',
+        text: 'Transfer Rp 12.002 ke ADITYA SETYO LUTFIANDHIKA berhasil',
+        rupiah: 12002,
+        direction: TxDirection.debit,
+        merchant: 'ADITYA SETYO LUTFIANDHIKA',
+      );
+    });
+
+    test('SeaBank credit', () {
+      expectNotification(
+        package: 'id.co.bankbkemobile.digitalbank',
+        title: 'Transfer Masuk',
+        text: 'Kamu menerima transfer saldo senilai Rp12.002 ke rekening 4453. Ref. number 20261231NETBIDJA010O0205616625.',
+        rupiah: 12002,
+        direction: TxDirection.credit,
+        accountHint: '4453',
+        reference: '20261231NETBIDJA010O0205616625',
+      );
+    });
+
+    test('SeaBank debit, call centre number ignored', () {
+      expectNotification(
+        package: 'id.co.bankbkemobile.digitalbank',
+        title: 'Realtime Transfer',
+        text: 'Kamu baru melakukan transfer real-time senilai Rp12.001 pada 31 Dec 2026 02:31. Jika kamu tidak melakukan ini, segera hubungi 1500130.',
+        rupiah: 12001,
+        direction: TxDirection.debit,
+      );
+    });
+
+    test('Aladin credit', () {
+      expectNotification(
+        package: 'id.aladinbank.mobile',
+        title: 'Transaksi Uang Masuk Berhasil',
+        text: 'Transaksi transfer masuk sebesar Rp12.002 dari Aditya Setyo Lutfiandhika berhasil',
+        rupiah: 12002,
+        direction: TxDirection.credit,
+        merchant: 'Aditya Setyo Lutfiandhika',
+      );
+    });
+
+    test('Aladin debit', () {
+      expectNotification(
+        package: 'id.aladinbank.mobile',
+        title: 'Transaksi Uang Keluar Berhasil',
+        text: 'Transaksi transfer keluar sebesar Rp12.002 untuk ADITYA SETYO LUTFIANDHIKA berhasil',
+        rupiah: 12002,
+        direction: TxDirection.debit,
+        merchant: 'ADITYA SETYO LUTFIANDHIKA',
+      );
+    });
+
+    test('Superbank debit, ,00 decimals', () {
+      expectNotification(
+        package: 'id.co.bankfama.android',
+        title: 'Transfer ke Aditya Setyo Lutfiandhika',
+        text: 'Transfer sebesar Rp12.001,00 dari Tabungan Utama kamu berhasil.',
+        rupiah: 12001,
+        direction: TxDirection.debit,
+        merchant: 'Aditya Setyo Lutfiandhika',
+      );
+    });
+
+    test('Jago debit, English', () {
+      expectNotification(
+        package: 'com.jago.digitalBanking',
+        title: 'Jago',
+        text: "You've made a transaction of Rp10.000 via GoPay. Need help? Contact Tanya Jago at 1500 746.",
+        rupiah: 10000,
+        direction: TxDirection.debit,
+      );
+    });
+
+    test('Jago paid to a merchant', () {
+      expectNotification(
+        package: 'com.jago.digitalBanking',
+        title: 'Jago',
+        text: 'You have paid Rp 16.000 to Kedai 1914 BKT BMS. Need help? Contact Tanya Jago at 1500 746.',
+        rupiah: 16000,
+        direction: TxDirection.debit,
+        merchant: 'Kedai 1914 BKT BMS',
+      );
+    });
+
+    test('GoPay debit', () {
+      expectNotification(
+        package: 'com.gojek.gopay',
+        title: 'Transfer berhasil',
+        text: 'Rp10.000 udah dikirim ke SEABANK ADITYA SETYO LUTFIANDHIKA.',
+        rupiah: 10000,
+        direction: TxDirection.debit,
+        merchant: 'SEABANK ADITYA SETYO LUTFIANDHIKA',
+      );
+    });
+
+    test('Superbank transfer out, payee from the title', () {
+      expectNotification(
+        package: 'id.co.bankfama.android',
+        title: 'Transfer ke Aditya Setyo Lutfiandhika berhasil',
+        text: 'Transfer sebesar Rp12.001,00 dari Tabungan Utama kamu berhasil.',
+        rupiah: 12001,
+        direction: TxDirection.debit,
+        merchant: 'Aditya Setyo Lutfiandhika',
+      );
+    });
+
+    test('Superbank money in, emoji and tap-for-details footer', () {
+      expectNotification(
+        package: 'id.co.bankfama.android',
+        title: 'Asik, ada uang masuk dari ADITYA SETYO LUTFIANDHIKA',
+        text: 'Rp12.001,00 udah masuk ke Tabungan Utama kamu. Klik untuk lihat detailnya 🤑',
+        rupiah: 12001,
+        direction: TxDirection.credit,
+        merchant: 'ADITYA SETYO LUTFIANDHIKA',
+      );
+    });
+  });
+
+  group('notification patterns: BCA mobile and myBCA', () {
+    test('money in 1: m-Transfer: Dana masuk Rp100.000 dari BUDI SANTOSO', () {
+      for (final package in ['com.bca', 'com.bca.mybca.omni.android']) {
+        expectNotification(
+          package: package,
+          title: 'Dana Masuk',
+          text: 'm-Transfer: Dana masuk Rp100.000 dari BUDI SANTOSO',
+          rupiah: 100000,
+          direction: TxDirection.credit,
+          merchant: 'BUDI SANTOSO',
+        );
+      }
+    });
+    test('money in 2: Uang masuk sebesar Rp 100.000 dari BUDI SANTOSO', () {
+      for (final package in ['com.bca', 'com.bca.mybca.omni.android']) {
+        expectNotification(
+          package: package,
+          title: 'Dana Masuk',
+          text: 'Uang masuk sebesar Rp 100.000 dari BUDI SANTOSO',
+          rupiah: 100000,
+          direction: TxDirection.credit,
+          merchant: 'BUDI SANTOSO',
+        );
+      }
+    });
+    test('money out 3: m-Transfer: Rp100.000,00 ke SITI AMINAH berhasil', () {
+      for (final package in ['com.bca', 'com.bca.mybca.omni.android']) {
+        expectNotification(
+          package: package,
+          title: 'Transfer Berhasil',
+          text: 'm-Transfer: Rp100.000,00 ke SITI AMINAH berhasil',
+          rupiah: 100000,
+          direction: TxDirection.debit,
+          merchant: 'SITI AMINAH',
+        );
+      }
+    });
+    test('money out 4: Pembayaran QRIS sebesar Rp50.000 di TOKO MAJU berhasil', () {
+      for (final package in ['com.bca', 'com.bca.mybca.omni.android']) {
+        expectNotification(
+          package: package,
+          title: 'Transfer Berhasil',
+          text: 'Pembayaran QRIS sebesar Rp50.000 di TOKO MAJU berhasil',
+          rupiah: 50000,
+          direction: TxDirection.debit,
+          merchant: 'TOKO MAJU',
+        );
+      }
+    });
+  });
+
+  group('notification patterns: wondr by BNI and BNI Mobile', () {
+    test('money in 1: Kamu menerima transfer sebesar Rp100.000 dari BUDI SANTOSO', () {
+      for (final package in ['id.bni.wondr', 'src.com.bni']) {
+        expectNotification(
+          package: package,
+          title: 'Dana Masuk',
+          text: 'Kamu menerima transfer sebesar Rp100.000 dari BUDI SANTOSO',
+          rupiah: 100000,
+          direction: TxDirection.credit,
+          merchant: 'BUDI SANTOSO',
+        );
+      }
+    });
+    test('money in 2: Uang masuk Rp 100.000', () {
+      for (final package in ['id.bni.wondr', 'src.com.bni']) {
+        expectNotification(
+          package: package,
+          title: 'Dana Masuk',
+          text: 'Uang masuk Rp 100.000',
+          rupiah: 100000,
+          direction: TxDirection.credit,
+        );
+      }
+    });
+    test('money out 3: Transfer sebesar Rp100.000,00 ke SITI AMINAH berhasil', () {
+      for (final package in ['id.bni.wondr', 'src.com.bni']) {
+        expectNotification(
+          package: package,
+          title: 'Transfer Berhasil',
+          text: 'Transfer sebesar Rp100.000,00 ke SITI AMINAH berhasil',
+          rupiah: 100000,
+          direction: TxDirection.debit,
+          merchant: 'SITI AMINAH',
+        );
+      }
+    });
+    test('money out 4: Transaksi QRIS sebesar Rp50.000 di TOKO MAJU berhasil', () {
+      for (final package in ['id.bni.wondr', 'src.com.bni']) {
+        expectNotification(
+          package: package,
+          title: 'Transfer Berhasil',
+          text: 'Transaksi QRIS sebesar Rp50.000 di TOKO MAJU berhasil',
+          rupiah: 50000,
+          direction: TxDirection.debit,
+          merchant: 'TOKO MAJU',
+        );
+      }
+    });
+  });
+
+  group("notification patterns: Livin' by Mandiri", () {
+    test('money in 1: Rekening Anda telah dikreditkan sebesar Rp 100.000 dari BUDI SANTOSO', () {
+      expectNotification(
+        package: 'id.bmri.livin',
+        title: 'Dana Masuk',
+        text: 'Rekening Anda telah dikreditkan sebesar Rp 100.000 dari BUDI SANTOSO',
+        rupiah: 100000,
+        direction: TxDirection.credit,
+        merchant: 'BUDI SANTOSO',
+      );
+    });
+    test('money out 2: Transfer Rp 100.000 ke SITI AMINAH berhasil', () {
+      expectNotification(
+        package: 'id.bmri.livin',
+        title: 'Transaksi Berhasil',
+        text: 'Transfer Rp 100.000 ke SITI AMINAH berhasil',
+        rupiah: 100000,
+        direction: TxDirection.debit,
+        merchant: 'SITI AMINAH',
+      );
+    });
+    test('money out 3: Pembayaran QRIS Rp 50.000 di TOKO MAJU berhasil', () {
+      expectNotification(
+        package: 'id.bmri.livin',
+        title: 'Transaksi Berhasil',
+        text: 'Pembayaran QRIS Rp 50.000 di TOKO MAJU berhasil',
+        rupiah: 50000,
+        direction: TxDirection.debit,
+        merchant: 'TOKO MAJU',
+      );
+    });
+  });
+
+  group('notification patterns: BRImo', () {
+    test('money in 1: Dana masuk Rp100.000 ke rekening Anda', () {
+      expectNotification(
+        package: 'id.co.bri.brimo',
+        title: 'Dana Masuk',
+        text: 'Dana masuk Rp100.000 ke rekening Anda',
+        rupiah: 100000,
+        direction: TxDirection.credit,
+      );
+    });
+    test('money in 2: Transfer dari BUDI SANTOSO sebesar Rp100.000 berhasil diterima', () {
+      expectNotification(
+        package: 'id.co.bri.brimo',
+        title: 'Dana Masuk',
+        text: 'Transfer dari BUDI SANTOSO sebesar Rp100.000 berhasil diterima',
+        rupiah: 100000,
+        direction: TxDirection.credit,
+        merchant: 'BUDI SANTOSO',
+      );
+    });
+    test('money out 3: Transfer sebesar Rp100.000 ke SITI AMINAH berhasil', () {
+      expectNotification(
+        package: 'id.co.bri.brimo',
+        title: 'Transaksi Berhasil',
+        text: 'Transfer sebesar Rp100.000 ke SITI AMINAH berhasil',
+        rupiah: 100000,
+        direction: TxDirection.debit,
+        merchant: 'SITI AMINAH',
+      );
+    });
+    test('money out 4: Pembayaran QRIS Rp50.000 ke TOKO MAJU berhasil', () {
+      expectNotification(
+        package: 'id.co.bri.brimo',
+        title: 'Transaksi Berhasil',
+        text: 'Pembayaran QRIS Rp50.000 ke TOKO MAJU berhasil',
+        rupiah: 50000,
+        direction: TxDirection.debit,
+        merchant: 'TOKO MAJU',
+      );
+    });
+  });
+
+  group('notification patterns: DANA', () {
+    test('money in 1: Kamu menerima Rp100.000 dari BUDI SANTOSO', () {
+      expectNotification(
+        package: 'id.dana',
+        title: 'Dana Masuk!',
+        text: 'Kamu menerima Rp100.000 dari BUDI SANTOSO',
+        rupiah: 100000,
+        direction: TxDirection.credit,
+        merchant: 'BUDI SANTOSO',
+      );
+    });
+    test('money in 2: Top up Rp100.000 berhasil', () {
+      expectNotification(
+        package: 'id.dana',
+        title: 'Dana Masuk!',
+        text: 'Top up Rp100.000 berhasil',
+        rupiah: 100000,
+        direction: TxDirection.credit,
+      );
+    });
+    test('money out 3: Kamu baru saja membayar Rp50.000 di TOKO MAJU', () {
+      expectNotification(
+        package: 'id.dana',
+        title: 'Transaksi Berhasil',
+        text: 'Kamu baru saja membayar Rp50.000 di TOKO MAJU',
+        rupiah: 50000,
+        direction: TxDirection.debit,
+        merchant: 'TOKO MAJU',
+      );
+    });
+    test('money out 4: Kirim uang Rp100.000 ke SITI AMINAH berhasil', () {
+      expectNotification(
+        package: 'id.dana',
+        title: 'Transaksi Berhasil',
+        text: 'Kirim uang Rp100.000 ke SITI AMINAH berhasil',
+        rupiah: 100000,
+        direction: TxDirection.debit,
+        merchant: 'SITI AMINAH',
+      );
+    });
+  });
+
+  group('notification patterns: OVO', () {
+    test('money in 1: Kamu menerima transfer Rp100.000 dari BUDI SANTOSO', () {
+      expectNotification(
+        package: 'ovo.id',
+        title: 'Transfer Masuk',
+        text: 'Kamu menerima transfer Rp100.000 dari BUDI SANTOSO',
+        rupiah: 100000,
+        direction: TxDirection.credit,
+        merchant: 'BUDI SANTOSO',
+      );
+    });
+    test('money in 2: OVO Cash kamu bertambah Rp100.000', () {
+      expectNotification(
+        package: 'ovo.id',
+        title: 'Transfer Masuk',
+        text: 'OVO Cash kamu bertambah Rp100.000',
+        rupiah: 100000,
+        direction: TxDirection.credit,
+      );
+    });
+    test('money out 3: Kamu baru saja bayar Rp50.000 di TOKO MAJU', () {
+      expectNotification(
+        package: 'ovo.id',
+        title: 'Pembayaran Berhasil',
+        text: 'Kamu baru saja bayar Rp50.000 di TOKO MAJU',
+        rupiah: 50000,
+        direction: TxDirection.debit,
+        merchant: 'TOKO MAJU',
+      );
+    });
+    test('money out 4: Transfer Rp100.000 ke SITI AMINAH berhasil', () {
+      expectNotification(
+        package: 'ovo.id',
+        title: 'Pembayaran Berhasil',
+        text: 'Transfer Rp100.000 ke SITI AMINAH berhasil',
+        rupiah: 100000,
+        direction: TxDirection.debit,
+        merchant: 'SITI AMINAH',
+      );
+    });
+  });
+
+  group('notification patterns: ShopeePay', () {
+    test('money in 1: Kamu menerima transfer sebesar Rp100.000 dari BUDI SANTOSO', () {
+      for (final package in ['com.shopee.id', 'com.shopeepay.id']) {
+        expectNotification(
+          package: package,
+          title: 'Dana Masuk',
+          text: 'Kamu menerima transfer sebesar Rp100.000 dari BUDI SANTOSO',
+          rupiah: 100000,
+          direction: TxDirection.credit,
+          merchant: 'BUDI SANTOSO',
+        );
+      }
+    });
+    test('money in 2: Saldo ShopeePay kamu bertambah Rp100.000', () {
+      for (final package in ['com.shopee.id', 'com.shopeepay.id']) {
+        expectNotification(
+          package: package,
+          title: 'Dana Masuk',
+          text: 'Saldo ShopeePay kamu bertambah Rp100.000',
+          rupiah: 100000,
+          direction: TxDirection.credit,
+        );
+      }
+    });
+    test('money out 3: Pembayaran sebesar Rp50.000 di TOKO MAJU berhasil', () {
+      for (final package in ['com.shopee.id', 'com.shopeepay.id']) {
+        expectNotification(
+          package: package,
+          title: 'Pembayaran Berhasil',
+          text: 'Pembayaran sebesar Rp50.000 di TOKO MAJU berhasil',
+          rupiah: 50000,
+          direction: TxDirection.debit,
+          merchant: 'TOKO MAJU',
+        );
+      }
+    });
+    test('money out 4: Transfer Rp100.000 ke SITI AMINAH berhasil', () {
+      for (final package in ['com.shopee.id', 'com.shopeepay.id']) {
+        expectNotification(
+          package: package,
+          title: 'Pembayaran Berhasil',
+          text: 'Transfer Rp100.000 ke SITI AMINAH berhasil',
+          rupiah: 100000,
+          direction: TxDirection.debit,
+          merchant: 'SITI AMINAH',
+        );
+      }
+    });
+  });
+
+  group('notification patterns: LinkAja', () {
+    test('money in 1: Saldo kamu bertambah sebesar Rp100.000 dari BUDI SANTOSO', () {
+      expectNotification(
+        package: 'com.telkom.mwallet',
+        title: 'Dana Masuk',
+        text: 'Saldo kamu bertambah sebesar Rp100.000 dari BUDI SANTOSO',
+        rupiah: 100000,
+        direction: TxDirection.credit,
+        merchant: 'BUDI SANTOSO',
+      );
+    });
+    test('money in 2: Kamu menerima Rp100.000', () {
+      expectNotification(
+        package: 'com.telkom.mwallet',
+        title: 'Dana Masuk',
+        text: 'Kamu menerima Rp100.000',
+        rupiah: 100000,
+        direction: TxDirection.credit,
+      );
+    });
+    test('money out 3: Pembayaran sebesar Rp50.000 ke TOKO MAJU berhasil', () {
+      expectNotification(
+        package: 'com.telkom.mwallet',
+        title: 'Transaksi Berhasil',
+        text: 'Pembayaran sebesar Rp50.000 ke TOKO MAJU berhasil',
+        rupiah: 50000,
+        direction: TxDirection.debit,
+        merchant: 'TOKO MAJU',
+      );
+    });
+    test('money out 4: Kirim uang Rp100.000 ke SITI AMINAH berhasil', () {
+      expectNotification(
+        package: 'com.telkom.mwallet',
+        title: 'Transaksi Berhasil',
+        text: 'Kirim uang Rp100.000 ke SITI AMINAH berhasil',
+        rupiah: 100000,
+        direction: TxDirection.debit,
+        merchant: 'SITI AMINAH',
+      );
+    });
+  });
+
+  group('notification patterns: Bank Jago, money in', () {
+    test("money in 1: You've received Rp 100.000 from BUDI SANTOSO.", () {
+      expectNotification(
+        package: 'com.jago.digitalBanking',
+        title: 'Jago',
+        text: "You've received Rp 100.000 from BUDI SANTOSO.",
+        rupiah: 100000,
+        direction: TxDirection.credit,
+        merchant: 'BUDI SANTOSO',
+      );
+    });
+    test('money in 2: Money in: Rp 100.000', () {
+      expectNotification(
+        package: 'com.jago.digitalBanking',
+        title: 'Jago',
+        text: 'Money in: Rp 100.000',
+        rupiah: 100000,
+        direction: TxDirection.credit,
+      );
+    });
+    test('money in 3: Kamu menerima Rp 100.000 dari BUDI SANTOSO', () {
+      expectNotification(
+        package: 'com.jago.digitalBanking',
+        title: 'Jago',
+        text: 'Kamu menerima Rp 100.000 dari BUDI SANTOSO',
+        rupiah: 100000,
+        direction: TxDirection.credit,
+        merchant: 'BUDI SANTOSO',
+      );
+    });
+  });
+
+  group('notification patterns: GoPay and Gojek, money in', () {
+    test('money in 1: Rp100.000 udah masuk ke GoPay kamu dari BUDI SANTOSO', () {
+      for (final package in ['com.gojek.gopay', 'com.gojek.app']) {
+        expectNotification(
+          package: package,
+          title: 'Transfer masuk',
+          text: 'Rp100.000 udah masuk ke GoPay kamu dari BUDI SANTOSO',
+          rupiah: 100000,
+          direction: TxDirection.credit,
+          merchant: 'BUDI SANTOSO',
+        );
+      }
+    });
+    test('money in 2: Kamu nerima Rp100.000 dari BUDI SANTOSO', () {
+      for (final package in ['com.gojek.gopay', 'com.gojek.app']) {
+        expectNotification(
+          package: package,
+          title: 'Transfer masuk',
+          text: 'Kamu nerima Rp100.000 dari BUDI SANTOSO',
+          rupiah: 100000,
+          direction: TxDirection.credit,
+          merchant: 'BUDI SANTOSO',
+        );
+      }
+    });
+  });
+
+  group('notification patterns: wording without a helpful title', () {
+    test('money in 1: Kamu nerima Rp100.000 dari BUDI SANTOSO 🎉 Klik untuk lihat detailnya', () {
+      expectNotification(
+        package: 'com.gojek.gopay',
+        title: 'GoPay',
+        text: 'Kamu nerima Rp100.000 dari BUDI SANTOSO 🎉 Klik untuk lihat detailnya',
+        rupiah: 100000,
+        direction: TxDirection.credit,
+        merchant: 'BUDI SANTOSO',
+      );
+    });
+    test('money in 2: OVO Cash kamu bertambah Rp100.000,00', () {
+      expectNotification(
+        package: 'ovo.id',
+        title: 'OVO',
+        text: 'OVO Cash kamu bertambah Rp100.000,00',
+        rupiah: 100000,
+        direction: TxDirection.credit,
+      );
+    });
+    test('money in 3: Saldo kamu bertambah Rp 100.000', () {
+      expectNotification(
+        package: 'com.telkom.mwallet',
+        title: 'LinkAja',
+        text: 'Saldo kamu bertambah Rp 100.000',
+        rupiah: 100000,
+        direction: TxDirection.credit,
+      );
+    });
+    test('money out 4: Rp100.000 ke SITI AMINAH berhasil', () {
+      expectNotification(
+        package: 'com.bca',
+        title: 'BCA',
+        text: 'Rp100.000 ke SITI AMINAH berhasil',
+        rupiah: 100000,
+        direction: TxDirection.debit,
+        merchant: 'SITI AMINAH',
+      );
+    });
+    test('money out 5: Kamu baru saja membayar Rp50.000 di TOKO MAJU. Cek detailnya di aplikasi.', () {
+      expectNotification(
+        package: 'id.dana',
+        title: 'DANA',
+        text: 'Kamu baru saja membayar Rp50.000 di TOKO MAJU. Cek detailnya di aplikasi.',
+        rupiah: 50000,
+        direction: TxDirection.debit,
+        merchant: 'TOKO MAJU',
+      );
+    });
+  });
+
+  group('notification patterns: IN wording that looks like OUT', () {
+    test('money in to the own pocket, berhasil', () {
+      expectNotification(
+        package: 'id.co.bankfama.android',
+        title: 'Superbank',
+        text: 'Uang masuk Rp100.000 ke Tabungan Utama kamu berhasil',
+        rupiah: 100000,
+        direction: TxDirection.credit,
+      );
+    });
+    test('QRIS payment received', () {
+      expectNotification(
+        package: 'com.bca',
+        title: 'BCA',
+        text: 'Transaksi QRIS sebesar Rp50.000 diterima',
+        rupiah: 50000,
+        direction: TxDirection.credit,
+      );
+    });
   });
 }

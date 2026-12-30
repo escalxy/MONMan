@@ -61,7 +61,7 @@ abstract final class PlatformFeatures {
   /// app, and the native half of `AppPermissions` is Android-only.
   static bool get permissionsScreen => _android;
 
-  /// Backups in the public `Download/BACKUP XPENC` folder, which outlives an
+  /// Backups in the public `Download/MONMan` folder, which outlives an
   /// uninstall. iOS has no shared folder an app may write to unasked, so
   /// there backups live in the app's own storage instead — see
   /// `BackupService`. On the web a backup is a file the browser downloads.

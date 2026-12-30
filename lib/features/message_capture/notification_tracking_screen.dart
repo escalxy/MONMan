@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/l10n/l10n.dart';
 import '../../core/widgets/app_surfaces.dart';
-import '../../core/widgets/beta_badge.dart';
 import '../../core/widgets/open_link.dart';
 import '../../data/database.dart';
 import '../../data/providers.dart';
@@ -15,7 +14,7 @@ import 'notification_bridge.dart';
 import 'notification_message.dart';
 import 'parser/bank_templates.dart';
 
-/// Settings → Advanced Features → Notification tracking (BETA).
+/// Settings → Advanced Features → Notification tracking.
 ///
 /// Turns capture on, shows whether Android's Notification Access is granted,
 /// and lists the apps the user added on top of the built-in bank and e-wallet
@@ -376,8 +375,6 @@ class _Intro extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(width: 8),
-                const BetaBadge(),
               ],
             ),
             const SizedBox(height: 8),

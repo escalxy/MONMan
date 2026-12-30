@@ -4,8 +4,8 @@ import 'package:path_provider/path_provider.dart';
 
 import 'backup_service.dart' show backupAppFolder;
 
-/// Backups kept in a `BACKUP XPENC` folder of the app's own — iOS's stand-in
-/// for Android's public `Download/BACKUP XPENC` (see `BackupService`).
+/// Backups kept in a `MONMan` folder of the app's own — iOS's stand-in
+/// for Android's public `Download/MONMan` (see `BackupService`).
 ///
 /// iOS gives an app no shared folder it may write to unasked, so unlike on
 /// Android these go when the app is deleted; a backup leaves the phone
@@ -20,7 +20,7 @@ class AppFolderBackups {
 
   static const _partial = '.partial';
 
-  /// `<documents>/BACKUP XPENC`, created on first use.
+  /// `<documents>/MONMan`, created on first use.
   Future<Directory> directory() async {
     final dir = Directory('${(await _root()).path}/$backupAppFolder');
     if (!await dir.exists()) await dir.create(recursive: true);

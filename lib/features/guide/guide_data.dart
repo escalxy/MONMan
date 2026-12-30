@@ -413,7 +413,7 @@ const guideSections = <GuideSection>[
     ),
     GuideEntry(
       icon: Icons.notifications_active_outlined,
-      title: 'Notification tracking (BETA)',
+      title: 'Notification tracking',
       androidOnly: true,
       whatItDoes:
           'Reads payment notifications from your bank and e-wallet apps, on '

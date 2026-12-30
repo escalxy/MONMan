@@ -6,7 +6,7 @@ import 'package:path_provider/path_provider.dart';
 import 'backup_service.dart' show backupAppFolder;
 
 /// Where backups go on Android (GitHub #200): a folder inside Download —
-/// `Download/BACKUP XPENC` unless the user picks another, like
+/// `Download/MONMan` unless the user picks another, like
 /// `Download/backup/xpenc`, to keep backups out of the downloads clutter.
 ///
 /// Only inside Download: that is where Android lets MONMan create and manage
@@ -16,7 +16,7 @@ import 'backup_service.dart' show backupAppFolder;
 abstract final class BackupFolder {
   static String _current = backupAppFolder;
 
-  /// The folder under Download, e.g. `BACKUP XPENC` or `backup/xpenc`.
+  /// The folder under Download, e.g. `MONMan` or `backup/xpenc`.
   static String get current => _current;
 
   static bool get isDefault => _current == backupAppFolder;

@@ -25,7 +25,7 @@ String _sizeLabel(int bytes) {
 /// On-device backups: make a full snapshot, restore an old one, schedule
 /// automatic ones, or clean up.
 ///
-/// Backups live in the public `Download/BACKUP XPENC` folder — outside the
+/// Backups live in the public `Download/MONMan` folder — outside the
 /// app's own storage — specifically so they survive the app being
 /// uninstalled. See `BackupService`'s class doc for how that actually works
 /// under Android's scoped storage.
@@ -199,7 +199,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     }
   }
 
-  /// Re-index Download/BACKUP XPENC — the recovery path after a reinstall,
+  /// Re-index Download/MONMan — the recovery path after a reinstall,
   /// when the app's own record of what's there starts out empty but the
   /// files on disk don't.
   Future<void> _findExistingBackups() async {

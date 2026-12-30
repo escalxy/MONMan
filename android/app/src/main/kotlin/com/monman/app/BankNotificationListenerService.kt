@@ -193,6 +193,7 @@ internal object NotificationFilter {
         "com.jago.digitalBanking",           // Bank Jago / Jago Syariah
         "id.co.bankbkemobile.digitalbank",   // SeaBank Indonesia
         "com.bcadigital.blu",                // blu by BCA Digital
+        "id.co.bankfama.android",            // Superbank
         "id.aladinbank.mobile",              // Aladin: Bank Syariah Digital
         "com.bca",                           // BCA mobile (m-BCA)
         "com.bca.mybca.omni.android",        // myBCA

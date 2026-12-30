@@ -1537,7 +1537,7 @@ class AppDatabase extends _$AppDatabase {
   /// settings) are left alone — this resets the *data*, not the app around
   /// it. Bank-sender seed rules ([senderRules]) are static reference data,
   /// not user data, and stay too. Backup records are also left alone: they
-  /// describe files still sitting in `Download/BACKUP XPENC` on the device,
+  /// describe files still sitting in `Download/MONMan` on the device,
   /// which this method never touches — forgetting about them here would just
   /// orphan them.
   ///
